@@ -292,9 +292,9 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Brazilian Congress / ANPD",
     status: "Proposed / draft legislation",
     summary:
-      "A comprehensive, EU-style risk-tiered AI bill has been under legislative debate. Brazil's data protection authority (ANPD) already has relevant automated-decision powers under the LGPD in the meantime.",
+      "A comprehensive, EU-style risk-tiered AI bill (PL 2338/2023) remains stalled in a Senate special committee (CTIA); per Congress's own bill tracker, the most recently recorded committee action dates to December 2024, with no Senate floor vote or transmission to the Chamber of Deputies as of this review. Brazilian press has reported a floor vote before the 2026 elections as unlikely. Brazil's data protection authority (ANPD) continues to exercise its existing LGPD automated-decision powers in the meantime.",
     pdfSlug: "brazil",
-    verifiedAt: "2026-10-26",
+    verifiedAt: "2026-11-16",
   },
   "250": {
     id: "250",
@@ -308,7 +308,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "As an EU member state, France applies the EU AI Act directly. The Act is risk-tiered (unacceptable / high / limited / minimal risk) and its obligations are phasing in on a multi-year timetable from 2024.",
     pdfSlug: "eu-france",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-16",
   },
   "276": {
     id: "276",
@@ -316,13 +316,14 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     slug: "germany",
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
-    authority: "European Commission / BNetzA and other national authorities",
+    authority:
+      "European Commission / Bundesnetzagentur (central AI Act market surveillance authority and single point of contact since 29 Jul 2026 under the KI-MIG) and sectoral authorities (e.g. BaFin for finance)",
     status: "Enacted — phasing in",
     summary:
-      "Germany applies the EU AI Act directly as an EU member state, alongside its own data protection and sectoral supervisory bodies for enforcement.",
+      "Germany applies the EU AI Act directly as an EU member state. Its AI Act Implementation Act (KI-MIG) entered into force 29 Jul 2026, naming the Bundesnetzagentur as the central market surveillance authority and single point of contact, alongside sectoral supervisory bodies (e.g. BaFin for finance).",
     pdfSlug: "eu-germany",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-16",
   },
   "380": {
     id: "380",
@@ -386,27 +387,29 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     slug: "ireland",
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
-    authority: "European Commission / national authorities",
+    authority:
+      "European Commission / AI Office of Ireland (established 2 Aug 2026 under the Regulation of Artificial Intelligence Act 2026), coordinating a distributed network of sectoral competent authorities",
     status: "Enacted — phasing in",
     summary:
-      "Ireland applies the EU AI Act directly as an EU member state and hosts EU headquarters for a number of AI-deploying multinationals, raising its practical enforcement profile.",
+      "Ireland applies the EU AI Act directly as an EU member state and hosts EU headquarters for a number of AI-deploying multinationals, raising its practical enforcement profile. The AI Office of Ireland, established 2 Aug 2026 under the Regulation of Artificial Intelligence Act 2026, coordinates a distributed network of sectoral competent authorities.",
     pdfSlug: "eu-ireland",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-16",
   },
   "826": {
     id: "826",
     name: "United Kingdom",
     slug: "united-kingdom",
     region: "Europe",
-    framework: "Pro-innovation, principles-based approach",
+    framework:
+      "Pro-innovation, principles-based approach; a cross-sector \"Regulating for Growth Bill\" announced at the King's Speech (13 May 2026) would add statutory regulatory-sandboxing powers that could cover AI",
     authority: "Sector regulators (ICO, FCA, CMA, etc.), coordinated centrally",
     status: "Guidance only",
     summary:
-      "The UK has deliberately not passed a standalone AI Act, relying instead on existing sector regulators applying shared cross-sectoral principles. This is a live policy area and could change.",
+      "The UK still has no standalone AI Act and continues to rely on sector regulators applying shared cross-sectoral principles. The King's Speech (13 May 2026) and a subsequent DBT announcement (8 Jul 2026) introduced a \"Regulating for Growth Bill\" — a general regulatory-reform and sandboxing bill, explicitly not an AI-specific law, though AI is named as one sector its sandbox powers could cover. Separately, Lord Holmes's private member's Artificial Intelligence (Regulation) Bill [HL] remains stalled at Lords committee stage (most recently debated 4 Jun 2026) with no government backing and no Commons stage reached. This remains a live, fast-moving policy area.",
     pdfSlug: "united-kingdom",
     detail: UK_DETAIL,
-    verifiedAt: "2026-10-26",
+    verifiedAt: "2026-11-16",
   },
   "756": {
     id: "756",
@@ -443,10 +446,10 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Information Regulator (South Africa)",
     status: "In force",
     summary:
-      "South Africa has no standalone AI law. POPIA Section 71 gives data subjects rights around solely automated decision-making with legal or similarly significant effect — the closest existing binding hook for AI accountability, and the anchor for AIC's own methodology.",
+      "South Africa has no standalone AI law. POPIA Section 71 remains the operative binding hook for automated-decision-making accountability, and the anchor for AIC's own methodology. The Draft National AI Policy (gazetted 10 Apr 2026) was withdrawn in full by Cabinet after fictitious/hallucinated sources were found in its reference list; government has said the policy will be reworked, with no confirmed republication date as of this review.",
     pdfSlug: "south-africa",
     detail: SOUTH_AFRICA_DETAIL,
-    verifiedAt: "2026-10-26",
+    verifiedAt: "2026-11-16",
   },
   "404": {
     id: "404",
@@ -505,13 +508,14 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     name: "Saudi Arabia",
     slug: "saudi-arabia",
     region: "Middle East",
-    framework: "SDAIA AI Ethics Principles",
+    framework:
+      "SDAIA AI Ethics Principles (2023, voluntary) + draft \"Responsible AI Policy\" (public consultation closed 3 May 2026, not yet finalized)",
     authority: "Saudi Data & AI Authority (SDAIA)",
     status: "Voluntary framework",
     summary:
-      "SDAIA has published national AI ethics principles as voluntary guidance. No binding AI-specific statute identified to date.",
+      "SDAIA's 2023 AI Ethics Principles remain voluntary guidance. SDAIA has since drafted a more prescriptive \"Responsible AI Policy\" — public consultation closed 3 May 2026, introducing a four-tier risk classification and binding-style obligations (watermarking, provenance tracking, audits) — but as of this review it has not been finalized or brought into force. No binding AI-specific statute is yet in effect.",
     pdfSlug: "saudi-arabia",
-    verifiedAt: "2026-09-28",
+    verifiedAt: "2026-11-16",
   },
   "376": {
     id: "376",
@@ -524,7 +528,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Israel has published a non-binding policy document (finalised Dec 2023, Ministry of Innovation, Science and Technology with the Ministry of Justice) proposing a principles-based, sector-led approach to AI regulation, drawing on existing regulators rather than a single new AI law. No AI-regulation bill is pending before the Knesset; a separate, narrower bill to designate AI data-centre server farms as national infrastructure passed its first reading in 2026 but is not an AI-governance statute.",
     pdfSlug: "israel",
-    verifiedAt: "2026-10-05",
+    verifiedAt: "2026-11-16",
   },
   "156": {
     id: "156",
@@ -550,7 +554,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Japan enacted the AI Promotion Act in 2025 (effective June 2025) — a binding but non-punitive framework law setting government AI-strategy duties and a business best-efforts obligation, enforced only through public disclosure rather than fines. The non-binding AI Guidelines for Business continue to apply alongside it.",
     pdfSlug: "japan",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-16",
   },
   "410": {
     id: "410",
@@ -563,7 +567,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "South Korea's Basic Act on AI Development and Trust took effect on 22 January 2026 and remains in force. A partial amendment (Act No. 21311) and a revised Enforcement Decree took effect 21 July 2026, adding an AI product/service certification scheme with public-procurement incentives, an expanded definition of vulnerable groups, and new AI-usage-cost and startup-funding support — one of the first comprehensive binding AI statutes outside the EU, confirmed via the Korea Legislation Research Institute's statute mirror of the current law.go.kr text.",
     pdfSlug: "south-korea",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-16",
   },
   "702": {
     id: "702",
