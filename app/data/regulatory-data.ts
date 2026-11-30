@@ -281,7 +281,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "No comprehensive AI statute has been enacted, but a narrow, sector-specific AI provision has: a reform to the Federal Labor Law and Federal Copyright Law requiring consent and compensation for using performing artists' voice or image via AI was published in the Diario Oficial de la Federación on 14 May 2026 (Decree 54, per the Cámara de Diputados' own reform-history record). Data protection oversight remains with the Secretaría Anticorrupción y Buen Gobierno, which took over from INAI (dissolved April 2025). Broader, general AI bills remain pending in Congress.",
     pdfSlug: "mexico",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "076": {
     id: "076",
@@ -330,14 +330,15 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     name: "Italy",
     slug: "italy",
     region: "Europe",
-    framework: "EU Artificial Intelligence Act",
-    authority: "European Commission / national authorities",
+    framework: "EU Artificial Intelligence Act + Italian Law 132/2025 and implementing Legislative Decrees 160/2026 & 179/2026",
+    authority:
+      "European Commission / Agenzia per la Cybersicurezza Nazionale (ACN) and Agenzia per l'Italia Digitale (AgID), alongside sectoral regulators (Banca d'Italia, CONSOB, IVASS, Garante Privacy)",
     status: "Enacted — phasing in",
     summary:
-      "Italy applies the EU AI Act directly as an EU member state; obligations phase in through 2026–2027 by risk tier.",
+      "Italy applies the EU AI Act directly as an EU member state, and has also enacted its own national AI law — Law No. 132/2025 (23 Sep 2025) — implemented by Legislative Decrees 160/2026 and 179/2026 (in force 23 Oct 2026), which designate ACN as the lead AI Act market surveillance authority and single point of contact with the EU, with AgID as the national notifying authority for conformity assessment bodies.",
     pdfSlug: "eu-italy",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "724": {
     id: "724",
@@ -351,7 +352,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "Spain applies the EU AI Act directly and has stood up AESIA, a dedicated national AI supervisory agency — one of the first EU states to do so.",
     pdfSlug: "eu-spain",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "528": {
     id: "528",
@@ -365,21 +366,22 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "The Netherlands applies the EU AI Act directly as an EU member state.",
     pdfSlug: "eu-netherlands",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "616": {
     id: "616",
     name: "Poland",
     slug: "poland",
     region: "Europe",
-    framework: "EU Artificial Intelligence Act",
-    authority: "European Commission / national authorities",
+    framework: "EU Artificial Intelligence Act + Polish Act of 3 July 2026 on AI Systems (Dz.U. 2026 poz. 1003)",
+    authority:
+      "European Commission / KRiBSI (Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji — Commission for the Development and Security of Artificial Intelligence)",
     status: "Enacted — phasing in",
     summary:
-      "Poland applies the EU AI Act directly as an EU member state.",
+      "Poland applies the EU AI Act directly as an EU member state, and has also enacted its own national AI law — the Act of 3 July 2026 on AI Systems (Dz.U. 2026 poz. 1003), signed 24 Jul 2026 — establishing KRiBSI as the national AI supervisory commission, with powers to handle complaints and order withdrawal of systems threatening life or health. KRiBSI's operational start (chair appointment, first sitting) was not yet confirmed as of this review.",
     pdfSlug: "eu-poland",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "372": {
     id: "372",
@@ -433,9 +435,9 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Nkom (Norwegian Communications Authority)",
     status: "Proposed / draft legislation",
     summary:
-      "As an EEA (not EU) member, Norway's incorporation of the EU AI Act into the EEA Agreement is still pending — no EEA Joint Committee Decision has been adopted (per EFTA's eea-lex tracker). Norway's domestic implementing law (KI-loven) has not passed the Storting; the government now plans a further hearing in autumn 2026, reflecting the EU's Digital Omnibus changes, before presenting the bill in spring 2027 (per Regjeringen.no).",
+      "As an EEA (not EU) member, Norway's incorporation of the EU AI Act into the EEA Agreement is still pending — no EEA Joint Committee Decision has been adopted. Norway's domestic implementing law (KI-loven) has not passed the Storting; the government held a further national hearing on the EU's Digital Omnibus changes (sent out 30 Oct 2026) and still plans to present the bill to the Storting in spring 2027 (per Regjeringen.no / Nkom.no).",
     pdfSlug: "norway",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "710": {
     id: "710",
@@ -488,7 +490,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Rwanda has published a national AI policy setting ethical and economic-development principles, without binding AI-specific legal obligations identified to date.",
     pdfSlug: "rwanda",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "784": {
     id: "784",
@@ -501,7 +503,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "In June 2026, the UAE established the Artificial Intelligence and Data Authority (chaired by Minister of State for AI Omar Sultan Al Olama), merging the former AI Office, the Digital Economy and Remote Work Applications office, the UAE Data Office, and the digital-government portfolio of the Telecommunications and Digital Government Regulatory Authority. It sets national AI standards and proposes policy; no source describes it as holding binding legislative or enforcement powers. Free-zone-specific initiatives (DIFC, ADGM) continue in parallel, and no single binding cross-sector AI statute has been identified at federal level.",
     pdfSlug: "uae",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "682": {
     id: "682",
@@ -541,7 +543,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "China regulates AI through a series of targeted CAC-administered rules rather than one omnibus law: the Generative AI Interim Measures, the Algorithm Recommendation regulations, Deep Synthesis rules, and new Interim Measures for AI Anthropomorphic Interactive Services (effective 15 Jul 2026). AI governance now also has a basis directly in national law: the Cybersecurity Law was amended, effective 1 Jan 2026, to add a provision on the safe development of AI. No single comprehensive AI law has been enacted yet, though AI legislation is now an officially listed NPC Standing Committee preparatory item.",
     pdfSlug: "china",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "392": {
     id: "392",
@@ -580,7 +582,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Singapore's original MGF remains the core voluntary governance reference, paired with the AI Verify testing toolkit. IMDA released a companion Model AI Governance Framework for Agentic AI in January 2026, extending the same voluntary approach to agentic AI systems. Neither is binding cross-sector legislation.",
     pdfSlug: "singapore",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "356": {
     id: "356",
@@ -593,7 +595,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "MeitY notified binding amendments to the IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (G.S.R. 120(E), notified 10 February 2026), which took effect 20 February 2026, requiring labelling of synthetic/AI-generated content, user declarations, and takedown obligations. MeitY separately released the non-binding India AI Governance Guidelines (the \"Sutras\") in November 2025, not the same month as the IT Rules amendment. A further draft Second Amendment on intermediary compliance, released 30 March 2026 and revised 21 April 2026, remained unnotified as of the most recent tracking available. No standalone comprehensive AI statute has been identified beyond these IT Rules amendments.",
     pdfSlug: "india",
-    verifiedAt: "2026-10-26",
+    verifiedAt: "2026-11-30",
   },
   "036": {
     id: "036",
@@ -601,12 +603,13 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     slug: "australia",
     region: "Asia-Pacific",
     framework: "Guidance for AI Adoption (evolved from the Voluntary AI Safety Standard) + National AI Plan (existing law, no new AI statute)",
-    authority: "Department of Industry, Science and Resources",
+    authority:
+      "Department of Industry, Science and Resources; Prime Minister's Office (frontier AI safety legislation announced, not yet introduced)",
     status: "Voluntary framework",
     summary:
-      "The government's National AI Plan (December 2025) confirmed it will not proceed, for now, with the previously proposed mandatory guardrails for high-risk AI. In October 2025 the Department of Industry, Science and Resources streamlined the Voluntary AI Safety Standard's 10 guardrails into the 6-practice Guidance for AI Adoption. Australia relies on this voluntary guidance plus its existing, technology-neutral legal frameworks, with new AI-specific legislation reserved for if gaps emerge.",
+      "The government's National AI Plan (December 2025) confirmed it would not proceed, for now, with the previously proposed mandatory guardrails for high-risk AI generally, and the Department of Industry, Science and Resources' voluntary Guidance for AI Adoption (October 2025) remains the general-purpose reference. On 10 Nov 2026 the Prime Minister announced plans to legislate mandatory safety and security obligations specifically for frontier AI developers (security controls, risk management, independent model evaluation, incident notification, published safety frameworks), enforced by a proposed new AI safety regulator working alongside the Australian AI Safety Institute. No bill had been introduced in Parliament as of this review.",
     pdfSlug: "australia",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-11-30",
   },
   "554": {
     id: "554",
