@@ -230,7 +230,7 @@ const US_DETAIL: JurisdictionDetail = {
   ],
   keyDates: [
     { date: "14 May 2026", event: "Colorado repealed its original AI Act (SB 24-205) and replaced it with SB 26-189, dropping mandatory risk-management programmes, impact assessments and the standalone anti-discrimination duty." },
-    { date: "1 Jan 2027", event: "Colorado's replacement law takes effect — consumer notice for consequential automated decisions, adverse-outcome disclosure within 30 days, and three-year record retention. Enforcement depends on Attorney General rulemaking, currently subject to a court stay." },
+    { date: "1 Jan 2027", event: "Colorado's replacement law takes effect — consumer notice for consequential automated decisions, adverse-outcome disclosure within 30 days, and three-year record retention. The Attorney General adopted the implementing ADMT/Chatbot Safety Act rules on 19 Nov 2026 and has requested the formal AG opinion that precedes filing with the Secretary of State, the last procedural step before the rules become final." },
   ],
   enforcement:
     "State attorneys general for state AI statutes; federal sector regulators under existing authority. A federal executive order has directed the Justice Department to challenge state AI laws and threatened federal broadband funding over them, so the preemption question is live and unresolved.",
@@ -255,7 +255,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "No single federal AI law, and no federal preemption of state law. NIST's AI RMF is the voluntary national reference. Binding rules come from individual states, and that layer is unsettled rather than merely patchy — Colorado repealed and rewrote its AI Act in 2026, and a federal executive order now directs litigation against state AI laws.",
     pdfSlug: "united-states",
     detail: US_DETAIL,
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-12-07",
   },
   "124": {
     id: "124",
@@ -268,7 +268,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Bill C-27, which contained the Artificial Intelligence and Data Act (AIDA), died on the Order Paper when Parliament was prorogued in January 2025 and was not reinstated (confirmed via Parliament's LEGISinfo). No successor federal AI-specific bill has been identified as of this review; ISED's AIDA page remains archived. On 4 June 2026 ISED released a National Artificial Intelligence Strategy, \"AI for All\" — described on its own pages as a policy strategy, not legislation, and naming no specific AI bill before Parliament.",
     pdfSlug: "canada",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-12-07",
   },
   "484": {
     id: "484",
@@ -292,9 +292,9 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Brazilian Congress / ANPD",
     status: "Proposed / draft legislation",
     summary:
-      "A comprehensive, EU-style risk-tiered AI bill (PL 2338/2023) remains stalled in a Senate special committee (CTIA); per Congress's own bill tracker, the most recently recorded committee action dates to December 2024, with no Senate floor vote or transmission to the Chamber of Deputies as of this review. Brazilian press has reported a floor vote before the 2026 elections as unlikely. Brazil's data protection authority (ANPD) continues to exercise its existing LGPD automated-decision powers in the meantime.",
+      "A comprehensive, EU-style risk-tiered AI bill (PL 2338/2023) passed the Senate on 10 Dec 2024 and was transmitted to the Chamber of Deputies on 17 Mar 2025, per Congress's own bill tracker. The Chamber referred it to a Special Committee (chaired by Dep. Luísa Canziani, rapporteur Dep. Aguinaldo Ribeiro) to issue an opinion; as of this review the committee has not yet voted on a report — copyright provisions remain the main sticking point — and 2026 press reporting has repeatedly pushed back the expected vote date. Brazil's data protection authority (ANPD) continues to exercise its existing LGPD automated-decision powers in the meantime.",
     pdfSlug: "brazil",
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "250": {
     id: "250",
@@ -308,7 +308,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "As an EU member state, France applies the EU AI Act directly. The Act is risk-tiered (unacceptable / high / limited / minimal risk) and its obligations are phasing in on a multi-year timetable from 2024.",
     pdfSlug: "eu-france",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "276": {
     id: "276",
@@ -323,7 +323,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "Germany applies the EU AI Act directly as an EU member state. Its AI Act Implementation Act (KI-MIG) entered into force 29 Jul 2026, naming the Bundesnetzagentur as the central market surveillance authority and single point of contact, alongside sectoral supervisory bodies (e.g. BaFin for finance).",
     pdfSlug: "eu-germany",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "380": {
     id: "380",
@@ -396,7 +396,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
       "Ireland applies the EU AI Act directly as an EU member state and hosts EU headquarters for a number of AI-deploying multinationals, raising its practical enforcement profile. The AI Office of Ireland, established 2 Aug 2026 under the Regulation of Artificial Intelligence Act 2026, coordinates a distributed network of sectoral competent authorities.",
     pdfSlug: "eu-ireland",
     detail: EU_AI_ACT_DETAIL,
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "826": {
     id: "826",
@@ -424,7 +424,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Switzerland is not an EU member and still has no domestic AI-specific statute. It has signed, but not yet ratified, the Council of Europe Framework Convention on AI. Per the Federal Council's own update (kmu.admin.ch, 23 Sep 2026), the responsible departments are preparing a consultation draft to implement the Convention domestically, targeted for early 2027; existing law (the Federal Act on Data Protection and sector-specific rules) applies in the meantime.",
     pdfSlug: "switzerland",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-12-07",
   },
   "578": {
     id: "578",
@@ -448,10 +448,10 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Information Regulator (South Africa)",
     status: "In force",
     summary:
-      "South Africa has no standalone AI law. POPIA Section 71 remains the operative binding hook for automated-decision-making accountability, and the anchor for AIC's own methodology. The Draft National AI Policy (gazetted 10 Apr 2026) was withdrawn in full by Cabinet after fictitious/hallucinated sources were found in its reference list; government has said the policy will be reworked, with no confirmed republication date as of this review.",
+      "South Africa has no standalone AI law. POPIA Section 71 remains the operative binding hook for automated-decision-making accountability, and the anchor for AIC's own methodology. The Draft National AI Policy (gazetted 10 Apr 2026) was withdrawn in full by Cabinet after fictitious/hallucinated sources were found in its reference list. The redrafting team is due to submit a revised policy and discussion document to the Minister by 30 Nov 2026, with internal government consultation running December 2026 to February 2027 and a Cabinet submission targeted for March 2027 to approve gazetting it for public comment — a stated departmental target, not yet a firm commitment.",
     pdfSlug: "south-africa",
     detail: SOUTH_AFRICA_DETAIL,
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "404": {
     id: "404",
@@ -530,7 +530,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Israel has published a non-binding policy document (finalised Dec 2023, Ministry of Innovation, Science and Technology with the Ministry of Justice) proposing a principles-based, sector-led approach to AI regulation, drawing on existing regulators rather than a single new AI law. No AI-regulation bill is pending before the Knesset; a separate, narrower bill to designate AI data-centre server farms as national infrastructure passed its first reading in 2026 but is not an AI-governance statute.",
     pdfSlug: "israel",
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "156": {
     id: "156",
@@ -556,7 +556,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "Japan enacted the AI Promotion Act in 2025 (effective June 2025) — a binding but non-punitive framework law setting government AI-strategy duties and a business best-efforts obligation, enforced only through public disclosure rather than fines. The non-binding AI Guidelines for Business continue to apply alongside it.",
     pdfSlug: "japan",
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "410": {
     id: "410",
@@ -569,7 +569,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "South Korea's Basic Act on AI Development and Trust took effect on 22 January 2026 and remains in force. A partial amendment (Act No. 21311) and a revised Enforcement Decree took effect 21 July 2026, adding an AI product/service certification scheme with public-procurement incentives, an expanded definition of vulnerable groups, and new AI-usage-cost and startup-funding support — one of the first comprehensive binding AI statutes outside the EU, confirmed via the Korea Legislation Research Institute's statute mirror of the current law.go.kr text.",
     pdfSlug: "south-korea",
-    verifiedAt: "2026-11-16",
+    verifiedAt: "2026-12-07",
   },
   "702": {
     id: "702",
@@ -622,7 +622,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     summary:
       "No AI-specific statute has been enacted. MBIE's July 2025 Strategy for Artificial Intelligence and accompanying voluntary business guidance state that existing privacy and consumer-protection law applies to AI without additional regulatory overlay. A narrow Member's Bill (Deepfake Digital Harm and Exploitation Bill) targeting non-consensual sexual deepfakes passed its first reading and reached select committee in 2026, but is not a general AI-governance statute and has not been enacted.",
     pdfSlug: "new-zealand",
-    verifiedAt: "2026-11-02",
+    verifiedAt: "2026-12-07",
   },
 };
 
