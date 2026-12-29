@@ -146,4 +146,7 @@
   .home-page .story { padding: 20px 20px 0; }
   .home-page .story h2 { margin-top: 36px; }
   .home-page .screen { margin-right: -20px; min-height: 260px; }
+  /* Product screens are zoomed in to their top left corner, so their text can be read */
+  .home-page .screen .film { right: auto; bottom: auto; width: 190%; height: 190%; }
+  .home-page .area img:not([src*="signing"]) { width: 155%; max-width: none; height: 155%; }
 }
