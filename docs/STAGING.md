@@ -69,7 +69,7 @@ older code still runs against the newer database.
 | Variable | Value |
 |---|---|
 | `AIC_ENV` | `staging` (adds a noindex header to every response) |
-| `DATABASE_URL` | a separate staging database, **never production**: the contact, intake and Aware forms write to it. Leave it unset until that database exists; the register and forms cannot read or save. |
+| `DATABASE_URL` | a separate staging database, **never production**: the contact, intake and Aware forms write to it. Leave it unset until that database exists: until then the register and forms cannot read or save. |
 | `PLATFORM_INTERNAL_URL` | the staging platform's internal address, or unset |
 | `NEXT_PUBLIC_PLATFORM_URL` | the staging platform's address, or production's if there is none (the log in link only) |
 | `NEXT_PUBLIC_GA_ID` | unset, so staging visits stay out of the live figures |
