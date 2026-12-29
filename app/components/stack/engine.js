@@ -145,22 +145,26 @@ const here=()=>p<.4*pace?0:clamp(Math.floor(p/(SECTION*pace)+1e-6)+1,1,LAST);
 
 function draw(){
  const q=p/pace, T1=cubic(clamp(q/SHRINK,0,1)), T2=v[0], T3=v[1], trail=v[2], z=v.slice(3,8), solid=v.slice(8,13);
- const deep=sine(clamp(q/OPEN,0,1)), yaw=v[13]+TURN*q/SECTION, ca=Math.cos(yaw), sa=Math.sin(yaw), ct=Math.cos(TILT*T2), st=Math.sin(TILT*T2);
+ const phone=vw<768, deep=sine(clamp(q/OPEN,0,1)), yaw=(v[13]+TURN*q/SECTION)*(phone?mix(1,.62,T2*(1-trail)):1), ca=Math.cos(yaw), sa=Math.sin(yaw), ct=Math.cos(TILT*T2), st=Math.sin(TILT*T2);
  const over=1-T2, reveal=clamp((q-.26)/.26,0,1), late=clamp((T1-.75)/.25,0,1), hero=1-clamp((q-.16)/.4,0,1);
  // Camera: five plane heights away, always looking at the middle of the stack, shifted a little by the mouse
  const c=[eye[0],eye[1],DIST], cl=Math.hypot(...c), F=c.map(n=>-n/cl), rl=Math.hypot(F[2],F[0]), Rt=[-F[2]/rl,0,F[0]/rl], U=[Rt[1]*F[2]-Rt[2]*F[1],Rt[2]*F[0]-Rt[0]*F[2],Rt[0]*F[1]-Rt[1]*F[0]];
  // Three layouts, phone under 768, middle band to 1449, side by side from 1450
- const phone=vw<768, band=!wide, m=phone?1:band?.8:0, asp=vw/vh, tan=Math.tan(FOV/2);
- const zoom=band?Math.max(Math.min(vw,vh*(phone?.45:.5)-32)/vw,tan/Math.tan(29*Math.PI/180)):1;
- const w0=mix(1,.9,T2*(1-m)), size=mix(w0,w0/(vh/vw+.25),m)*(band&&!phone?mix(1,1.2,T2):1);
+ const band=!wide, m=phone?1:band?.8:0, asp=vw/vh, tan=Math.tan(FOV/2);
+ const zoom=band?Math.max(Math.min(vw,vh*.5-32)/vw,tan/Math.tan(29*Math.PI/180)):1;
+ const w0=mix(1,.9,T2*(1-m)), size=mix(w0,w0/(vh/vw+.25),m)*(band?mix(1,1.2,T2):1);
  const side=mix(24,16,m), top=mix(88,72,m), fit=(vh-338)/vh;
+ // On a phone the open layer is nearly as wide as the screen and turned less, so it and its labels can be read; its neighbours may run off
+ // the sides. split is where the words begin (the same sum as --split in stack.css), unit the height of a plane in pixels.
+ const split=phone?Math.max(vh*.45,Math.min(vh*.57,vh-300)):vh*.5, unit=Math.min(vw*mix(.42,mix(.52,.41,trail),T2),(split-64)/1.58);
+ const pz=unit*DIST*2*tan/vh, px=mix(-.1,mix(-.13,-.1,trail),T2), py=1-2*(split-40+14)/2/vh;
  const rise=wide?.05*vh*T2:0;                                      // side by side, the open stack sits a little higher so the trail's label has room below it
  const cam=(x,y,zz)=>{                                             // plane point to screen
-  zz*=deep;let X=(x*ca+zz*sa)*size,Z=(-x*sa+zz*ca)*size,Y=y*size;
+  zz*=deep;const s=phone?1:size;let X=(x*ca+zz*sa)*s,Z=(-x*sa+zz*ca)*s,Y=y*s;
   [Y,Z]=[Y*ct-Z*st,Y*st+Z*ct];
   const d=[X-c[0],Y-c[1],Z-c[2]],dot=n=>d[0]*n[0]+d[1]*n[1]+d[2]*n[2],w=dot(F);
-  let cx=dot(Rt)/tan/asp*zoom,cy=dot(U)/tan*zoom;
-  if(band)cy+=mix(1,1.95,T2)+.7;else cx+=T2*SHIFT[0]*(1-T3)+T3*SHIFT[1];
+  const zm=phone?pz:zoom;let cx=dot(Rt)/tan/asp*zm,cy=dot(U)/tan*zm;
+  if(phone){cx+=px*w;cy+=py*w}else if(band)cy+=mix(1,1.95,T2)+.7;else cx+=T2*SHIFT[0]*(1-T3)+T3*SHIFT[1];
   // full-screen panel to stack
   const hx=x/W*2*(1-2*side/vw),hy=mix(-1+2*side/vh,1-2*top/vh,y+.5);let gx=mix(hx,cx,T1),gy=mix(hy,cy,T1),gw=mix(1,w,T1);
   let nx=gx/gw,ny=gy/gw;
@@ -188,7 +192,7 @@ function draw(){
  flows();
  if(det>.01){ // behind the footage: outlines, connectors, and at each grid point how bright the footage is there right now, 000 to 255
   pane(-.5,det*mix(.25,1,T3));pane(-.4,det*.25*T3);pane(-.3,det*.25*T3);dashes(-.5,0,det*.75*T3);
-  if(shown>=0&&CLIPS[shown].ready)for(const b of GRID)text(bright(...b),b[0]+.035,b[1],-.5,wide?.026:.04,white(det*mix(.25,1,T3)*(.72+.28*Math.sin(6.14*clock+b[0]*9+b[1]*5))),1,0,MONO);
+  if(shown>=0&&CLIPS[shown].ready)for(const b of GRID)text(bright(...b),b[0]+.035,b[1],-.5,wide?.026:phone?10/unit:.04,white(det*mix(.25,1,T3)*(.72+.28*Math.sin(6.14*clock+b[0]*9+b[1]*5))),1,0,MONO);
  }
  for(let i=0;i<N;i++){
   const keep=Math.max(named,solid[i]);if(keep<.01&&reveal>=1){polys[i]=null;CLIPS[i].el.style.visibility='hidden';continue}
@@ -209,10 +213,10 @@ function draw(){
   if(art>.01){g.strokeStyle=white(art);g.stroke()}
   if(i===N-1&&reveal>.01)for(const t of TIES)mark(...t,zi,.55*reveal*mix(1,.3,T3)*(1-face)*named);
   // names: on the face when open, down the right edge while the stack is square on, along the top at the end
-  const fs=wide?.042:.058;
+  const fs=wide?.042:phone?12/unit:.058;                       // on a phone never under 12 pixels
   if(face>.4&&over>.01)text(LABEL[i],-W/2+.07,H/2-.075,zi,fs*1.1,white((face-.4)/.6*late*over));
-  const spine=late*clamp(1-T2*3,0,1)*(1-face);if(spine>.02)text(LABEL[i],W/2-.062,H/2-.07,zi,fs*(wide?.92:.8),white(spine),0,-1);
-  if(trail>.02)text(LABEL[i],-W/2+.05,H/2-.045,zi,fs*.95,white(trail*(1-face)));
+  const spine=late*Math.max(clamp(1-T2*3,0,1),phone?trail:0)*(1-face);if(spine>.02)text(LABEL[i],W/2-.062,H/2-.07,zi,fs*(wide?.92:phone?1:.8),white(spine),0,-1);
+  if(trail>.02&&!phone)text(LABEL[i],-W/2+.05,H/2-.045,zi,fs*.95,white(trail*(1-face)));
  }
   over4.forEach((o,i)=>{const f=CLIPS[i].el.style;f.zIndex=o?N-1-i:'';if(!o)return;const t=CLIPS[N-1].el.style;for(const k of['width','height','transform','borderRadius'])f[k]=t[k];f.opacity=o;f.visibility='visible'});
   for(let i=0;i<N;i++){ // three lines from each visible plane's edge into its block on the trail
@@ -223,23 +227,23 @@ function draw(){
   }
   { // the live outline of the picture on the nearest plane, with two fainter echoes behind it
   const on=reveal*Math.max(...solid);if(on>.02&&shown>=0){
-   [[0,0,mix(.9,.34,T3)],[5,.1,.26*(1-T3)],[10,.2,.2*(1-T3)]].forEach(([ago,dz,a],n)=>{const c=past[Math.min(ago,past.length-1)];if(!c||(n&&over>.5)||a<.02)return;g.beginPath();for(const l of c){const u=P(l[0],l[1],zf-dz),w=P(l[2],l[3],zf-dz);g.moveTo(u[0],u[1]);g.lineTo(w[0],w[1])}g.strokeStyle=white(a*on*mix(1,.8,over));g.lineWidth=hair;g.stroke()})}
+   [[0,0,mix(.9,.34,T3)],[5,.1,.26*(1-T3)],[10,.2,.2*(1-T3)]].forEach(([ago,dz,a],n)=>{const c=past[Math.min(ago,past.length-1)];if(!c||(n&&over>.5)||a<.02)return;g.beginPath();for(const l of c){const u=P(l[0],l[1],zf-dz),w=P(l[2],l[3],zf-dz);g.moveTo(u[0],u[1]);g.lineTo(w[0],w[1])}g.strokeStyle=white(a*on*mix(phone?.6:1,.8,over));g.lineWidth=hair;g.stroke()})}
  }
  if(fore>.01){ // in front of the footage: outlines, connectors and markers, then a frame around each thing that can be seen in it
   dashes(.5*over,zf,fore*mix(.75,.25,T3));pane(zf,fore*mix(.75,.19,T3));pane(.4,det*.25*(1-T3));pane(.3,det*.25*(1-T3));for(const t of TIES)mark(...t,zf,fore*mix(.75,.25,T3));
-  const c=CLIPS[open],a=det*clamp(solid[open]*2-1,0,1),zo=z[open],fs=wide?.03:.044;
+  const c=CLIPS[open],a=det*clamp(solid[open]*2-1,0,1),zo=z[open],fs=wide?.03:phone?Math.min(11.5/unit,.078):.044;
   if(a>.01)for(const k of c.see){const b=box(k,c.el.currentTime);if(!b)continue;const x=(b[0]-.5)*W,y=.5-b[1],w=b[2]*W,h=b[3],n=.045,tw=k[0].length*fs*.62+.03;
    g.beginPath();[[x,y,1,-1],[x+w,y,-1,-1],[x,y-h,1,1],[x+w,y-h,-1,1]].forEach(([X,Y,sx,sy])=>path([[X+sx*n,Y],[X,Y],[X,Y+sy*n]],zo));g.strokeStyle=white(a);g.lineWidth=hair*2;g.stroke();
    g.beginPath();path([[x+.012,y-.012],[x+.012+tw,y-.012],[x+.012+tw,y-.012-fs*1.7],[x+.012,y-.012-fs*1.7]],zo);g.fillStyle=`rgba(${BACK},${.78*a})`;g.fill();text(k[0],x+.027,y-.012-fs*.85,zo,fs,white(a),1,0,MONO)}
  }
  if(late>.01){ // the trail, drawn last because it runs nearest the viewer
-  const zF=.62,zB=-.6,k=Math.max(trail,over*.8);g.strokeStyle=white(mix(.6,1,k)*late);g.lineWidth=hair*mix(1.25,2,k);g.beginPath();path([[RX,RY]],zB);const f=P(RX,RY,zF),e=P(RX,RY-mix(phone?.24:band?.4:.3,.13,T2),zF);g.lineTo(...f);g.lineTo(...e);g.stroke();
+  const zF=.62,zB=-.6,k=Math.max(trail,over*.8);g.strokeStyle=white(mix(.6,1,k)*late);g.lineWidth=hair*mix(1.25,2,k);g.beginPath();path([[RX,RY]],zB);const f=P(RX,RY,zF),e=P(RX,RY-mix(phone?.24:band?.4:.3,.13,T2),zF);if(phone)e[1]=Math.min(e[1],split-30);g.lineTo(...f);g.lineTo(...e);g.stroke();
   for(let j=0;j<3;j++){const u=(clock*.16+j/3)%1,c=P(RX,RY,mix(zB,zF,u));g.beginPath();g.arc(c[0],c[1],2.6,0,7);g.fillStyle=white(late*Math.sin(u*3.1416));g.fill()}
   const n=.027;for(let i=0;i<N;i++){const on=Math.max(solid[i]*T2,trail,over);g.beginPath();path([[RX-n,RY+n],[RX+n,RY+n],[RX+n,RY-n],[RX-n,RY-n],[RX-n,RY+n]],z[i]);g.globalAlpha=late;g.fillStyle=on>.5?GOLD:GOLD_DIM;g.fill();g.globalAlpha=1;g.strokeStyle=white(mix(.6,1,on)*late);g.lineWidth=hair;g.stroke()}
   const fs=14;g.font=`500 ${fs}px ${FONT}`;
   const w=g.measureText('AIC Audit Trail').width+fs*1.7,h=fs*2.3,x=clamp(e[0]-w/2,12,vw-w-12);
   // never off the bottom of the window, wherever the mouse has moved the picture; never over the words when they are underneath
-  const floor=wide?vh-28:vh*(phone?.45:.5)+(phone?40:48)*over-8,y=Math.min(e[1],floor-h);
+  const floor=wide?vh-28:phone?split-20:vh*.5+48*over-8,y=Math.min(e[1],floor-h);
   g.globalAlpha=late;g.beginPath();g.roundRect(x,y,w,h,fs*.4);g.fillStyle=GOLD;g.fill();g.fillStyle=`rgb(${NAVY})`;g.textBaseline='middle';g.fillText('AIC Audit Trail',x+fs*.85,y+h/2+1);g.globalAlpha=1;
  }
  const day=1-cubic(clamp(q/OPEN,0,1));stage.style.background=`rgb(${BACK.split(',').map(n=>Math.round(mix(+n,255,day)))})`;
