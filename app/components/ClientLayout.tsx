@@ -1,11 +1,17 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
+  // The home page fills the whole window and moves one step per scroll, so it
+  // stands alone: no menu, footer or scroll-to-top button.
+  const pathname = usePathname();
+  if (pathname === "/") return <>{children}</>;
+
   return (
     <div className="min-h-screen flex flex-col font-sans bg-aic-paper">
       {/* Skip link — WCAG 2.4.1. Visually hidden until focused, so keyboard and

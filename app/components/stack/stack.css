@@ -1,0 +1,375 @@
+/* The home page: the AIC stack. Every rule is scoped to .aic-stack (or to a page
+   that contains it), because Next keeps a stylesheet loaded after the visitor
+   moves on to another page.
+   Host Grotesk and Geist Mono are self-hosted; --fit and --fit-mono tune their
+   letter spacing. */
+@font-face { font-family:"Host Grotesk";src:url(./host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap }
+@font-face { font-family:"Geist Mono";src:url(./geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap }
+.aic-stack {
+  --bg: #000;
+  --navy: #0a1628;
+  --ink: #0e1b2c;
+  --gold: #c9920a;
+  --gold-deep: #b07d08;
+  --sans: "Host Grotesk";
+  --mono: "Geist Mono";
+  --fit: -.014em;
+  --fit-mono: .02em;
+}
+.aic-stack,.aic-stack * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html:has(.aic-stack) {
+  background: #000;
+  scroll-behavior: auto;
+}
+html:has(.aic-stack) body {
+  background: #000;
+  overflow-x: clip;
+  touch-action: pinch-zoom;
+}
+.aic-stack {
+  color: #fff;
+  color-scheme: dark;
+  font: 400 14px/1.43 var(--sans),system-ui,sans-serif;
+  letter-spacing: calc(-.01em + var(--fit));
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+#track.aic-stack {
+  height: calc(100vh + var(--run,9.87)*100vh);
+  height: calc(100svh + var(--run,9.87)*100svh);
+}
+.aic-stack #stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  --pad: max(24px,calc(50vw - 640px));
+}
+.aic-stack #film {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+.aic-stack #film video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  object-fit: cover;
+  visibility: hidden;
+  will-change: transform;
+}
+.aic-stack canvas {
+  letter-spacing: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.aic-stack #words section {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s .25s;
+}
+.aic-stack #words section.on {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.aic-stack #words section>*,
+.aic-stack #words span {
+  opacity: 0;
+  transition: opacity .25s;
+}
+.aic-stack #words h1,
+.aic-stack #words h2,
+.aic-stack #words p {
+  opacity: 1;
+}
+.aic-stack #words .on>*,
+.aic-stack #words .on span {
+  opacity: 1;
+  transition: opacity .45s calc(var(--t,.5s) + var(--i,0)*28ms);
+}
+.aic-stack .hero,
+.aic-stack .c {
+  --t: 0s;
+}
+.aic-stack h1,
+.aic-stack h2 {
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1875;
+  letter-spacing: calc(-.01em + var(--fit));
+  margin: 0 0 15px;
+  text-wrap: balance;
+  color: #fff;
+}
+.aic-stack p {
+  margin: 0;
+  color: rgba(255,255,255,.7);
+  text-wrap: balance;
+}
+.aic-stack .hero h1 {
+  font-size: 64px;
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+.aic-stack .hero p {
+  color: rgba(255,255,255,.8);
+}
+.aic-stack .eye {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 11px/1.5 var(--mono),ui-monospace,monospace;
+  letter-spacing: calc(-.01em + var(--fit-mono));
+  color: var(--gold);
+  margin-bottom: 39px;
+  text-transform: uppercase;
+}
+.aic-stack .eye::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(0 0,100% 0,100% 100%);
+}
+.aic-stack #words .on .go {
+  transition: opacity .4s calc(var(--t) + var(--i)*28ms),background-color .4s calc(var(--t) + var(--i)*28ms + .35s),border-color .4s calc(var(--t) + var(--i)*28ms + .35s);
+}
+.aic-stack .go {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  margin-top: 40px;
+  height: 44px;
+  padding: 0 14px 0 16px;
+  font: 500 14px/1.5 var(--sans),system-ui,sans-serif;
+  letter-spacing: var(--fit);
+  color: #fff;
+  background: transparent;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.aic-stack .on .go {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+.aic-stack .on .go:hover {
+  transition-delay: 0s!important;
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+}
+.aic-stack .go::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 0 14px;
+  border: solid currentColor;
+  border-width: 1.2px 1.2px 0 0;
+  transform: rotate(45deg);
+}
+.aic-stack .go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.aic-stack #cue {
+  position: absolute;
+  right: max(40px,calc(50vw - 520px));
+  bottom: 9vh;
+  color: #fff;
+  pointer-events: none;
+  transition: opacity .25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.aic-stack #cue i {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 6px;
+  background: linear-gradient(#fff,#fff) 50% 50%/1px 12px no-repeat;
+}
+.aic-stack #cue i::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.aic-stack nav {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+}
+.aic-stack nav button {
+  width: 44px;
+  height: 30px;
+  padding: 0 10px 0 24px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.aic-stack nav button::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #fff;
+  opacity: .3;
+}
+.aic-stack nav button:hover::before {
+  opacity: .7;
+}
+.aic-stack nav button[aria-current]::before {
+  opacity: 1;
+}
+.aic-stack nav button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+.aic-stack #stage {
+  container-type: inline-size;
+}
+.aic-stack #words {
+  --col: min(150px,(100cqw - 136px)/12);
+  --x: calc((100cqw - 12*var(--col) - 88px)/2);
+}
+@media(min-width:1450px) {
+  .aic-stack #words section {
+    width: calc(3*var(--col) + 16px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .aic-stack #words .l {
+    left: calc(var(--x) + var(--col) + 8px);
+    margin-top: -49px;
+  }
+  .aic-stack #words .r {
+    left: calc(var(--x) + 8*var(--col) + 64px);
+  }
+  .aic-stack #words .c {
+    left: 50%;
+    width: calc(4*var(--col) + 24px);
+    top: auto;
+    bottom: 96px;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .aic-stack #words .hero {
+    width: min(84cqw,900px);
+    top: calc(50% + 32px);
+    bottom: auto;
+    transform: translate(-50%,-50%);
+  }
+}
+.aic-stack #brand {
+  position: absolute;
+  left: 48px;
+  top: 0;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+@media(max-width:1449px) {
+  .aic-stack #words section {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    max-width: 880px;
+    margin: 0 auto;
+    top: 50%;
+    bottom: auto;
+    transform: none;
+    text-align: center;
+  }
+  .aic-stack #words .c:not(.hero) {
+    top: calc(50% + 48px);
+  }
+  .aic-stack #words .hero {
+    top: calc(50% + 29px);
+    transform: translateY(-50%);
+  }
+  .aic-stack .eye {
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .aic-stack .go {
+    margin: 24px auto 0;
+  }
+}
+@media(max-width:767px) {
+  .aic-stack h1,
+  .aic-stack h2 {
+    font-size: 24px;
+  }
+  .aic-stack .hero h1 {
+    font-size: 32px;
+  }
+  .aic-stack .eye {
+    font-size: 10px;
+  }
+  .aic-stack #words section {
+    top: 45%;
+  }
+  .aic-stack #words .c:not(.hero) {
+    top: calc(45% + 40px);
+  }
+  .aic-stack #brand {
+    left: 32px;
+    height: 72px;
+  }
+  .aic-stack #cue {
+    right: 0;
+    left: 0;
+    text-align: center;
+    bottom: 44px;
+  }
+  .aic-stack nav button {
+    width: 32px;
+    padding: 0 6px 0 16px;
+  }
+  .aic-stack nav {
+    top: 25%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .aic-stack #words * {
+    transition: none!important;
+  }
+}
+/* Undo the site-wide defaults that would change this page: media capped at the
+   window's width, 44px tall flex buttons on phones, and borders counted inside
+   the small arrows. */
+.aic-stack #film video {
+  max-width: none;
+}
+.aic-stack nav button {
+  display: block;
+  min-height: 0;
+}
+.aic-stack ::before,
+.aic-stack ::after {
+  box-sizing: content-box;
+}

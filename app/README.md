@@ -4,7 +4,7 @@ The Next.js App Router: one folder per page or section, plus the API.
 
 | Path | Holds |
 | --- | --- |
-| `layout.tsx`, `page.tsx` | The root layout (fallback metadata, fonts, structured data) and the home page. |
+| `layout.tsx`, `page.tsx` | The root layout (fallback metadata, fonts, structured data) and the home page (`components/stack/`: the AIC stack, which stands alone without the menu and footer). |
 | `<section>/` | One folder per page or section, for example `certification`, `standard`, `registry`, `verify`, `aware`, `news`, `regulatory-map`. A section's `layout.tsx` usually sets its metadata with `pageMetadata()` from `lib/seo.ts`. |
 | `api/` | Route handlers: `contact`, `subscribers`, `alpha`, `assessment`, `aware`, `aware-badge`, `registry`, `standard`, `notion`, `health`. Each validates its input and is rate limited. |
 | `components/` | Site-wide components (navigation, footer, cookie consent, map, motion). `components/ui` holds the base UI primitives; `components/product` the platform tour. |
