@@ -7,10 +7,17 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
-  // The home page fills the whole window and moves one step per scroll, so it
-  // stands alone: no menu, footer or scroll-to-top button.
+  // The home page brings its own menu, which hides while the AIC stack plays
+  // (see app/components/home/HomeNav.tsx).
   const pathname = usePathname();
-  if (pathname === "/") return <>{children}</>;
+  if (pathname === "/") {
+    return (
+      <>
+        {children}
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col font-sans bg-aic-paper">

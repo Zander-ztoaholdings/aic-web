@@ -8,7 +8,7 @@
 export function startStack(track){
 const ending=new AbortController(),{signal}=ending;
 const $=s=>track.querySelector(s), stage=$('#stage'), cv=$('#c'), g=cv.getContext('2d');
-const secs=[...track.querySelectorAll('#words section')], names=secs.map(s=>s.querySelector('h1,h2').textContent), cue=$('#cue'), nav=$('nav'), brand=$('#brand');
+const secs=[...track.querySelectorAll('#words section')], names=secs.map(s=>s.querySelector('h1,h2').textContent), cue=$('#cue'), nav=$('nav');
 const FONT=getComputedStyle(track).getPropertyValue('--sans')+',system-ui,sans-serif';
 const MONO=getComputedStyle(track).getPropertyValue('--mono')+',ui-monospace,monospace';
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -21,7 +21,7 @@ const SHIFT=[1.4,-1.5];                         // sideways position of the two 
 const GAZE=[.6,.3], FOLLOW=.06;                 // how far the camera moves with the mouse, and its easing per frame
 const SECTION=1.41, OPEN=.47, SHRINK=.94;       // screens of scroll: per section, flat-to-deep, full-screen-to-panel
 const SWING=1000;                               // each move between poses, in ms
-const LAST=7, RUN=SECTION*7;                    // hero, overview, five layers, trail
+const LAST=7;                                   // hero, overview, five layers, trail
 const RX=W/2+.2, RY=-.3;                        // where the audit trail runs, beside the planes
 const BACK='0,0,0', NAVY='10,22,40', GOLD='#c9920a', GOLD_DIM='#8a6114';   // the site's own
 
@@ -123,14 +123,18 @@ function settle(now){
  const t=calm.matches?1:clamp((now-t0)/SWING,0,1),e=cubic(t),to=rest(stop);
  v=to.map((x,i)=>mix(from[i],x,e));return t<1;
 }
-const goal=()=>clamp(-track.getBoundingClientRect().top/vh,0,RUN*pace);
 const at=i=>i===0?0:i===1?1.17*pace:(SECTION*(i-1)+.7)*pace;
 // One gesture, one step. The page only ever travels between the eight stops; nothing in between is a resting place.
 const GLIDE=900, LOCK=1250;                     // ms: the travel itself, and how long before another gesture counts
 const OPENING=2100, OPEN_LOCK=1500;             // the first move, full screen to stack, is one long glide that starts briskly and settles slowly
-let step=0,glide=0,free=0;                       // stop we are at or heading for; running animation; when the next gesture is accepted
+let step=0,glide=0,free=0,hold=false,below=false;                       // stop we are at or heading for; running animation; when the next gesture is accepted
 const top_=i=>track.offsetTop+at(i)*vh;
+// The rest of the home page follows the last stop and scrolls freely. below: the visitor is down there. hold: they have just scrolled back
+// up into the stack, and it waits at its last stop until that scroll has run out, so a long flick cannot carry them past layers unseen.
+const past_=()=>scrollY>top_(LAST)+2;
+const goal=()=>hold?at(LAST):clamp(-track.getBoundingClientRect().top/vh,0,at(LAST));
 function go(i){
+ hold=below=false;
  const first=step+clamp(i,0,LAST)===1,time=first?OPENING:GLIDE;step=clamp(i,0,LAST);cancelAnimationFrame(glide);const a=scrollY,b=top_(step),s=performance.now();free=s+(calm.matches?400:first?OPEN_LOCK:LOCK);
  if(calm.matches){glide=0;scrollTo(0,b);return}
  const run=()=>{const t=clamp((performance.now()-s)/time,0,1);scrollTo(0,mix(a,b,first?1-(1-t)**2.6:sine(t)));glide=t<1?requestAnimationFrame(run):0};run();
@@ -239,19 +243,22 @@ function draw(){
   g.globalAlpha=late;g.beginPath();g.roundRect(x,y,w,h,fs*.4);g.fillStyle=GOLD;g.fill();g.fillStyle=`rgb(${NAVY})`;g.textBaseline='middle';g.fillText('AIC Audit Trail',x+fs*.85,y+h/2+1);g.globalAlpha=1;
  }
  const day=1-cubic(clamp(q/OPEN,0,1));stage.style.background=`rgb(${BACK.split(',').map(n=>Math.round(mix(+n,255,day)))})`;
- nav.style.opacity=clamp((q-.4)*5,0,1);nav.style.visibility=q>.4?'visible':'hidden';brand.style.transform=`translateY(${-Math.min(p,1)*vh}px)`;cue.style.opacity=+(q<=.165);
+ nav.style.opacity=clamp((q-.4)*5,0,1);nav.style.visibility=q>.4?'visible':'hidden';cue.style.opacity=+(q<=.165);
  const show=q<=.165?0:q<.55?-1:here();secs.forEach((el,i)=>el.classList.toggle('on',i===show));
  const cur=here();[...nav.children].forEach((x,i)=>i===cur?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current'));
 }
-let sized=false,loop=0;
-function size(){vw=stage.clientWidth;vh=stage.clientHeight;wide=vw>=1450;pace=vw<768?2.15/4.7:1;track.style.setProperty('--run',RUN*pace);const d=Math.min(devicePixelRatio||1,2);hair=1/d;cv.width=vw*d;cv.height=vh*d;dirty=true;if(sized&&!glide)scrollTo(0,top_(step));sized=true}
+let sized=false,loop=0,away=false;
+function size(){vw=stage.clientWidth;vh=stage.clientHeight;wide=vw>=1450;pace=vw<768?2.15/4.7:1;track.style.setProperty('--run',at(LAST)+1);const d=Math.min(devicePixelRatio||1,2);hair=1/d;cv.width=vw*d;cv.height=vh*d;dirty=true;if(sized&&!glide&&!below)scrollTo(0,top_(step));sized=true}
 function tick(t){
  const dt=Math.min(50,t-last);last=t;
+ // covered by the page below: stop drawing and pause the footage
+ if(scrollY>top_(LAST)+vh){if(!away){away=true;CLIPS.forEach(c=>c.el.pause())}loop=requestAnimationFrame(tick);return}
+ away=false;
  const to=goal(),was=p;
  p=calm.matches?to:Math.abs(to-p)<.0004?to:p+(to-p)*(1-Math.pow(.86,dt/16.67));
  // the mouse only takes hold once the panel has shrunk into the stack
- const hold=calm.matches?0:clamp((cubic(clamp(p/pace/SHRINK,0,1))-.2)/.8,0,1),k=1-Math.pow(1-FOLLOW,dt/16.67);
- for(const i of[0,1]){const m=mouse[i]*GAZE[i]*hold;eye[i]=Math.abs(m-eye[i])<.0002?m:eye[i]+(m-eye[i])*k}
+ const grip=calm.matches?0:clamp((cubic(clamp(p/pace/SHRINK,0,1))-.2)/.8,0,1),k=1-Math.pow(1-FOLLOW,dt/16.67);
+ for(const i of[0,1]){const m=mouse[i]*GAZE[i]*grip;eye[i]=Math.abs(m-eye[i])<.0002?m:eye[i]+(m-eye[i])*k}
  const moving=settle(t);if(!calm.matches)clock+=dt/1000;
  // the picture keeps playing whether or not anyone scrolls; it stands still for people who ask for less motion
  if(!calm.matches||dirty||moving||p!==was){film(v.slice(8,13).reduce((m,n,i,a)=>n>a[m]?i:m,4));opening(dt);draw();dirty=false}
@@ -265,31 +272,58 @@ cv.addEventListener('click',e=>{const i=hit(e);if(i>=0)go(here()===0?1:N+1-i)});
 cv.addEventListener('pointermove',e=>cv.style.cursor=hit(e)>=0?'pointer':'');
 // Wheel and trackpad: a flick keeps sending events long after the fingers lift. All of them belong to one gesture until there is a
 // pause, a change of direction, or a clear and lasting rise in speed, which only a new push can cause.
-let wheel=[],spent=0;
+// At the last stop a new push down is left to the browser, which scrolls on into the page below.
+let wheel=[],spent=0,wheeled=0;
+const inMenu=e=>e.target.closest?.('[data-home-nav],[role=dialog]');
+const leaving=d=>d>0&&step===LAST&&!glide&&!hold&&performance.now()>=free;
 addEventListener('wheel',e=>{
- if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
- e.preventDefault();if(!e.deltaY)return;
+ if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inMenu(e))return;
+ wheeled=performance.now();
+ if(below&&!hold)return;
+ const stay=()=>{if(e.cancelable)e.preventDefault()};
+ if(!e.deltaY)return stay();
  const now=e.timeStamp,d=Math.sign(e.deltaY),v=Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?400:1),prev=wheel.at(-1);
  if(!prev||now-prev.t>160||prev.d!==d){wheel=[];spent=0}
  wheel.push({t:now,d,v});if(wheel.length>12)wheel.shift();
+ if(hold){spent=1;return stay()}
  if(spent&&wheel.length>=8){const n=wheel.map(w=>w.v),low=Math.max(...n.slice(-7,-3)),[x,y,z]=n.slice(-3);if(Math.min(x,y,z)>low*1.5+4&&z>=x)spent=0}
+ if(!spent&&leaving(d))return;
+ stay();
  if(!spent&&wheel.reduce((m,w)=>m+w.v,0)>=4&&turn(d))spent=1
 },{passive:false,signal});
 // Touch: one swipe, one step, however long or fast it is
-let touch=null;
-addEventListener('touchstart',e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true,signal});
-addEventListener('touchmove',e=>{if(e.touches.length>1){touch=null;return}if(e.cancelable)e.preventDefault();if(!touch)return;
- const x=touch[0]-e.touches[0].clientX,y=touch[1]-e.touches[0].clientY;if(Math.abs(y)>28&&Math.abs(y)>Math.abs(x)){touch=null;turn(Math.sign(y))}},{passive:false,signal});
+let touch=null,native=false;
+addEventListener('touchstart',e=>{if(hold)release();native=!!inMenu(e)||below;touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true,signal});
+addEventListener('touchmove',e=>{if(native)return;if(e.touches.length>1){touch=null;return}
+ const x=touch?touch[0]-e.touches[0].clientX:0,y=touch?touch[1]-e.touches[0].clientY:0;
+ if(touch&&leaving(y)&&Math.abs(y)>Math.abs(x)){native=true;return}
+ if(e.cancelable)e.preventDefault();
+ if(touch&&Math.abs(y)>28&&Math.abs(y)>Math.abs(x)){touch=null;turn(Math.sign(y))}},{passive:false,signal});
 addEventListener('keydown',e=>{
- if(e.metaKey||e.ctrlKey||e.altKey||e.key===' '&&e.target.closest?.('button'))return;
+ if(e.metaKey||e.ctrlKey||e.altKey||inMenu(e)||e.key===' '&&e.target.closest?.('button'))return;
  const d={ArrowRight:1,ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];
- if(d){e.preventDefault();if(!e.repeat)turn(d)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:LAST)}},{signal});
+ if(e.key==='Home'){e.preventDefault();go(0)}
+ else if(d&&!below&&!leaving(d)){e.preventDefault();if(!e.repeat)turn(d)}},{signal});
 // Dragging the scroll bar, or the browser restoring a position: settle on the nearest stop
 let idle=0;
-addEventListener('scroll',()=>{if(glide)return;clearTimeout(idle);idle=setTimeout(()=>{if(glide)return;let n=0;for(let i=1;i<=LAST;i++)if(Math.abs(top_(i)-scrollY)<Math.abs(top_(n)-scrollY))n=i;if(Math.abs(top_(n)-scrollY)>2)go(n);else step=n},180)},{passive:true,signal});
+function release(){hold=false;setTimeout(()=>delete track.dataset.hold,100);step=LAST;scrollTo(0,top_(LAST))}
+function rest_(){
+ if(glide)return;
+ if(hold){
+  if(performance.now()-wheeled<160){idle=setTimeout(rest_,120);return}
+  if(top_(LAST)-scrollY<3*vh){release();return}
+  hold=false;delete track.dataset.hold;           // much further than a flick goes: the scroll bar was dragged up
+ }
+ let n=0;for(let i=1;i<=LAST;i++)if(Math.abs(top_(i)-scrollY)<Math.abs(top_(n)-scrollY))n=i;if(Math.abs(top_(n)-scrollY)>2)go(n);else step=n
+}
+addEventListener('scroll',()=>{
+ if(glide)return;clearTimeout(idle);
+ if(past_()){below=true;hold=false;delete track.dataset.hold;step=LAST;return}
+ if(below){below=false;hold=true;track.dataset.hold=''}                     // data-hold tells the menu to ignore the settling
+ idle=setTimeout(rest_,180)},{passive:true,signal});
 const ro=new ResizeObserver(size);ro.observe(stage);
 document.fonts?.ready.then(()=>dirty=true);
-size();p=goal();stop=clamp(Math.floor(p/(SECTION*pace)+1e-6),0,6);v=rest(stop);from=v;loop=requestAnimationFrame(tick);
+size();if(past_()){below=true;step=LAST}p=goal();stop=clamp(Math.floor(p/(SECTION*pace)+1e-6),0,6);v=rest(stop);from=v;loop=requestAnimationFrame(tick);
 return()=>{
  ending.abort();cancelAnimationFrame(loop);cancelAnimationFrame(glide);clearTimeout(idle);ro.disconnect();tracer?.remove();
  for(const c of CLIPS){c.el.pause();c.el.removeAttribute('src');c.el.load();c.el.remove()}

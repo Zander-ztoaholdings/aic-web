@@ -146,7 +146,7 @@ export const navGroups: NavGroup[] = [
 
 export const topLevelLinks: TopLevelLink[] = [];
 
-const CTA = { href: "/contact?topic=platform", label: "Book a walk-through" };
+export const CTA = { href: "/contact?topic=platform", label: "Book a walk-through" };
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

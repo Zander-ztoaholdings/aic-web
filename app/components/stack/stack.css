@@ -27,19 +27,19 @@ html:has(.aic-stack) {
 html:has(.aic-stack) body {
   background: #000;
   overflow-x: clip;
-  touch-action: pinch-zoom;
 }
 .aic-stack {
   color: #fff;
   color-scheme: dark;
+  touch-action: pan-y pinch-zoom;
   font: 400 14px/1.43 var(--sans),system-ui,sans-serif;
   letter-spacing: calc(-.01em + var(--fit));
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
 }
 #track.aic-stack {
-  height: calc(100vh + var(--run,9.87)*100vh);
-  height: calc(100svh + var(--run,9.87)*100svh);
+  height: calc(100vh + var(--run,10.16)*100vh);
+  height: calc(100svh + var(--run,10.16)*100svh);
 }
 .aic-stack #stage {
   position: sticky;
@@ -281,17 +281,6 @@ html:has(.aic-stack) body {
     transform: translate(-50%,-50%);
   }
 }
-.aic-stack #brand {
-  position: absolute;
-  left: 48px;
-  top: 0;
-  height: 88px;
-  display: flex;
-  align-items: center;
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--ink);
-}
 @media(max-width:1449px) {
   .aic-stack #words section {
     left: 24px;
@@ -335,10 +324,6 @@ html:has(.aic-stack) body {
   }
   .aic-stack #words .c:not(.hero) {
     top: calc(45% + 40px);
-  }
-  .aic-stack #brand {
-    left: 32px;
-    height: 72px;
   }
   .aic-stack #cue {
     right: 0;

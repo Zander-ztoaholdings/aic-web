@@ -5,16 +5,16 @@ import { startStack } from "./engine";
 import "./stack.css";
 
 /**
- * The home page: five layers of AI in a company, and one audit trail beside
+ * The top of the home page: five layers of AI in a company, and one audit trail beside
  * them. The words are here, so they are in the HTML a search engine or a screen
  * reader gets; engine.js draws the rest. Footage sources are in SOURCES.md.
  */
 export default function StackHome() {
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   useEffect(() => startStack(root.current!), []);
 
   return (
-    <main id="track" className="aic-stack" ref={root}>
+    <div id="track" className="aic-stack" ref={root}>
       <div id="stage">
         <div id="film" aria-hidden="true" />
         <canvas
@@ -72,11 +72,8 @@ export default function StackHome() {
           Scroll to explore
           <i />
         </div>
-        <div id="brand" aria-hidden="true">
-          AIC
-        </div>
         <nav aria-label="Layers" />
       </div>
-    </main>
+    </div>
   );
 }
