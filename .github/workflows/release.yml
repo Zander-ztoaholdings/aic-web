@@ -1,0 +1,82 @@
+# After every change to main, which Coolify puts live on aiccertified.cloud:
+#
+# 1. Tag it, so each version that went live has a permanent name:
+#    vYYYY.MM.DD, then vYYYY.MM.DD.2 for a second release the same day
+#    (South African time).
+# 2. Check it came through a release pull request from staging. If anything
+#    reaches main another way, an issue is opened and this run fails, so it
+#    cannot go unnoticed.
+#
+# This does not build or deploy the site: Coolify does, from main
+# (docs/DEPLOYMENT.md). The platform's release.yml has the same two jobs.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tag this release
+        id: tag
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          if git tag --points-at "$SHA" | grep -q '^v'; then
+            existing="$(git tag --points-at "$SHA" | grep '^v' | head -1)"
+            echo "Already tagged: $existing"
+            echo "tag=$existing" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          day="v$(TZ=Africa/Johannesburg date +%Y.%m.%d)"
+          tag="$day"; n=1
+          while git rev-parse -q --verify "refs/tags/$tag" >/dev/null; do n=$((n+1)); tag="$day.$n"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" "$SHA" -m "Release $tag"
+          git push origin "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Tagged $SHA as $tag" >> "$GITHUB_STEP_SUMMARY"
+
+  came-through-a-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the change came from a merged release pull request
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const sha = context.sha;
+            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ owner, repo, commit_sha: sha });
+            const release = prs.find((p) => p.merged_at && p.base.ref === 'main' && p.head.ref === 'staging');
+            if (release) {
+              core.summary.addRaw(`Came through release PR #${release.number}.`).write();
+              return;
+            }
+            const how = prs.length
+              ? `It came from pull request #${prs[0].number} (${prs[0].head.ref} into ${prs[0].base.ref}), not a release from staging.`
+              : 'It was pushed straight to main, not merged through a pull request.';
+            await github.rest.issues.create({
+              owner, repo,
+              title: `Main changed outside a release: ${sha.slice(0, 7)}`,
+              body: `Commit ${sha} reached main, and so production, without a release pull request from staging. ${how}\n\nPushed by: ${context.actor}\n\nCheck what it changed, and either keep it (and bring it into staging) or revert it on main.`,
+            });
+            core.setFailed(`Main changed outside a release. ${how}`);

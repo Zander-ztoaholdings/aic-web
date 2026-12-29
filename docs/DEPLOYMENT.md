@@ -2,7 +2,7 @@
 
 ## How the site runs
 
-Two Coolify apps from this repository: **aic-web** (production, from `main`, aiccertified.cloud) and the staging app (from `staging`, staging.aiccertified.cloud). Each push to those branches deploys automatically.
+The Coolify app **aic-web** deploys every change to `main` to aiccertified.cloud. A second app for the `staging` branch, at staging.aiccertified.cloud, is set up as described in [STAGING.md](STAGING.md); it must never use the production database.
 
 Coolify builds with **Nixpacks** (`nixpacks.toml`): `npm ci`, then `npm run build`, keeping `.next/cache` between builds. Node comes from `engines` in `package.json` (22.x). `*.tsbuildinfo` must never be committed: Nixpacks mounts a cache volume at that path and a committed file crashes the container.
 
