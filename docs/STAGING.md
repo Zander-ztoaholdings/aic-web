@@ -1,15 +1,19 @@
 # Staging and releases
 
-Two copies of each app run in Coolify: **production** (deploys from `main`) and
-**staging** (deploys from `staging`). Every change is checked on staging before
-it reaches production, and every production release is tagged.
+`main` is the live site: Coolify deploys every change to it to
+aiccertified.cloud. `staging` is where changes are gathered and checked first.
+Every production release is tagged. The platform repository works the same way.
+
+A staging **site** at staging.aiccertified.cloud, deploying from `staging`,
+needs its own app and database in Coolify (settings at the end of this page).
+Until it is confirmed running, check a change on your own machine: see step 5.
 
 ## Branches
 
 | Branch | Lives | Deploys to | Changed by |
 |---|---|---|---|
 | `main` | Always | Production | Pull request from `staging` only |
-| `staging` | Always | Staging | Pull requests from task branches |
+| `staging` | Always | The staging site, once it is set up | Pull requests from task branches |
 | `o1/agent-queue` and so on | One task | Nowhere | Commits while the task is worked on |
 
 A task branch is named after the objective it serves and the task:
@@ -28,10 +32,11 @@ if a task would take more than a few days, split it.
 2. **Work and commit** on the branch. Push it: `git push -u origin o1/agent-queue`.
 3. **Open a pull request into `staging`.** Fill in the template: the vault task,
    what changed, and the migrations it needs. CI runs on the pull request.
-4. **Merge when CI is green.** Coolify deploys staging.
-5. **Run any migration on the staging database**, then check the change on staging:
-   - website: https://staging.aiccertified.cloud
-   - platform: https://staging-app.aiccertified.cloud
+4. **Merge only when type check, lint, tests and the build are green.**
+5. **Check the change on staging.** On your own machine:
+   `git checkout staging && git pull && npm ci && npm run build && npm start`,
+   then open http://localhost:3000. Once the staging site runs: apply any
+   migration to the staging database, then open https://staging.aiccertified.cloud.
 6. **If it is wrong**, fix it on a new branch from `staging` and repeat. Nothing
    reaches production until step 7.
 
@@ -43,15 +48,14 @@ until its last task lands.
 
 7. **Run any migration on production first** (docs/DATABASE.md says how), and
    tick it in the pull request.
-8. **Open a pull request from `staging` into `main`** and merge it when CI is
-   green. Production deploys from `main`.
-9. **Tag the release** on `main`, with the date and what went out:
-   ```
-   git checkout main && git pull
-   git tag -a v2026.11.06 -m "Agent queue (O1). Migrations: 031."
-   git push origin v2026.11.06
-   ```
-   Two releases on one day: `v2026.11.06.2`.
+8. **Open a pull request from `staging` into `main`.** Zander reviews it and,
+   when CI is green, merges it on GitHub with **Create a merge commit** (a squash
+   makes the next release look like a conflict). Coolify deploys `main` to the
+   live site.
+9. **The release is tagged by itself.** `.github/workflows/release.yml` tags
+   every change to `main` (`v2026.11.06`, then `v2026.11.06.2` for a second
+   release that day). It also opens an issue and fails if anything reaches
+   `main` without a release pull request from `staging`.
 10. **Check production** (`/api/health`, and the change itself).
 
 ## Going back
@@ -60,22 +64,20 @@ To return production to the last good release, redeploy its tag in Coolify, or
 open a pull request that reverts the bad merge. Migrations are additive, so the
 older code still runs against the newer database.
 
-## Staging settings (Coolify, staging apps only)
+## Staging site settings (Coolify, staging app only)
 
 | Variable | Value |
 |---|---|
 | `AIC_ENV` | `staging` (adds a noindex header to every response) |
-| `DATABASE_URL` | the staging database, never production |
-| `AUTH_SECRET` / `NEXTAUTH_SECRET` | different from production |
-| `AUTH_URL` / `NEXTAUTH_URL` | `https://staging-app.aiccertified.cloud` |
-| `AIC_WEB_INTERNAL_URL` | the staging website's internal address |
-| `PLATFORM_INTERNAL_URL` | the staging platform's internal address |
-| `NEXT_PUBLIC_PLATFORM_URL` | `https://staging-app.aiccertified.cloud` |
-| `NEXT_PUBLIC_WEB_URL` | `https://staging.aiccertified.cloud` |
+| `DATABASE_URL` | a separate staging database, **never production**: the contact, intake and Aware forms write to it. Leave it unset until that database exists: until then the register and forms cannot read or save. |
+| `PLATFORM_INTERNAL_URL` | the staging platform's internal address, or unset |
+| `NEXT_PUBLIC_PLATFORM_URL` | the staging platform's address, or production's if there is none (the log in link only) |
+| `NEXT_PUBLIC_GA_ID` | unset, so staging visits stay out of the live figures |
 | `RESEND_API_KEY` | a separate key, or unset so no email is sent |
+| `NOTION_CONTACT_DATABASE_ID` | unset, so test enquiries do not reach the real list |
 
-Turn on Coolify's basic-auth protection for both staging apps as well; the
-noindex header is the backstop if it is ever switched off.
+Turn on Coolify's basic-auth protection as well; the noindex header is the
+backstop if it is ever switched off.
 
 ## Data
 

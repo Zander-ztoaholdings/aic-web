@@ -44,9 +44,9 @@ const CLIPS=[
  {file:'data',see:[['Scan sheet',[1.5,.16,.03,.31,.81],[4.5,.17,.03,.29,.82],[7.5,.17,.03,.3,.83]],['One scan',[1.5,.275,.31,.07,.16],[4.5,.285,.31,.07,.16],[7.5,.295,.32,.07,.16]],['Reviewer',[1.5,.56,.13,.22,.56],[4.5,.58,.13,.21,.56],[7.5,.55,.14,.24,.55]]]},
  {file:'model',from:2,see:[['Prompt',[0,.23,.34,.54,.32],[1.85,.23,.34,.54,.32]],['Model code',[2,.38,.22,.22,.72],[2.6,.38,.22,.22,.72],[4.5,.37,.25,.24,.68]]]},
  {file:'network',soft:2,lift:.9,see:[['Cluster',[0,.03,.17,.3,.27]],['Node',[0,.435,.35,.135,.17]],['Cluster',[0,.79,.12,.17,.27]]]},
- {file:'screens',soft:3,lift:.85,see:[['Screen',[0,0.245,0.275,0.425,0.475],[1,0.205,0.25,0.48,0.54],[2,0.175,0.23,0.525,0.56],[3,0.16,0.2,0.56,0.59],[4,0.155,0.2,0.58,0.61],[5,0.15,0.15,0.595,0.65],[6,0.135,0.17,0.595,0.63],[7,0.115,0.2,0.59,0.62],[7.45,0.115,0.2,0.59,0.62],[7.8,0.245,0.275,0.425,0.475]],['Keyboard',[0,0.43,0.76,0.25,0.18],[1,0.42,0.82,0.27,0.17],[2,0.41,0.82,0.28,0.17],[3,0.41,0.83,0.3,0.16],[4,0.41,0.85,0.33,0.14],[5,0.41,0.83,0.33,0.16],[6,0.4,0.79,0.3,0.2],[7,0.4,0.8,0.3,0.19],[7.45,0.4,0.8,0.3,0.19],[7.8,0.43,0.76,0.25,0.18]]]}
+ {file:'office',soft:3,lift:.85,see:[['Dashboard',[0,.27,.285,.112,.125]],['Person',[0,.072,.7,.12,.29],[7.2,.053,.7,.12,.29],[8,.072,.7,.12,.29]],['Screen',[0,.543,.78,.163,.215],[7.2,.509,.78,.163,.215],[8,.543,.78,.163,.215]]]}
 ];
-for(const c of CLIPS){const e=c.el=document.createElement('video');e.muted=e.loop=e.playsInline=true;e.preload=c.file==='screens'?'auto':'metadata';e.poster=`/stack/clips/${c.file}.jpg`;e.src=`/stack/clips/${c.file}.mp4`;e.addEventListener('loadeddata',()=>dirty=true);$('#film').append(e);}
+for(const c of CLIPS){const e=c.el=document.createElement('video');e.muted=e.loop=e.playsInline=true;e.preload=c.file==='office'?'auto':'metadata';e.poster=`/stack/clips/${c.file}.jpg`;e.src=`/stack/clips/${c.file}.mp4`;e.addEventListener('loadeddata',()=>dirty=true);$('#film').append(e);}
 // The brightness maps behind the outlines are large, so they arrive after the page has started.
 const addTraces=()=>{for(const c of CLIPS){const n=window.TRACES?.[c.file];if(n&&!c.small){c.n=n.n;c.small=new Image;c.small.onload=()=>{c.ready=true;dirty=true};c.small.src=n.src}}};
 let tracer=null;

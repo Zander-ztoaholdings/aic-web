@@ -45,7 +45,7 @@ Pages that read the database (register, verification, forms) need `DATABASE_URL`
 
 ## Deploying
 
-Coolify builds the site with Nixpacks: `main` to production, `staging` to staging.aiccertified.cloud. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+`main` is the live site: Coolify builds it with Nixpacks and deploys every change. Work goes into `staging` first, through a pull request, and reaches `main` in a release. See [docs/STAGING.md](docs/STAGING.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Security
 
