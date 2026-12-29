@@ -44,9 +44,9 @@ const CLIPS=[
  {file:'data',see:[['Scan sheet',[1.5,.16,.03,.31,.81],[4.5,.17,.03,.29,.82],[7.5,.17,.03,.3,.83]],['One scan',[1.5,.275,.31,.07,.16],[4.5,.285,.31,.07,.16],[7.5,.295,.32,.07,.16]],['Reviewer',[1.5,.56,.13,.22,.56],[4.5,.58,.13,.21,.56],[7.5,.55,.14,.24,.55]]]},
  {file:'model',from:2,see:[['Prompt',[0,.23,.34,.54,.32],[1.85,.23,.34,.54,.32]],['Model code',[2,.38,.22,.22,.72],[2.6,.38,.22,.22,.72],[4.5,.37,.25,.24,.68]]]},
  {file:'network',soft:2,lift:.9,see:[['Cluster',[0,.03,.17,.3,.27]],['Node',[0,.435,.35,.135,.17]],['Cluster',[0,.79,.12,.17,.27]]]},
- {file:'datawall',soft:3,lift:.85,see:[['Data',[0,.262,.195,.24,.275]],['Person',[0,.665,.265,.32,.665],[1,.64,.265,.32,.665],[2,.605,.26,.32,.665],[3,.572,.26,.32,.665],[4,.53,.265,.32,.665],[5,.572,.26,.32,.665],[6,.605,.26,.32,.665],[7,.64,.265,.32,.665],[8,.665,.265,.32,.665]]]}
+ {file:'office',soft:3,lift:.85,see:[['Dashboard',[0,.27,.285,.112,.125]],['Person',[0,.072,.7,.12,.29],[7.2,.053,.7,.12,.29],[8,.072,.7,.12,.29]],['Screen',[0,.543,.78,.163,.215],[7.2,.509,.78,.163,.215],[8,.543,.78,.163,.215]]]}
 ];
-for(const c of CLIPS){const e=c.el=document.createElement('video');e.muted=e.loop=e.playsInline=true;e.preload=c.file==='datawall'?'auto':'metadata';e.poster=`/stack/clips/${c.file}.jpg`;e.src=`/stack/clips/${c.file}.mp4`;e.addEventListener('loadeddata',()=>dirty=true);$('#film').append(e);}
+for(const c of CLIPS){const e=c.el=document.createElement('video');e.muted=e.loop=e.playsInline=true;e.preload=c.file==='office'?'auto':'metadata';e.poster=`/stack/clips/${c.file}.jpg`;e.src=`/stack/clips/${c.file}.mp4`;e.addEventListener('loadeddata',()=>dirty=true);$('#film').append(e);}
 // The brightness maps behind the outlines are large, so they arrive after the page has started.
 const addTraces=()=>{for(const c of CLIPS){const n=window.TRACES?.[c.file];if(n&&!c.small){c.n=n.n;c.small=new Image;c.small.onload=()=>{c.ready=true;dirty=true};c.small.src=n.src}}};
 let tracer=null;
