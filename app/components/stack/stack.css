@@ -324,13 +324,28 @@ html:has(.aic-stack) body {
     font-size: 20px;
   }
   .aic-stack .eye {
-    font-size: 10px;
+    font-size: 12px;
+    margin-bottom: 14px;
   }
-  .aic-stack #words section {
-    top: 45%;
+  .aic-stack #words h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
   }
+  .aic-stack p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .aic-stack .go {
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  /* Where the words begin; engine.js works out the same line for the picture above */
+  .aic-stack #stage {
+    --split: max(45%,min(57%,100% - 300px));
+  }
+  .aic-stack #words section,
   .aic-stack #words .c:not(.hero) {
-    top: calc(45% + 40px);
+    top: var(--split);
   }
   .aic-stack #cue {
     right: 0;
@@ -343,7 +358,12 @@ html:has(.aic-stack) body {
     padding: 0 6px 0 16px;
   }
   .aic-stack nav {
-    top: 25%;
+    top: calc(var(--split)/2);
+  }
+}
+@media(max-width:767px) and (max-height:700px) {
+  .aic-stack p {
+    font-size: 15px;
   }
 }
 /* Short windows, such as a phone held sideways: keep the button on screen */
