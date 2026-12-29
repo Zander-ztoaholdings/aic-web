@@ -1,11 +1,24 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
+  // The home page brings its own menu, which hides while the AIC stack plays
+  // (see app/components/home/HomeNav.tsx).
+  const pathname = usePathname();
+  if (pathname === "/") {
+    return (
+      <>
+        {children}
+        <Footer />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col font-sans bg-aic-paper">
       {/* Skip link — WCAG 2.4.1. Visually hidden until focused, so keyboard and

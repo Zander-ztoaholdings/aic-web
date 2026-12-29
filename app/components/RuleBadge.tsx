@@ -4,10 +4,10 @@
  * restrict use of their logos, and an official mark beside AIC's name would
  * suggest an endorsement or accreditation AIC does not hold.
  */
-export default function RuleBadge({ id, top, bottom, ring }: { id: string; top: string; bottom: string; ring: string }) {
+export default function RuleBadge({ id, top, bottom, ring, className = "h-[76px] w-[76px]" }: { id: string; top: string; bottom: string; ring: string; className?: string }) {
   const pathId = `rule-ring-${id}`;
   return (
-    <svg viewBox="0 0 100 100" className="h-[76px] w-[76px] shrink-0" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 100 100" className={`shrink-0 ${className}`} aria-hidden="true" focusable="false">
       <defs>
         <path id={pathId} d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
       </defs>
