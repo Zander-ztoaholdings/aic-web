@@ -123,6 +123,14 @@ export default function HomeSections() {
           </div>
         </section>
 
+        <section className="block offer" aria-labelledby="offer-title">
+          <h2 id="offer-title">Get certified, or get help setting up.</h2>
+          <div>
+            <p>Either way, setup is intuitive and we do the heavy lifting on governance.</p>
+            <p>We never do both for the same organisation.</p>
+          </div>
+        </section>
+
         <section className="block" aria-labelledby="platform-title">
           <div className="grid">
             <div className="card story tall">
@@ -134,7 +142,6 @@ export default function HomeSections() {
                 you already use. Nothing in it raises or lowers your chance of certification; it
                 is where the record lives that an audit then tests.
               </p>
-              <p className="promise">AIC never certifies a system it helped set up.</p>
               <Link href="/platform" className="button gold">See what the platform does</Link>
               <div className="screen">
                 <LazyFilm src="/media/platform-tour.mp4" poster="/media/platform-tour-poster.jpg" />
