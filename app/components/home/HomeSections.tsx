@@ -126,7 +126,7 @@ export default function HomeSections() {
         <section className="block offer" aria-labelledby="offer-title">
           <h2 id="offer-title">Get certified, or get help setting up.</h2>
           <div>
-            <p>Either way, setup is intuitive and we do the heavy lifting on governance.</p>
+            <p>Either way, setup is intuitive and our platform does the heavy lifting on governance.</p>
             <p>We never do both for the same organisation.</p>
           </div>
         </section>
