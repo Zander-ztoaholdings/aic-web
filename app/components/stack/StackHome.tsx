@@ -24,10 +24,16 @@ export default function StackHome() {
         />
         <div id="words">
           <section className="c hero" data-name="Start">
-            {/* The AIC logo's frame and letters; its small print can't be read at this size. */}
-            <svg viewBox="0 0 110 110" role="img" aria-label="AIC">
-              <path d="M36,1 H1 V109 H36 M74,1 H109 V109 H74" />
-              <text x="58" y="69.5">AIC</text>
+            {/* Drawn here rather than loaded as an image, so it gets the page's Space Grotesk. */}
+            <svg viewBox="0 0 110 180" role="img" aria-label="AIC: methodology assessed, aiccertified.cloud">
+              <path d="M36,1 L1,1 L1,179 L36,179 M74,1 L109,1 L109,179 L74,179" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="square" />
+              <g fill="#fff" textAnchor="middle" fontFamily="'Space Grotesk','Helvetica Neue',Arial,sans-serif">
+                <text x="55" y="21" fontSize="7.5" letterSpacing="2.5">METHODOLOGY</text>
+                <text x="55" y="33" fontSize="7.5" letterSpacing="2.5">ASSESSED</text>
+                <text x="55" y="100" fontSize="42" fontWeight="700" letterSpacing="6">AIC</text>
+                <text x="55" y="153" fontSize="5.5" letterSpacing="1.5" opacity="0.6">AICCERTIFIED.CLOUD</text>
+              </g>
+              <path d="M8,43 H102 M8,126 H102" stroke="#fff" opacity="0.4" />
             </svg>
             <h1>Five layers of AI in a company, and one audit trail designed to run alongside.</h1>
           </section>
