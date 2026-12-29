@@ -150,6 +150,7 @@ function draw(){
  const zoom=band?Math.max(Math.min(vw,vh*(phone?.45:.5)-32)/vw,tan/Math.tan(29*Math.PI/180)):1;
  const w0=mix(1,.9,T2*(1-m)), size=mix(w0,w0/(vh/vw+.25),m)*(band&&!phone?mix(1,1.2,T2):1);
  const side=mix(24,16,m), top=mix(88,72,m), fit=(vh-338)/vh;
+ const rise=wide?.05*vh*T2:0;                                      // side by side, the open stack sits a little higher so the trail's label has room below it
  const cam=(x,y,zz)=>{                                             // plane point to screen
   zz*=deep;let X=(x*ca+zz*sa)*size,Z=(-x*sa+zz*ca)*size,Y=y*size;
   [Y,Z]=[Y*ct-Z*st,Y*st+Z*ct];
@@ -160,7 +161,7 @@ function draw(){
   const hx=x/W*2*(1-2*side/vw),hy=mix(-1+2*side/vh,1-2*top/vh,y+.5);let gx=mix(hx,cx,T1),gy=mix(hy,cy,T1),gw=mix(1,w,T1);
   let nx=gx/gw,ny=gy/gw;
   if(wide){const k=T1*(1-T2),bias=vw>vh+200?1.5:1,yy=(ny*bias-1)*fit+1-176/vh;nx=mix(nx,nx*bias*fit,k);ny=mix(ny,yy,k)}
-  return[(nx+1)/2*vw,(1-ny)/2*vh];
+  return[(nx+1)/2*vw,(1-ny)/2*vh-rise];
  };
  const P=cam, path=(pts,zz)=>{pts.forEach((n,i)=>{const o=P(n[0],n[1],zz);i?g.lineTo(o[0],o[1]):g.moveTo(o[0],o[1])})};
  // text lying on a plane; ax, ay is its reading direction
@@ -232,7 +233,9 @@ function draw(){
   for(let j=0;j<3;j++){const u=(clock*.16+j/3)%1,c=P(RX,RY,mix(zB,zF,u));g.beginPath();g.arc(c[0],c[1],2.6,0,7);g.fillStyle=white(late*Math.sin(u*3.1416));g.fill()}
   const n=.027;for(let i=0;i<N;i++){const on=Math.max(solid[i]*T2,trail,over);g.beginPath();path([[RX-n,RY+n],[RX+n,RY+n],[RX+n,RY-n],[RX-n,RY-n],[RX-n,RY+n]],z[i]);g.globalAlpha=late;g.fillStyle=on>.5?GOLD:GOLD_DIM;g.fill();g.globalAlpha=1;g.strokeStyle=white(mix(.6,1,on)*late);g.lineWidth=hair;g.stroke()}
   const fs=14;g.font=`500 ${fs}px ${FONT}`;
-  const w=g.measureText('AIC Audit Trail').width+fs*1.7,h=fs*2.3,x=clamp(e[0]-w/2,12,vw-w-12),y=e[1];
+  const w=g.measureText('AIC Audit Trail').width+fs*1.7,h=fs*2.3,x=clamp(e[0]-w/2,12,vw-w-12);
+  // never off the bottom of the window, wherever the mouse has moved the picture; never over the words when they are underneath
+  const floor=wide?vh-28:vh*(phone?.45:.5)+(phone?40:48)*over-8,y=Math.min(e[1],floor-h);
   g.globalAlpha=late;g.beginPath();g.roundRect(x,y,w,h,fs*.4);g.fillStyle=GOLD;g.fill();g.fillStyle=`rgb(${NAVY})`;g.textBaseline='middle';g.fillText('AIC Audit Trail',x+fs*.85,y+h/2+1);g.globalAlpha=1;
  }
  const day=1-cubic(clamp(q/OPEN,0,1));stage.style.background=`rgb(${BACK.split(',').map(n=>Math.round(mix(+n,255,day)))})`;

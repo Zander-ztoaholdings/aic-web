@@ -354,6 +354,18 @@ html:has(.aic-stack) body {
     top: 25%;
   }
 }
+/* Short windows, such as a phone held sideways: keep the button on screen */
+@media(max-width:1449px) and (max-height:480px) {
+  .aic-stack .eye {
+    margin-bottom: 8px;
+  }
+  .aic-stack #words h2 {
+    margin-bottom: 6px;
+  }
+  .aic-stack .go {
+    margin-top: 12px;
+  }
+}
 @media(prefers-reduced-motion:reduce) {
   .aic-stack #words * {
     transition: none!important;
