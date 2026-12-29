@@ -134,6 +134,7 @@ export default function HomeSections() {
                 you already use. Nothing in it raises or lowers your chance of certification; it
                 is where the record lives that an audit then tests.
               </p>
+              <p className="promise">AIC never certifies a system it helped set up.</p>
               <Link href="/platform" className="button gold">See what the platform does</Link>
               <div className="screen">
                 <LazyFilm src="/media/platform-tour.mp4" poster="/media/platform-tour-poster.jpg" />

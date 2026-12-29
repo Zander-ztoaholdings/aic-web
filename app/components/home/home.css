@@ -115,6 +115,7 @@
 .home-page .story .tag i { background: var(--gold); }
 .home-page .story h2 { margin: 56px 0 20px; }
 .home-page .story p { max-width: 56ch; color: rgba(255, 255, 255, 0.75); }
+.home-page .story .promise { margin-top: 16px; color: #fff; }
 .home-page .story .button { width: fit-content; margin: 28px 0 48px; }
 .home-page .screen { position: relative; flex: 1; min-height: 340px; margin: auto -28px 0 0; border-radius: 12px 0 0 0; overflow: hidden; background: #fff; }
 .home-page .screen .film :is(img, video) { object-position: left top; }
