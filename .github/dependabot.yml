@@ -1,10 +1,15 @@
 # Weekly dependency updates, grouped so they arrive as one pull request per
 # ecosystem rather than thirty. Security updates are raised immediately
 # regardless of this schedule once Dependabot alerts are on.
+#
+# Every update goes to staging, like any other change, and reaches main only
+# in a release (docs/STAGING.md). Major versions are left out of the routine
+# updates: each is its own planned task on a branch.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: staging
     schedule:
       interval: weekly
       day: monday
@@ -12,7 +17,14 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Kept on the Node version the server runs (22).
+      - dependency-name: "@types/node"
+        versions: [">=23"]
   - package-ecosystem: github-actions
     directory: /
+    target-branch: staging
     schedule:
       interval: monthly

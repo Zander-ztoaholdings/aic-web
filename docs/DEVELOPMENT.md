@@ -11,7 +11,7 @@ For a local database, point `DATABASE_URL` at a Postgres of your own and apply t
 
 ## Checks before you commit
 
-CI runs these on every push and pull request (type check, tests, production build); run them first.
+CI runs these on every pull request and every push to `staging` or `main` (type check, lint, tests, production build); run them first.
 
 ```bash
 npm run type-check
