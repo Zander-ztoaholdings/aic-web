@@ -23,9 +23,13 @@ export default function StackHome() {
           aria-label="Five see-through planes stacked front to back: Operation, Orchestration, Model, Data, Infrastructure. The AIC Audit Trail runs beside them and every plane feeds into it."
         />
         <div id="words">
-          <section className="c hero">
-            <h1>The AIC stack</h1>
-            <p>Five layers of AI in a company, and one audit trail designed to run alongside.</p>
+          <section className="c hero" data-name="Start">
+            {/* The AIC logo's frame and letters; its small print can't be read at this size. */}
+            <svg viewBox="0 0 110 110" role="img" aria-label="AIC">
+              <path d="M36,1 H1 V109 H36 M74,1 H109 V109 H74" />
+              <text x="58" y="69.5">AIC</text>
+            </svg>
+            <h1>Five layers of AI in a company, and one audit trail designed to run alongside.</h1>
           </section>
           <section className="c">
             <h2>Every layer, one trail</h2>

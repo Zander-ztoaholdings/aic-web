@@ -8,7 +8,7 @@
 export function startStack(track){
 const ending=new AbortController(),{signal}=ending;
 const $=s=>track.querySelector(s), stage=$('#stage'), cv=$('#c'), g=cv.getContext('2d');
-const secs=[...track.querySelectorAll('#words section')], names=secs.map(s=>s.querySelector('h1,h2').textContent), cue=$('#cue'), nav=$('nav');
+const secs=[...track.querySelectorAll('#words section')], names=secs.map(s=>s.dataset.name||s.querySelector('h2').textContent), cue=$('#cue'), nav=$('nav');
 const FONT=getComputedStyle(track).getPropertyValue('--sans')+',system-ui,sans-serif';
 const MONO=getComputedStyle(track).getPropertyValue('--mono')+',ui-monospace,monospace';
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
