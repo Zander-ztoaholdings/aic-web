@@ -1,0 +1,127 @@
+/* AIC Aware's own parts: the example report, the questions, the form and the
+   result. The rest is components/page.css. */
+.aware h1:focus { outline: none; }
+.aware .button { cursor: pointer; }
+.aware .step { animation: aware-in 0.16s ease-out; }
+@keyframes aware-in { from { opacity: 0; } }
+.aware .soft { font-size: 15px; color: #5e6b7b; }
+
+.aware .opening .small { margin-top: 16px; font-size: 15px; }
+.aware .opening .example { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; margin: 8px; padding: 32px; border-radius: 10px; background: #fff; color: var(--ink); }
+.aware .example .top { display: flex; justify-content: space-between; align-items: center; font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: #5e6b7b; }
+.aware .example .tag { color: var(--ink); }
+.aware .example dl { display: grid; gap: 24px; }
+.aware .example dl > div { padding-top: 16px; border-top: 1px solid #d5dae1; }
+.aware .example dt { margin-bottom: 8px; font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: #5e6b7b; }
+.aware .example .large { font-size: 24px; line-height: 1.25; letter-spacing: -0.025em; }
+.aware .example .risk { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 6px 0; font-size: 15px; }
+.aware .example .risk b { font: 13px/1.7 var(--mono); letter-spacing: 0; }
+
+.aware .fours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.aware .fours li { justify-content: space-between; gap: 72px; }
+.aware .fours h3 { font-size: 21px; }
+.aware .fours p { margin-top: 10px; font-size: 15px; color: #3d4a58; }
+.aware .fours .figure { margin: 0 0 20px; font-size: 64px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
+.aware .fours small { font-size: 15px; letter-spacing: -0.02em; color: #5e6b7b; }
+.aware .bar, .aware .progress span { display: block; height: 6px; border-radius: 3px; background: #d5dae1; overflow: hidden; }
+.aware .bar { margin-top: 16px; }
+.aware .bar i, .aware .progress i { display: block; height: 100%; background: var(--ink); }
+
+.aware .numbers-in-brief .wide { grid-column: 1 / -1; }
+.aware .numbers-in-brief .wide dd { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -0.03em; }
+
+/* One question at a time */
+.aware .opening.step:last-child { margin-bottom: 24px; }
+.aware .stage { max-width: 1488px; min-height: calc(100svh - var(--nav-height)); margin: 0 auto; padding: 8px 24px 96px; }
+.aware .progress { display: flex; gap: 8px; margin-bottom: 48px; }
+.aware .progress span { flex-basis: 0; }
+.aware .progress i { transition: width 0.3s; }
+.aware .question { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 40px 64px; align-items: start; }
+.aware .stage h1 { margin-top: 28px; font-size: clamp(28px, 3vw, 46px); font-weight: 400; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+.aware .ask p { max-width: 60ch; margin-top: 24px; color: #3d4a58; }
+.aware .options, .aware form.card { grid-column: 2; grid-row: 1 / 3; }
+.aware .options { display: grid; gap: 8px; }
+.aware .options button { min-height: 76px; padding: 20px 24px; border: 1px solid transparent; border-radius: 12px; background: var(--card); text-align: left; font-size: 18px; line-height: 1.35; cursor: pointer; transition: background-color 0.2s; }
+.aware .options button:hover { background: #e0e4e9; }
+.aware .options button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.aware .why { padding-top: 24px; border-top: 1px solid #d5dae1; }
+.aware .why h2 { font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: #5e6b7b; }
+.aware .why p { max-width: 60ch; margin: 10px 0 24px; color: #3d4a58; }
+.aware .anchor { margin-bottom: 24px; border-radius: 12px; background: var(--card); }
+.aware .anchor summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 16px; font-size: 15px; cursor: pointer; }
+.aware .anchor summary::after { content: "+"; margin-left: auto; font: 18px/1 var(--mono); }
+.aware .anchor[open] summary::after { content: "\2212"; }
+.aware .anchor summary::-webkit-details-marker { display: none; }
+.aware .anchor b { font: 13px/1.5 var(--mono); letter-spacing: 0; }
+.aware .anchor li { margin: 0 16px; padding: 14px 0; border-top: 1px solid #d5dae1; font-size: 15px; }
+.aware .anchor li span { display: block; margin-bottom: 4px; color: #5e6b7b; }
+
+.aware .stage .head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 56px; }
+.aware .head p { max-width: 60ch; color: #3d4a58; }
+.aware .answers { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 64px; padding: 32px 0; border-top: 1px solid #d5dae1; }
+.aware .answers h2 { font-size: 28px; }
+.aware .answers ul { display: grid; gap: 28px; }
+.aware .answers li { display: flex; justify-content: space-between; align-items: start; gap: 24px; }
+.aware .answers li p + p { margin-top: 4px; font-size: 18px; line-height: 1.35; }
+.aware .buttons.end { padding-top: 32px; border-top: 1px solid #d5dae1; margin-top: 0; }
+
+.aware form.card { gap: 24px; padding: 28px; }
+.aware form label { font-size: 15px; font-weight: 500; }
+.aware form input:not([type="checkbox"]) { display: block; width: 100%; height: 52px; margin-top: 8px; padding: 0 16px; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; font-size: 17px; font-weight: 400; }
+.aware form input::placeholder { color: #5e6b7b; }
+.aware form .confirm { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-weight: 400; color: #3d4a58; cursor: pointer; }
+.aware form .confirm input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); }
+.aware form .error { color: #a3172e; }
+.aware form .button { width: fit-content; }
+.aware form .button:disabled { opacity: 0.6; }
+
+/* The result */
+.aware .offer.plain { padding-inline: 0; }
+.aware .intro .tag { margin-bottom: 28px; }
+.aware .intro p + p { margin-top: 12px; }
+.aware .pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.aware .pair .card { justify-content: space-between; gap: 24px; padding: 28px; font-size: 18px; }
+.aware .pair a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.aware .by-right li { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #d5dae1; font-size: 18px; }
+.aware .in-full .right .flagship { margin-top: 16px; background: var(--navy); color: #fff; }
+.aware .in-full .right .flagship p { margin-top: 12px; font-size: 15px; line-height: 1.5; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); }
+.aware .in-full .code { font: 13px/1.9 var(--mono); letter-spacing: 0; }
+.aware .labels { display: flex; flex-wrap: wrap; gap: 8px 24px; color: #4d5a6a; }
+.aware .labels span { display: inline-flex; align-items: center; gap: 8px; }
+.aware .labels b { flex: none; width: 20px; height: 14px; border-width: 1px; border-radius: 4px; }
+.aware .labels b:not(.tier-D) { border-style: solid; }
+.aware .labels i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.aware .codes { display: flex; flex-wrap: wrap; gap: 8px; }
+.aware .codes a { display: block; padding: 10px 14px; border-radius: 8px; background: var(--card); font: 14px/1.4 var(--mono); letter-spacing: 0; }
+.aware .codes a:hover { background: #e0e4e9; }
+
+/* The directory */
+.aware .state { padding: 28px; }
+.aware .state h2 { font-size: 28px; }
+.aware .state p { max-width: 60ch; margin-top: 12px; color: #3d4a58; }
+.aware .listed { border-top: 1px solid #d5dae1; }
+.aware .listed a { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4px 24px; align-items: baseline; padding: 20px 12px; border-bottom: 1px solid #d5dae1; color: #5e6b7b; }
+.aware .listed a:hover { background: var(--card); }
+.aware .listed strong { font-size: 21px; font-weight: 400; color: var(--ink); }
+
+@media (max-width: 1199px) {
+  .aware .fours { grid-template-columns: 1fr 1fr; }
+  .aware .fours li { gap: 40px; }
+}
+@media (max-width: 767px) {
+  .aware .opening .example { gap: 28px; padding: 20px; }
+  .aware .fours, .aware .question, .aware .stage .head, .aware .answers { grid-template-columns: 1fr; }
+  .aware .stage { padding: 8px 16px 64px; }
+  .aware .progress { margin-bottom: 28px; }
+  .aware .question { grid-template-rows: none; gap: 28px; }
+  .aware .options, .aware form.card { grid-column: auto; grid-row: auto; }
+  .aware .options button { min-height: 60px; padding: 16px; font-size: 17px; }
+  .aware form.card { padding: 20px; }
+  .aware .stage .head { margin-bottom: 32px; }
+  .aware .pair { grid-auto-flow: row; }
+  .aware .listed a { grid-template-columns: 1fr auto; }
+  .aware .listed strong { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aware .step { animation: none; }
+}
