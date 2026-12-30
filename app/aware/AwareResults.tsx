@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { AssessmentResult } from "@/lib/scoring";
 import type { AwareAnalysis } from "@/lib/aware-analysis";
@@ -33,6 +34,17 @@ export default function AwareResults({
   const signupUrl = `${PLATFORM_URL}/signup?intent=aware${
     organisation ? `&organisation=${encodeURIComponent(organisation)}` : ""
   }`;
+
+  // On a phone the detail is folded away until it is tapped: findings under
+  // their right, evidence under its finding, and the two background sections
+  // under their headings. Wider screens show it all, whatever is in here.
+  const [opened, setOpened] = useState<string[]>([]);
+  const isOpen = (key: string) => opened.includes(key);
+  const toggle = (key: string) =>
+    setOpened((o) => (o.includes(key) ? o.filter((k) => k !== key) : [...o, key]));
+  const fold = (key: string, label: string) => (
+    <button type="button" className="fold" aria-label={label} aria-expanded={isOpen(key)} onClick={() => toggle(key)} />
+  );
 
   const rightsWithGaps = (Object.keys(gapsByRight) as RightCode[]).filter(
     (r) => gapsByRight[r] > 0
@@ -116,7 +128,7 @@ export default function AwareResults({
           <div className="intro">
             <h2 id="category-title">Category breakdown</h2>
           </div>
-          <ul className="fours">
+          <ul className="fours scores">
             {categoryMeta.map((cat) => {
               const score = result.categoryScores[cat.key]?.score ?? 0;
               return (
@@ -176,31 +188,51 @@ export default function AwareResults({
                   </div>
                 )}
               </div>
-              <ol>
-                {gaps.map(({ requirement: r, triggeredBy }) => (
-                  <li key={r.code}>
-                    <span className="code">{r.code}</span>
-                    <div>
-                      <p>{r.text}</p>
-                      <p className="soft">Evidence required: {r.evidence}</p>
-                      <p className="soft">Raised by: {triggeredBy.join(" ")}</p>
-                      <p className="labels">
-                        <span><b className={`tier-${r.tier}`} aria-hidden="true" />Evidence tier {r.tier}, {TIER_MEANING[r.tier].label}</span>
-                        <span>{RIGHTS[r.right].name}</span>
-                        {r.flagship && <span><i aria-hidden="true" />Flagship</span>}
-                      </p>
+              <div>
+                {rightsWithGaps.map((code) => {
+                  const own = gaps.filter((g) => g.requirement.right === code);
+                  const flagships = own.filter((g) => g.requirement.flagship).length;
+                  const open = isOpen(code);
+                  return (
+                    <div key={code} className={`findings${open ? " open" : ""}`}>
+                      <button type="button" aria-expanded={open} aria-controls={`findings-${code}`} onClick={() => toggle(code)}>
+                        <span>
+                          {RIGHTS[code].name}
+                          {flagships > 0 && <small>{flagships} flagship</small>}
+                        </span>
+                        <b>{own.length}</b>
+                      </button>
+                      <ol id={`findings-${code}`}>
+                        {own.map(({ requirement: r, triggeredBy }) => (
+                          <li key={r.code} className={isOpen(r.code) ? "open" : undefined}>
+                            <span className="code">{r.code}</span>
+                            <div>
+                              <p>{r.text}</p>
+                              <p className="soft">Evidence required: {r.evidence}</p>
+                              <p className="soft">Raised by: {triggeredBy.join(" ")}</p>
+                              <p className="labels">
+                                <span><b className={`tier-${r.tier}`} aria-hidden="true" />Evidence tier {r.tier}, {TIER_MEANING[r.tier].label}</span>
+                                <span className="name">{RIGHTS[r.right].name}</span>
+                                {r.flagship && <span className="is-flagship"><i aria-hidden="true" />Flagship</span>}
+                              </p>
+                            </div>
+                            {fold(r.code, `Evidence for ${r.code}`)}
+                          </li>
+                        ))}
+                      </ol>
                     </div>
-                  </li>
-                ))}
-              </ol>
+                  );
+                })}
+              </div>
             </div>
           )}
         </section>
 
         {consistent.length > 0 && (
-          <section className="block" aria-labelledby="consistent-title">
+          <section className={`block folds${isOpen("consistent") ? " open" : ""}`} aria-labelledby="consistent-title">
             <div className="intro">
               <h2 id="consistent-title">Answers consistent with</h2>
+              {fold("consistent", "Answers consistent with")}
               <p>
                 Your answers are consistent with {consistent.length} further requirement
                 {consistent.length === 1 ? "" : "s"} being met. Consistent is not passed. These are
@@ -218,12 +250,13 @@ export default function AwareResults({
           </section>
         )}
 
-        <section className="block" aria-labelledby="boundary-title">
+        <section className={`block folds${isOpen("boundary") ? " open" : ""}`} aria-labelledby="boundary-title">
           <div className="intro">
             <div>
               <Tag>The boundary</Tag>
               <h2 id="boundary-title">Why none of this is certification</h2>
             </div>
+            {fold("boundary", "Why none of this is certification")}
             <div>
               <p>
                 The standard grades evidence in four tiers, strongest first, and stronger evidence
