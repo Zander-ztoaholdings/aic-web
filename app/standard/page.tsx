@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { shortDate } from "@/lib/dates";
 import StandardClient from "./StandardClient";
 import Tag from "@/app/components/Tag";
 import {
@@ -28,7 +29,7 @@ export default function StandardPage() {
     [String(flagships), "hard to fake"],
   ];
 
-  const issued = new Date(STANDARD_ISSUED).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace("Sept", "Sep");
+  const issued = shortDate(STANDARD_ISSUED);
 
   return (
     <div className="aic-page inner standard">

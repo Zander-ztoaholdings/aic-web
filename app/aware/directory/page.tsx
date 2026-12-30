@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Tag from "@/app/components/Tag";
+import { shortDate } from "@/lib/dates";
 import { listPlatformDirectory } from "@/lib/aware-platform";
 import "@/app/components/page.css";
 import "../aware.css";
@@ -30,8 +31,6 @@ export default async function AwareDirectoryPage() {
   // showed in public. A certification body should not publish names it has
   // not confirmed, so the list is gone; the rows stay in leads.
   const entries = await listPlatformDirectory();
-  const fmt = (iso: string) =>
-    new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace("Sept", "Sep");
 
   return (
     <div className="aic-page inner aware">
@@ -74,7 +73,7 @@ export default async function AwareDirectoryPage() {
                   <Link href={`/registry/aware/${e.code}`}>
                     <strong>{e.organisation}</strong>
                     <span>{e.code}</span>
-                    <span>{fmt(e.issuedAt)}</span>
+                    <span>{shortDate(e.issuedAt)}</span>
                   </Link>
                 </li>
               ))}
