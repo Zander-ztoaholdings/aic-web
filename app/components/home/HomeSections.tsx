@@ -81,7 +81,7 @@ export default function HomeSections() {
               </div>
             </div>
           </div>
-          <div className="grid">
+          <div className="mosaic">
             {RULES.map((r, i) => (
               <Link key={r.name} href={r.href} className={`card rule ${r.look}`}>
                 <span className="picture">
@@ -123,7 +123,7 @@ export default function HomeSections() {
         </section>
 
         <section className="block" aria-labelledby="platform-title">
-          <div className="grid">
+          <div className="mosaic">
             <div className="card story tall">
               <Tag>The platform</Tag>
               <h2 id="platform-title">Between audits, the record keeps itself</h2>
