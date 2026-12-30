@@ -1,0 +1,26 @@
+/* Solutions' own parts. The rest is components/page.css. */
+.solutions .opening.product h1 { font-size: clamp(38px, 3.9vw, 62px); }
+.solutions .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.solutions .steps.four { grid-template-columns: repeat(4, 1fr); }
+.solutions .others { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+.solutions .industry h2 { margin-top: 40px; font-size: 28px; }
+.solutions .industry p { margin-top: 10px; color: #3d4a58; }
+.solutions .industry .brief { display: none; }
+.solutions .industry ul { margin-top: auto; padding-top: 24px; font-size: 14px; color: #5e6b7b; }
+.solutions .industry li { padding: 8px 0; border-top: 1px solid #d5dae1; }
+.solutions .decision h3 { margin-top: 40px; }
+.solutions .decision p { margin-top: 10px; max-width: 60ch; color: #3d4a58; }
+
+@media (max-width: 1199px) {
+  .solutions .steps.four { grid-template-columns: 1fr 1fr; }
+  .solutions .others { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .solutions .halves, .solutions .steps.four, .solutions .others { grid-template-columns: 1fr; }
+  .solutions .industry h2, .solutions .decision h3 { margin-top: 20px; }
+  .solutions .industry :is(ul, .long) { display: none; }
+  .solutions .industry .brief { display: block; }
+  .solutions .others .words { padding-top: 0; }
+  .solutions .others .words > span:last-child { display: none; }
+}

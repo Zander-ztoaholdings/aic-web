@@ -23,7 +23,7 @@ export const workshopIndustries: WorkshopIndustry[] = [
     summary:
       "For EPCM, process safety, and engineering teams introducing AI-assisted decisioning into or alongside existing safety-critical systems.",
     topics: [
-      "Where AI-assisted decisioning fits around a Safety Instrumented System — and where it doesn't",
+      "Where AI-assisted decisioning fits around a Safety Instrumented System, and where it doesn't",
       "Translating HAZOP, LOPA, and FMEA discipline to AI failure modes",
       "Why AI can't currently produce a demonstrable SIL number, and what to do instead",
       "Management-of-change practice for a model that gets retrained",
@@ -42,7 +42,7 @@ export const workshopIndustries: WorkshopIndustry[] = [
       "What 'effective challenge' looks like for a model nobody in the room can fully explain",
       "Back-testing and outcomes analysis for AI-driven credit, fraud, and trading decisions",
       "Governance gaps that show up first in a regulator's model risk review",
-      "Naming an accountable owner for an AI-assisted decision — not a committee, not a vendor",
+      "Naming an accountable owner for an AI-assisted decision: not a committee, not a vendor",
     ],
     frameworkSlug: "financial-services",
   },
@@ -55,7 +55,7 @@ export const workshopIndustries: WorkshopIndustry[] = [
     topics: [
       "IEC 62304 safety classification, applied to the AI/ML component specifically",
       "Good Machine Learning Practice: training data, held-out validation, and documented limitations",
-      "Predetermined Change Control Plans — governing a model that's allowed to change after clearance",
+      "Predetermined Change Control Plans: governing a model that's allowed to change after clearance",
       "Post-market monitoring for AI-driven diagnostic and clinical decision-support tools",
       "Where ML-use disclosure has to be plain, not buried in the fine print",
     ],
