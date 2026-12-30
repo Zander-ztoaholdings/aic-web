@@ -10,7 +10,12 @@
 .aic-page .find li span { font-size: 14px; color: #5e6b7b; }
 
 .aic-page .globe { padding: 32px; border-radius: 16px; background: var(--card); overflow: hidden; }
-.aic-page .globe.close-up { padding: 0; }
+/* An open country: the map and the text share one cell, so the card is as tall
+   as the taller of the two and the text can never spill out of it. The map may
+   draw past its own frame, which fills the card when the text is the taller. */
+.aic-page .globe.close-up { display: grid; align-items: center; padding: 0; }
+.aic-page .globe .stage { grid-area: 1 / 1; width: 100%; height: auto; overflow: visible; }
+.aic-page .globe .about { grid-area: 1 / 1; position: relative; justify-self: end; align-self: stretch; display: flex; align-items: center; width: 50%; padding: 40px 48px 40px 4%; background: linear-gradient(to right, transparent, var(--card) 10%); }
 .aic-page .globe .button { margin-bottom: 28px; }
 .aic-page .globe h2 { margin: 8px 0 16px; }
 .aic-page .globe .law, .aic-page .beside .law { margin-top: 16px; font-size: 18px; line-height: 1.35; }
@@ -19,8 +24,8 @@
 .aic-page .key li { display: flex; align-items: center; gap: 8px; }
 .aic-page .key i { width: 12px; height: 12px; border-radius: 3px; }
 .aic-page .offers { margin-top: 20px; border-top: 1px solid #c9ced6; font-size: 15px; }
-.aic-page .offers li { padding: 8px 0; border-bottom: 1px solid #c9ced6; }
-.aic-page .offers strong { display: inline-block; min-width: 24px; font-weight: 500; }
+.aic-page .offers li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #c9ced6; }
+.aic-page .offers strong { flex: none; min-width: 24px; font-weight: 500; }
 
 .aic-page .beside > div { padding: 28px; border-radius: 16px; background: var(--card); }
 .aic-page .beside .name { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 16px; }

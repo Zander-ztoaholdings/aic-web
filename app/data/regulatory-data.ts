@@ -82,7 +82,7 @@ export interface CountryRegulation {
   authority: string;
   status: RegStatus;
   summary: string;
-  /** Draft compliance-measures PDF, generated from public framework info. */
+  /** File name of the draft compliance-measures PDF, built from this entry by lib/compliance-pdf.ts. */
   pdfSlug: string;
   /**
    * Depth, for the jurisdictions where AIC actually operates and where anyone
@@ -93,7 +93,7 @@ export interface CountryRegulation {
    */
   detail?: JurisdictionDetail;
   /**
-   * ISO date this specific entry was last checked against its primary source.
+   * ISO date this specific entry was last checked. Move it only when an official source was read.
    *
    * Per-entry rather than one date for the whole file, because a single global
    * date lets a stale row hide behind a fresh one: bumping the header after
