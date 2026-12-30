@@ -85,6 +85,8 @@
 .aware .by-right li { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #d5dae1; font-size: 18px; }
 .aware .in-full .right .flagship { margin-top: 16px; background: var(--navy); color: #fff; }
 .aware .in-full .right .flagship p { margin-top: 12px; font-size: 15px; line-height: 1.5; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); }
+.aware .findings > button, .aware .fold { display: none; }
+.aware .findings + .findings ol { border-top: 0; }
 .aware .in-full .code { font: 13px/1.9 var(--mono); letter-spacing: 0; }
 .aware .labels { display: flex; flex-wrap: wrap; gap: 8px 24px; color: #4d5a6a; }
 .aware .labels span { display: inline-flex; align-items: center; gap: 8px; }
@@ -119,6 +121,57 @@
   .aware form.card { padding: 20px; }
   .aware .stage .head { margin-bottom: 32px; }
   .aware .pair { grid-auto-flow: row; }
+
+  /* On a phone the result reads at a glance and opens on a tap. A fold's
+     button covers its whole row. */
+  .aware .fold { display: block; }
+  .aware .fold::before { content: ""; position: absolute; inset: 0; }
+  .aware .fold::after { content: "+"; display: block; width: 20px; text-align: center; font: 22px/1.1 var(--mono); }
+  .aware .fold[aria-expanded="true"]::after { content: "\2212"; }
+  .aware .findings li { position: relative; grid-template-columns: 48px 1fr 20px; padding: 16px 0; }
+  .aware .findings li p { font-size: 16px; line-height: 1.4; }
+  .aware .findings li:not(.open) :is(.soft, .labels span:not(.is-flagship)) { display: none; }
+  .aware .findings li .labels { margin-top: 8px; }
+  .aware .findings li:not(.open) .labels:not(:has(.is-flagship)) { display: none; }
+  .aware .folds { border-bottom: 1px solid #d5dae1; }
+  .aware .block + .folds + .folds { margin-top: 0; }
+  .aware .folds .intro { position: relative; grid-template-columns: 1fr 20px; align-items: center; margin: 0; padding: 20px 0; }
+  .aware .folds .intro .tag { display: none; }
+  .aware .folds .intro h2 { font-size: 22px; }
+  .aware .folds .intro > :not(.fold):not(:first-child) { grid-column: 1 / -1; grid-row: 2; }
+  .aware .folds:not(.open) :is(.intro > :not(.fold):not(:first-child), .codes, .tiers) { display: none; }
+  .aware .folds.open { padding-bottom: 24px; }
+  .aware .paper .offer:not(.first) { border-top: 0; }
+  .aware .paper .offer { padding-bottom: 40px; }
+  .aware .offer h2 { font-size: 28px; }
+  .aware .offer.plain p { font-size: 16px; }
+  .aware .by-right { display: none; }
+  .aware .in-full .right { order: 1; }
+  .aware .in-full .right .flagship { margin-top: 0; }
+  .aware .findings { border-bottom: 1px solid #d5dae1; }
+  .aware .findings:first-child { border-top: 1px solid #d5dae1; }
+  .aware .findings > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; text-align: left; font-size: 19px; cursor: pointer; }
+  .aware .findings > button span { flex: 1; }
+  .aware .findings > button small { margin-left: 10px; font-size: 14px; color: #5e6b7b; }
+  .aware .findings > button b { font-weight: 400; }
+  .aware .findings > button::after { content: "+"; width: 20px; text-align: center; font: 22px/1 var(--mono); }
+  .aware .findings.open > button::after { content: "\2212"; }
+  .aware .findings ol { display: none; }
+  .aware .findings.open ol { display: block; }
+  .aware .findings li:last-child { border-bottom: 0; }
+  .aware .findings .labels .name { display: none; }
+  .aware .scores { gap: 0; border-radius: 16px; background: var(--card); padding: 4px 20px; }
+  .aware .scores li { padding: 16px 0; border-radius: 0; gap: 0; }
+  .aware .scores li + li { border-top: 1px solid #d5dae1; }
+  .aware .scores .tag { display: none; }
+  .aware .scores div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .aware .scores h3 { order: -1; font-size: 18px; }
+  .aware .scores .figure { margin: 0; font-size: 24px; letter-spacing: -0.03em; }
+  .aware .scores .bar { grid-column: 1 / -1; margin-top: 10px; }
+  .aware .tiers li { gap: 12px; padding: 16px; }
+  .aware .tiers h3 { font-size: 20px; }
+  .aware .tiers p { margin-top: 4px; }
+  .aware .tiers .count { margin-top: 10px; }
   .aware .listed a { grid-template-columns: 1fr auto; }
   .aware .listed strong { grid-column: 1 / -1; }
 }
