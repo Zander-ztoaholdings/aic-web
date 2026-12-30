@@ -1,0 +1,18 @@
+/* The framework pages' own parts */
+.aic-page .mapping { min-height: 260px; justify-content: space-between; padding: 24px; }
+.aic-page .mapping .words strong { font-size: 26px; line-height: 1.15; letter-spacing: -0.03em; }
+.aic-page .mapping .words > span:last-child { font-size: 16px; }
+
+.aic-page .opening.framework h1 { font-size: clamp(38px, 4.8vw, 76px); }
+.aic-page .basis { display: grid; gap: 1px; background: rgba(255, 255, 255, 0.22); border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.aic-page .basis div { display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; background: #000; }
+.aic-page .basis dt { margin-bottom: auto; font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+.aic-page .basis dd { padding-top: 24px; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; letter-spacing: -0.03em; }
+.aic-page .basis .soft { max-width: 46ch; padding-top: 10px; font-size: 15px; line-height: 1.45; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); }
+
+
+@media (max-width: 767px) {
+  .aic-page .mapping { min-height: 180px; }
+  .aic-page .basis { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .aic-page .basis div { padding: 24px 20px; }
+}
