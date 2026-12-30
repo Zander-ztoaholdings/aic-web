@@ -235,8 +235,9 @@
 
 /* A card saying why a list is empty */
 .aic-page .state { padding: 28px; }
-.aic-page .state h2 { font-size: 28px; }
-.aic-page .state p { max-width: 60ch; margin-top: 12px; color: #3d4a58; }
+.aic-page .state :is(h2, h3) { font-size: 28px; }
+.aic-page .state p { max-width: 60ch; color: #3d4a58; }
+.aic-page .state :is(h2, h3) + p { margin-top: 12px; }
 
 /* On a phone, detail is folded away until it is tapped. The button covers its
    whole row, so the row needs position: relative. */

@@ -14,7 +14,6 @@
 .rights .facts ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
 .rights .facts li::marker { color: var(--gold); }
 
-.rights .state h3 { font-size: 28px; }
 .rights .state a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .rights .updates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .rights .updates .card { justify-content: space-between; gap: 48px; }
