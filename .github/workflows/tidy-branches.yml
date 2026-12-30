@@ -1,0 +1,46 @@
+# When a pull request into staging is merged, delete its task branch, so only
+# main and staging stay (docs/STAGING.md).
+#
+# It leaves a branch alone if it has new commits since the merge, and it never
+# touches main or staging. A pull request closed without merging keeps its
+# branch: decide what to do with that work, then delete it by hand.
+name: Tidy branches
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [staging]
+
+permissions:
+  contents: write
+
+jobs:
+  delete-merged-branch:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref != 'main' &&
+      github.event.pull_request.head.ref != 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { ref: branch, sha } = context.payload.pull_request.head;
+            const ref = `heads/${branch}`;
+            let current;
+            try {
+              current = (await github.rest.git.getRef({ owner, repo, ref })).data.object.sha;
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              core.info(`${branch} is already gone.`);
+              return;
+            }
+            if (current !== sha) {
+              core.warning(`${branch} has commits that were not in the merged pull request, so it stays.`);
+              return;
+            }
+            await github.rest.git.deleteRef({ owner, repo, ref });
+            core.info(`Deleted ${branch}.`);
