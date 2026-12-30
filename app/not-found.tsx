@@ -19,7 +19,7 @@ export default function NotFound() {
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] gap-10 lg:gap-16 items-start">
         <div>
           <p className="text-sm text-[#5e6b7b]">Page not found</p>
-          <h1 className="text-[2.2rem] md:text-[3rem] font-bold leading-[1.08] tracking-[-0.02em] mt-2" style={{ fontFamily: "'Merriweather', serif" }}>
+          <h1 className="text-[2.2rem] md:text-[3rem] leading-[1.08] mt-2">
             There is nothing at this address
           </h1>
           <p className="text-lg text-[#5e6b7b] leading-[1.7] mt-4 max-w-[52ch]">

@@ -22,10 +22,9 @@ export const metadata: Metadata = pageMetadata({
  */
 
 const UPDATED = "14 October 2026";
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 const H2 = ({ id, n, children }: { id: string; n: number; children: React.ReactNode }) => (
-  <h2 id={id} className="scroll-mt-28 mt-14 text-[1.5rem] md:text-[1.75rem] font-bold leading-[1.2]" style={serif}>
+  <h2 id={id} className="scroll-mt-28 mt-14 text-[1.5rem] md:text-[1.75rem] leading-[1.2]">
     <span className="text-[#a8772a] mr-2">{n}.</span>{children}
   </h2>
 );
@@ -56,7 +55,7 @@ export default function PaiaManual() {
       <section className="bg-[#f5f7f9] border-b border-[#dde2e8]">
         <div className="max-w-[1100px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <p className="text-sm text-[#5e6b7b]">Access to information</p>
-          <h1 className="mt-3 text-[2.2rem] md:text-[3rem] font-bold leading-[1.08] tracking-[-0.02em]" style={serif}>PAIA manual</h1>
+          <h1 className="mt-3 text-[2.2rem] md:text-[3rem] leading-[1.08]">PAIA manual</h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-[1.7] text-[#3d4a58]">
             Prepared under section 51 of the Promotion of Access to Information Act 2 of 2000 (PAIA), as amended by the Protection of Personal Information Act 4 of 2013 (POPIA). It explains which records AI Integrity Certification (Pty) Ltd holds and how to ask for them.
           </p>

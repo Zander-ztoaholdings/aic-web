@@ -51,7 +51,7 @@ export default function JurisdictionRecord({
 
             {j.detail ? (
               <>
-                <h3 className="text-[15px] font-semibold text-[#0f1f3d] mb-1">What it asks of you</h3>
+                <h3 className="text-[15px] font-medium text-[#0f1f3d] mb-1">What it asks of you</h3>
                 <p className="text-sm text-[#5e6b7b] leading-[1.6] mb-4 max-w-[62ch]">
                   Beside each duty, where it meets the AIC standard. That pairing is AIC&apos;s reading, not legal advice.
                 </p>
@@ -86,7 +86,7 @@ export default function JurisdictionRecord({
                   })}
                 </ol>
 
-                <h3 className="text-[15px] font-semibold text-[#0f1f3d] mt-10 mb-3">Timeline</h3>
+                <h3 className="text-[15px] font-medium text-[#0f1f3d] mt-10 mb-3">Timeline</h3>
                 <dl className="border-y border-[#dde2e8] divide-y divide-[#dde2e8]">
                   {j.detail.keyDates.map((d, i) => (
                     <div key={i} className="grid sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-1 sm:gap-5 py-3">
@@ -99,7 +99,7 @@ export default function JurisdictionRecord({
                   ))}
                 </dl>
 
-                <h3 className="text-[15px] font-semibold text-[#0f1f3d] mt-10 mb-2">Who enforces it</h3>
+                <h3 className="text-[15px] font-medium text-[#0f1f3d] mt-10 mb-2">Who enforces it</h3>
                 <p className="text-[#5e6b7b] leading-[1.65] max-w-[62ch]">{j.detail.enforcement}</p>
               </>
             ) : (
@@ -107,7 +107,7 @@ export default function JurisdictionRecord({
                  better than padding the page out to look like the ones that
                  don't. */
               <div className="border border-dashed border-[#dde2e8] rounded-xl p-6 bg-white">
-                <h3 className="text-[#0f1f3d] font-semibold mb-2">Not yet mapped duty by duty</h3>
+                <h3 className="text-[#0f1f3d] mb-2">Not yet mapped duty by duty</h3>
                 <p className="text-[#5e6b7b] text-sm leading-[1.65] mb-3">
                   AIC has verified {j.name}&apos;s regulatory position: the status, the
                   instrument and the administering body are checked against primary
@@ -155,7 +155,7 @@ export default function JurisdictionRecord({
         {/* Rail: check our work, then the one commercial line. */}
         <aside className="space-y-6 lg:sticky lg:top-28">
           <div className="rounded-xl bg-white border border-[#dde2e8] p-6">
-            <h3 className="text-[#0f1f3d] font-semibold mb-2">Checked {j.verifiedAt}</h3>
+            <h3 className="text-[#0f1f3d] mb-2">Checked {j.verifiedAt}</h3>
             <p className="text-sm text-[#5e6b7b] leading-[1.65]">
               Each jurisdiction carries its own date, because one date across the whole map
               lets a stale entry hide behind a fresh one. If this looks old to you, it is
@@ -163,7 +163,7 @@ export default function JurisdictionRecord({
             </p>
             {j.detail && j.detail.sources.length > 0 && (
               <>
-                <h3 className="text-[#0f1f3d] font-semibold mt-5 mb-2">Primary sources</h3>
+                <h3 className="text-[#0f1f3d] mt-5 mb-2">Primary sources</h3>
                 <ul className="space-y-2.5">
                   {j.detail.sources.map((s) => (
                     <li key={s.url}>
@@ -194,7 +194,7 @@ export default function JurisdictionRecord({
           {/* The commercial line. One block, after the useful part, and careful
               not to imply certification equals compliance. */}
           <div className="rounded-xl bg-[#f5f7f9] p-6">
-            <h3 className="text-[#0f1f3d] font-semibold mb-2">Where do you stand?</h3>
+            <h3 className="text-[#0f1f3d] mb-2">Where do you stand?</h3>
             <p className="text-sm text-[#5e6b7b] leading-[1.65] mb-4">
               AIC Aware is a free self-check against the five Algorithmic Rights. It is not a
               legal compliance check and no certification follows from it. It tells you which

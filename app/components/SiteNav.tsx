@@ -2,17 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { CTA, navGroups, type NavGroup } from "../Navbar";
-import "./home.css";
+import { CTA, navGroups, type NavGroup } from "@/app/data/navigation";
+import "./site-nav.css";
 
 /**
- * The home page's menu. It holds the same pages as the menu on the rest of the
- * site (navGroups), and behaves as the visitor scrolls: there on the opening
- * screen, out of the way going down, back as soon as they scroll up. It is
- * black over the stack and white elsewhere.
+ * The menu on every page. It is there at the top of a page, out of the way going
+ * down, and back as soon as the visitor scrolls up. On the home page it lies over
+ * the AIC stack, and is black while the stack plays; elsewhere it is white and
+ * takes its own space above the page.
  */
-export default function HomeNav() {
+export default function SiteNav() {
+  const pathname = usePathname();
+  const home = pathname === "/";
   const ref = useRef<HTMLElement>(null);
   const [hidden, setHidden] = useState(false);
   const [dark, setDark] = useState(false);
@@ -26,7 +29,7 @@ export default function HomeNav() {
     const update = () => {
       const y = window.scrollY;
       const stackEnd = document.getElementById("below-stack")?.getBoundingClientRect().top ?? 0;
-      setDark(y > window.innerHeight * 0.35 && stackEnd > 44);
+      setDark(home && y > window.innerHeight * 0.35 && stackEnd > 44);
       // Coming back up into the stack, it holds its last screen and settles there.
       const settling = document.querySelector(".aic-stack[data-hold]");
       if (y < 10 || settling) setHidden(false);
@@ -39,7 +42,13 @@ export default function HomeNav() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [home]);
+
+  useEffect(() => {
+    setOpen(null);
+    setMobile(false);
+    setHidden(false);
+  }, [pathname]);
 
   useEffect(() => {
     const away = (e: Event) => {
@@ -94,14 +103,14 @@ export default function HomeNav() {
   return (
     <header
       ref={ref}
-      data-home-nav
-      className={`aic-home home-nav${dark ? " dark-bar" : ""}${hidden && !mobile && !open ? " away" : ""}`}
+      data-site-nav
+      className={`site-nav${home ? " over" : ""}${dark ? " dark-bar" : ""}${hidden && !mobile && !open ? " away" : ""}`}
       onMouseEnter={cancel}
       onMouseLeave={leave}
       onFocus={() => setHidden(false)}
     >
-      <a href="#below-stack" className="skip">
-        Skip past the animation
+      <a href={home ? "#below-stack" : "#main-content"} className="skip">
+        {home ? "Skip past the animation" : "Skip to main content"}
       </a>
       <div className="bar">
         <Link href="/" aria-label="AI Integrity Certification, home" className="logo">
@@ -113,7 +122,7 @@ export default function HomeNav() {
               key={g.label}
               type="button"
               aria-expanded={open === g.label}
-              aria-controls="home-panel"
+              aria-controls="nav-panel"
               onMouseEnter={() => enter(g.label)}
               onClick={() => setOpen(open === g.label && !hover() ? null : g.label)}
             >
@@ -141,7 +150,7 @@ export default function HomeNav() {
       </div>
 
       {active && (
-        <div id="home-panel" className="panel">
+        <div id="nav-panel" className="panel">
           <Columns group={active} onNavigate={() => setOpen(null)} />
         </div>
       )}
@@ -149,7 +158,7 @@ export default function HomeNav() {
       {mobile && (
         <div className="sheet">
           {navGroups.map((g) => (
-            <details key={g.label} name="home-menu">
+            <details key={g.label} name="site-menu">
               <summary>
                 {g.label}
                 <ChevronDown size={18} aria-hidden />
@@ -158,10 +167,10 @@ export default function HomeNav() {
             </details>
           ))}
           <div className="sheet-actions">
-            <Link href={CTA.href} className="cta">
+            <Link href={CTA.href} onClick={() => setMobile(false)} className="cta">
               {CTA.label}
             </Link>
-            <Link href="/login" className="login">
+            <Link href="/login" onClick={() => setMobile(false)} className="login">
               Log in
             </Link>
           </div>

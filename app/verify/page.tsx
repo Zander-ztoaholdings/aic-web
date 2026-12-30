@@ -26,7 +26,7 @@ export default function VerifyIndexPage() {
                 Proof Layer
               </span>
             </div>
-            <h1 className="text-5xl mb-6 font-serif italic" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h1 className="text-5xl mb-6">
               Verify a Certificate
             </h1>
             <p className="text-xl text-white/70 max-w-3xl leading-relaxed">

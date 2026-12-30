@@ -42,7 +42,7 @@ export default function GlossaryPage() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-3xl">
             <p className="text-sm text-white/60 mb-4"><Link href="/guides" className="hover:text-white">Guides</Link> / Glossary</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>AI governance, in plain words</h1>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">AI governance, in plain words</h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">
               The terms that come up in AI law, standards and board papers, each defined in a sentence or two,
               with a link to where we say more.
@@ -61,7 +61,7 @@ export default function GlossaryPage() {
         <div className="mt-8 max-w-[75ch]">
           {letters.map((l) => (
             <section key={l} id={`letter-${l}`} className="scroll-mt-28">
-              <h2 className="text-2xl font-bold mt-10 mb-2 text-[#a8772a]" style={{ fontFamily: "'Merriweather', serif" }}>{l}</h2>
+              <h2 className="text-2xl mt-10 mb-2 text-[#a8772a]">{l}</h2>
               <dl className="divide-y divide-[#dde2e8]">
                 {terms.filter((t) => t.term[0].toUpperCase() === l).map((t) => (
                   <div key={t.id} id={t.id} className="py-5 scroll-mt-28">

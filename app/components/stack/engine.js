@@ -278,7 +278,7 @@ cv.addEventListener('pointermove',e=>cv.style.cursor=hit(e)>=0?'pointer':'');
 // pause, a change of direction, or a clear and lasting rise in speed, which only a new push can cause.
 // At the last stop a new push down is left to the browser, which scrolls on into the page below.
 let wheel=[],spent=0,wheeled=0;
-const inMenu=e=>e.target.closest?.('[data-home-nav],[role=dialog]');
+const inMenu=e=>e.target.closest?.('[data-site-nav],[role=dialog]');
 const leaving=d=>d>0&&step===LAST&&!glide&&!hold&&performance.now()>=free;
 addEventListener('wheel',e=>{
  if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inMenu(e))return;

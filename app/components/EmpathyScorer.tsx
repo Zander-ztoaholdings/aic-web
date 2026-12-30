@@ -163,7 +163,7 @@ export default function EmpathyScorer() {
         {!revealed ? (
           <>
             <div className="flex items-baseline justify-between gap-4 mb-1">
-              <h3 className="text-lg font-semibold text-[#0f1f3d]">
+              <h3 className="text-lg font-medium text-[#0f1f3d]">
                 Score it yourself
               </h3>
               <span className="font-mono text-xs text-[#9ca3af] tabular-nums max-lg:font-sans max-lg:text-[13px]">
@@ -226,7 +226,7 @@ export default function EmpathyScorer() {
           <>
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
-                <h3 className="text-lg font-semibold text-[#0f1f3d]">
+                <h3 className="text-lg font-medium text-[#0f1f3d]">
                   Where you and AIC differ
                 </h3>
                 <p className="text-sm text-[#6b7280] mt-0.5">

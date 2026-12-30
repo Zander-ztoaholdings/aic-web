@@ -20,8 +20,7 @@ export default function FrameworksPage() {
         <div className="max-w-[1440px] mx-auto px-5 md:px-8 relative z-10">
           <p className="text-sm text-white/60 mb-4">Frameworks</p>
           <h1
-            className="text-4xl md:text-6xl mb-6 leading-[1.05] tracking-[-0.03em] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-4xl md:text-6xl mb-6 leading-[1.05]"
           >
             Industries already have a safety language. We map AI into it.
           </h1>
@@ -49,7 +48,7 @@ export default function FrameworksPage() {
                 <span className="text-[13px] text-[#5e6b7b] mb-2">
                   {fw.kicker}
                 </span>
-                <h2 className="text-xl font-semibold text-[#0f1f3d] mb-3 leading-snug">
+                <h2 className="text-xl text-[#0f1f3d] mb-3 leading-snug">
                   {fw.industry}
                 </h2>
                 <p className="text-[#6b7280] text-sm leading-relaxed mb-6 flex-1">
@@ -78,7 +77,7 @@ export default function FrameworksPage() {
       <section className="py-16 md:py-20 bg-white border-t border-[#dde2e8]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-8 grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] gap-8 lg:gap-16">
           <div>
-            <h2 className="text-2xl md:text-[1.75rem] text-[#0f1f3d] font-bold leading-[1.2]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h2 className="text-2xl md:text-[1.75rem] text-[#0f1f3d] leading-[1.2]">
               {TRACKED_FRAMEWORKS.length} frameworks you can track in the platform
             </h2>
             <p className="text-[#5e6b7b] leading-[1.65] mt-3">
@@ -107,7 +106,7 @@ export default function FrameworksPage() {
       {/* Boundary note */}
       <section className="py-20 bg-white border-t border-[#e5e7eb]">
         <div className="max-w-3xl mx-auto px-5 md:px-8">
-          <h2 className="text-lg font-semibold text-[#0f1f3d] mb-3">
+          <h2 className="text-lg font-medium text-[#0f1f3d] mb-3">
             What these pages are, and aren&apos;t
           </h2>
           <p className="text-[#6b7280] leading-relaxed">

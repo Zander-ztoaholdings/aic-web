@@ -99,7 +99,7 @@ export default function StandardClient() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 mb-8">
             <div className="max-w-xl">
-              <h2 id="map-title" className="text-2xl md:text-[2rem] font-bold text-[#0e1b2c] leading-[1.15] tracking-[-0.02em]" style={{ fontFamily: "'Merriweather', serif" }}>
+              <h2 id="map-title" className="text-2xl md:text-[2rem] text-[#0e1b2c] leading-[1.15]">
                 {division === null ? "The whole standard on one page" : `What Division ${division} is assessed against`}
               </h2>
               <p className="text-[#5e6b7b] leading-[1.65] mt-2">
@@ -196,7 +196,7 @@ export default function StandardClient() {
       <section aria-labelledby="tiers-title" className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
         <div className="grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-8 lg:gap-14">
           <div>
-            <h2 id="tiers-title" className="text-xl md:text-[1.6rem] font-bold text-[#0e1b2c] leading-[1.2]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h2 id="tiers-title" className="text-xl md:text-[1.6rem] text-[#0e1b2c] leading-[1.2]">
               Paperwork cannot buy a score
             </h2>
             <p className="text-[#5e6b7b] leading-[1.65] mt-3">
@@ -229,7 +229,7 @@ export default function StandardClient() {
       {/* ── Read a right in full ─────────────────────────────────── */}
       <section aria-labelledby="read-title" className="bg-white border-y border-[#dde2e8]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-          <h2 id="read-title" className="text-xl md:text-[1.6rem] font-bold text-[#0e1b2c] leading-[1.2] mb-5" style={{ fontFamily: "'Merriweather', serif" }}>
+          <h2 id="read-title" className="text-xl md:text-[1.6rem] text-[#0e1b2c] leading-[1.2] mb-5">
             Read a right in full
           </h2>
           <div role="tablist" aria-label="Rights" className="flex gap-1.5 overflow-x-auto pb-1 mb-6 -mx-1 px-1">
@@ -251,7 +251,7 @@ export default function StandardClient() {
 
           <div className="grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-6 lg:gap-14">
             <div>
-              <p className="text-lg text-[#0e1b2c] leading-[1.5]" style={{ fontFamily: "'Merriweather', serif" }}>
+              <p className="text-lg text-[#0e1b2c] leading-[1.5]">
                 {RIGHTS[openRight].blurb}
               </p>
               <p className="text-sm text-[#5e6b7b] mt-3">
@@ -299,7 +299,7 @@ export default function StandardClient() {
       <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
         <div className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
           <div className="max-w-2xl">
-            <h2 className="text-xl md:text-[1.6rem] font-bold text-[#0e1b2c] leading-[1.2]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h2 className="text-xl md:text-[1.6rem] text-[#0e1b2c] leading-[1.2]">
               Tell us where this is wrong
             </h2>
             <p className="text-[#5e6b7b] leading-[1.65] mt-3">
@@ -351,7 +351,7 @@ function ReadingPanel({ r, division }: { r: Requirement; division: number | null
         <p className="text-[15px] font-semibold text-[#0e1b2c] tabular-nums">{r.code}</p>
         <p className="text-[13px] text-[#5e6b7b]">{RIGHTS[r.right].name}</p>
       </div>
-      <p className="mt-4 text-[1.2rem] md:text-[1.3rem] leading-[1.45] text-[#0e1b2c]" style={{ fontFamily: "'Merriweather', serif" }}>
+      <p className="mt-4 text-[1.2rem] md:text-[1.3rem] leading-[1.45] text-[#0e1b2c]">
         {r.text}
       </p>
       {r.flagship && (

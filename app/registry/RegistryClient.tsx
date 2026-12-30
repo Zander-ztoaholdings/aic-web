@@ -66,8 +66,7 @@ export default function RegistryClient({
               </span>
             </div>
             <h1
-              className="text-5xl mb-6 font-serif italic"
-              style={{ fontFamily: "'Merriweather', serif" }}
+              className="text-5xl mb-6"
             >
               Public Registry
             </h1>
@@ -259,8 +258,7 @@ export default function RegistryClient({
       <section className="py-20 bg-white border-t border-[#e5e7eb]">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
           <h2
-            className="text-2xl md:text-3xl text-[#0f1f3d] mb-10 font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-2xl md:text-3xl text-[#0f1f3d] mb-10"
           >
             How to read a registry status
           </h2>

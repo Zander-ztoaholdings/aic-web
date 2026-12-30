@@ -44,10 +44,9 @@ export default function StickyChapter({
           {eyebrow}
         </span>
         <h2
-          className={`text-3xl md:text-[2.5rem] leading-[1.1] tracking-[-0.02em] font-bold mt-4 text-balance ${
+          className={`text-3xl md:text-[2.5rem] leading-[1.1] mt-4 text-balance ${
             dark ? "text-white" : "text-[#0f1f3d]"
           }`}
-          style={{ fontFamily: "'Merriweather', serif" }}
         >
           {title}
         </h2>

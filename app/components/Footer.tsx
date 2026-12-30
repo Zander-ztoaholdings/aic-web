@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Shield } from "lucide-react";
-import { navGroups, topLevelLinks } from "./Navbar";
+import { navGroups, topLevelLinks } from "@/app/data/navigation";
 import { CONTACT_EMAIL, GENERAL_EMAIL } from "@/lib/contact";
 
 // Footer intentionally does NOT reuse the top nav's dropdown interaction —
@@ -140,7 +140,7 @@ export default function Footer() {
 
           <div className="space-y-8">
             <div>
-              <h4 className="text-sm font-semibold text-white/80 mb-4">Standards we build on</h4>
+              <h4 className="text-sm font-medium text-white/80 mb-4">Standards we build on</h4>
               <ul className="space-y-2.5 text-sm">
                 {standards.map((std) => (
                   <li key={std.label}>
@@ -218,7 +218,7 @@ export default function Footer() {
 function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h4 className="text-sm font-semibold text-white/80 mb-4">{title}</h4>
+      <h4 className="text-sm font-medium text-white/80 mb-4">{title}</h4>
       <ul className="space-y-2.5">
         {links.map((l) => (
           <li key={l.href}>

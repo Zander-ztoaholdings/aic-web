@@ -15,7 +15,6 @@ export const metadata: Metadata = pageMetadata({
   cardKicker: "The AIC platform",
 });
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 /** The supplier lifecycle, in the order the platform works through it. Describe only what the platform does today. */
 const STEPS = [
@@ -105,7 +104,7 @@ export default function SupplierAiReviewPage() {
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-3xl">
             <p className="text-sm text-white/60 mb-4"><Link href="/platform" className="hover:text-white">The platform</Link> / Supplier AI review</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={serif}>Third-party AI risk, answered in writing</h1>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">Third-party AI risk, answered in writing</h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">
               Most AI that decides about your customers and staff is bought in: the CV screener, the credit score, the fraud model inside the payment processor. You still answer for those decisions. Find your suppliers, ask them how their AI behaves, read their documents and review each one on a cycle.
             </p>
@@ -137,13 +136,13 @@ export default function SupplierAiReviewPage() {
 
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-20">
-          <h2 className="text-2xl md:text-[2.1rem] font-bold" style={serif}>From discovery to review, in one place</h2>
+          <h2 className="text-2xl md:text-[2.1rem]">From discovery to review, in one place</h2>
           <p className="mt-3 max-w-3xl text-[16.5px] leading-relaxed text-[#3d4a58]">Six steps replace the spreadsheet, the email chain and the folder of PDFs nobody reopens.</p>
           <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="rounded-xl border border-[#dde2e8] bg-white p-6">
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-[#0e1b2c] text-[14px] font-bold text-white" aria-hidden="true">{i + 1}</span>
-                <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
+                <h3 className="mt-4 text-lg font-medium">{s.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-relaxed text-[#2b3a4d]">{s.text}</p>
               </li>
             ))}
@@ -153,7 +152,7 @@ export default function SupplierAiReviewPage() {
 
       <section className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-20 grid gap-12 lg:grid-cols-2">
         <div>
-          <h2 className="text-2xl md:text-[1.9rem] font-bold" style={serif}>Five questions about their AI</h2>
+          <h2 className="text-2xl md:text-[1.9rem]">Five questions about their AI</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-[#3d4a58]">Sent to the supplier with a link. Each answer is kept exactly as given, with who gave it and when.</p>
           <ol className="mt-6 space-y-3">
             {QUESTIONS.map((q, i) => (
@@ -165,7 +164,7 @@ export default function SupplierAiReviewPage() {
           </ol>
         </div>
         <div>
-          <h2 className="text-2xl md:text-[1.9rem] font-bold" style={serif}>What gets flagged</h2>
+          <h2 className="text-2xl md:text-[1.9rem]">What gets flagged</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-[#3d4a58]">Raised in plain words, with the law it touches, for a person to resolve.</p>
           <ul className="mt-6 space-y-3">
             {FLAGS.map((f) => (
@@ -180,7 +179,7 @@ export default function SupplierAiReviewPage() {
 
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-20">
-          <h2 className="text-2xl md:text-[1.9rem] font-bold" style={serif}>Reviewed as often as the risk demands</h2>
+          <h2 className="text-2xl md:text-[1.9rem]">Reviewed as often as the risk demands</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-[#3d4a58]">The next review date follows from how critical the supplier is. A supplier past its date shows as review due.</p>
           <div className="mt-6 overflow-x-auto rounded-xl border border-[#dde2e8] bg-white">
             <table className="w-full min-w-[520px] text-left text-[15.5px]">
@@ -206,7 +205,7 @@ export default function SupplierAiReviewPage() {
       </section>
 
       <section className="max-w-[900px] mx-auto px-5 md:px-8 py-14 md:py-20">
-        <h2 className="text-2xl md:text-[1.9rem] font-bold" style={serif}>Questions</h2>
+        <h2 className="text-2xl md:text-[1.9rem]">Questions</h2>
         <div className="mt-6 divide-y divide-[#dde2e8] border-y border-[#dde2e8]">
           {FAQS.map((f) => (
             <details key={f.q} className="group py-4">

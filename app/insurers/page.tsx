@@ -110,8 +110,7 @@ const Kicker = ({ children, dark = false }: { children: React.ReactNode; dark?: 
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
   <h2
-    className="text-2xl md:text-[2rem] text-[#0f1f3d] mt-3 mb-6 leading-[1.15] tracking-[-0.02em] font-bold text-balance"
-    style={{ fontFamily: "'Merriweather', serif" }}
+    className="text-2xl md:text-[2rem] text-[#0f1f3d] mt-3 mb-6 leading-[1.15] text-balance"
   >
     {children}
   </h2>
@@ -126,8 +125,7 @@ export default function InsurersPage() {
         <div className="max-w-5xl mx-auto px-5 md:px-8">
           <Kicker dark>For insurers and underwriters</Kicker>
           <h1
-            className="text-3xl md:text-5xl mt-3 mb-5 leading-[1.05] tracking-[-0.03em] font-bold max-w-3xl text-balance"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-3xl md:text-5xl mt-3 mb-5 leading-[1.05] max-w-3xl text-balance"
           >
             You are already writing AI risk. You just cannot see it.
           </h1>
@@ -216,8 +214,7 @@ export default function InsurersPage() {
             <div className="lg:sticky lg:top-32">
               <Kicker dark>What you would get back</Kicker>
               <h2
-                className="text-2xl md:text-[2rem] leading-[1.15] tracking-[-0.02em] text-white font-bold mt-3 mb-4 text-balance"
-                style={{ fontFamily: "'Merriweather', serif" }}
+                className="text-2xl md:text-[2rem] leading-[1.15] text-white mt-3 mb-4 text-balance"
               >
                 One field on a proposal form, answerable in thirty seconds
               </h2>
@@ -293,7 +290,7 @@ export default function InsurersPage() {
                     {i + 1}
                   </div>
                   <div>
-                    <h3 className="text-[#0f1f3d] font-semibold mb-1">{step.title}</h3>
+                    <h3 className="text-[#0f1f3d] mb-1">{step.title}</h3>
                     <p className="text-sm text-[#5e6b7b] leading-[1.65]">{step.detail}</p>
                   </div>
                 </div>
@@ -417,7 +414,7 @@ export default function InsurersPage() {
             <div className="flex items-start gap-3 border border-[#dde2e8] rounded-xl p-6 bg-white">
               <CircleSlash className="w-5 h-5 text-[#5e6b7b] shrink-0 mt-1" />
               <div>
-                <h3 className="text-[#0f1f3d] font-semibold mb-2">
+                <h3 className="text-[#0f1f3d] mb-2">
                   What AIC does not do
                 </h3>
                 <p className="text-[#5e6b7b] text-sm leading-[1.65] mb-3">
@@ -445,8 +442,7 @@ export default function InsurersPage() {
           <div className="max-w-3xl">
             <Kicker>Testing the signal</Kicker>
             <h2
-              className="text-2xl md:text-[2rem] mt-3 mb-5 leading-[1.15] tracking-[-0.02em] font-bold text-balance text-[#0f1f3d]"
-              style={{ fontFamily: "'Merriweather', serif" }}
+              className="text-2xl md:text-[2rem] mt-3 mb-5 leading-[1.15] text-balance text-[#0f1f3d]"
             >
               The useful question is whether this predicts anything
             </h2>

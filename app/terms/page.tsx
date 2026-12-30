@@ -15,7 +15,7 @@ export default function TermsOfUse() {
               <Scale className="w-6 h-6 text-aic-copper" />
               <span className="text-aic-copper text-xs uppercase tracking-widest font-mono font-bold">Agreement</span>
             </div>
-            <h1 className="text-5xl mb-6 font-serif italic">
+            <h1 className="text-5xl mb-6">
               Terms of Use
             </h1>
             <p className="text-xl text-aic-paper/70 max-w-3xl leading-relaxed">
@@ -31,10 +31,10 @@ export default function TermsOfUse() {
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
           <div className="prose prose-aic prose-lg max-w-none">
-            <p className="text-[#6b7280]/60 mb-12 italic font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
+            <p className="text-[#6b7280]/60 mb-12 font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
 
             {/* 1 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4">1. Parties and Acceptance</h2>
+            <h2 className="text-aic-navy text-3xl mb-4">1. Parties and Acceptance</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               These Terms of Use (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you
               (&ldquo;you&rdquo;, &ldquo;user&rdquo;) and AI Integrity Certification (Pty) Ltd (&ldquo;AIC&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;),
@@ -52,7 +52,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 2 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">2. Definitions</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">2. Definitions</h2>
             <div className="space-y-3 mb-8">
               {[
                 { term: "\"Platform\"", def: "The AIC Governance Platform at aiccertified.cloud, including the certification workspace, public registry, and assessment tools." },
@@ -70,7 +70,7 @@ export default function TermsOfUse() {
             </div>
 
             {/* 3 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">3. Access and Account Registration</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">3. Access and Account Registration</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               Certain features of the Platform require account registration. You agree to:
             </p>
@@ -94,7 +94,7 @@ export default function TermsOfUse() {
               <div className="flex items-start gap-6">
                 <AlertTriangle className="w-8 h-8 text-aic-copper shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-aic-navy mb-4 font-serif text-xl">4. Certification Marks — Critical</h3>
+                  <h3 className="text-aic-navy mb-4 text-xl">4. Certification Marks — Critical</h3>
                   <p className="text-[#0f1f3d] mb-4 leading-relaxed">
                     The AIC Certification Marks are registered trademarks of AI Integrity Certification
                     (Pty) Ltd. Their use is strictly governed by the Trust Mark Licence Agreement
@@ -119,7 +119,7 @@ export default function TermsOfUse() {
             </div>
 
             {/* 5 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">5. Acceptable Use</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">5. Acceptable Use</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               You may use the Platform and Services for lawful purposes related to AI governance.
               You may not:
@@ -145,7 +145,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 5A */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">5A. Connected Systems</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">5A. Connected Systems</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               You may connect systems you control, such as GitHub or an AI provider account, to the
               Platform so that AIC can run automated checks against them. By connecting a system you
@@ -168,7 +168,7 @@ export default function TermsOfUse() {
             </div>
 
             {/* 6 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">6. Intellectual Property</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">6. Intellectual Property</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               All content on this website and Platform — including the AIC methodology, standard,
               assessment and scoring materials — is
@@ -187,7 +187,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 7 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">7. Disclaimer of Warranties</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">7. Disclaimer of Warranties</h2>
             <p className="text-[#6b7280] mb-8 text-lg leading-relaxed">
               AIC provides its website and Platform on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
               We make no warranties, express or implied, regarding the accuracy, completeness,
@@ -198,7 +198,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 8 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">8. Limitation of Liability</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">8. Limitation of Liability</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               To the maximum extent permitted by South African law, AIC shall not be liable for
               any indirect, incidental, special, consequential, or punitive damages arising from
@@ -211,7 +211,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 9 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">9. Suspension and Termination</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">9. Suspension and Termination</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               AIC may suspend or terminate your access to the Platform or withdraw certification at any time, with or without notice, for:
             </p>
@@ -235,7 +235,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 10 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">10. Governing Law and Disputes</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">10. Governing Law and Disputes</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               These Terms are governed by and construed in accordance with the laws of the
               Republic of South Africa. You irrevocably submit to the exclusive jurisdiction of
@@ -249,7 +249,7 @@ export default function TermsOfUse() {
             </p>
 
             {/* 11 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">11. Changes to These Terms</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">11. Changes to These Terms</h2>
             <p className="text-[#6b7280] mb-8 text-lg leading-relaxed">
               We reserve the right to modify these Terms at any time. We will provide at least
               14 days&apos; notice of material changes to registered platform users via email.
@@ -258,12 +258,12 @@ export default function TermsOfUse() {
             </p>
 
             {/* 12 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">12. Contact</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">12. Contact</h2>
             <div className="bg-aic-paper border border-[#e5e7eb] rounded-2xl p-10 shadow-sm">
               <div className="flex items-start gap-6">
                 <Globe className="w-8 h-8 text-aic-copper shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-aic-navy mb-2 font-serif text-xl">Legal Enquiries</h3>
+                  <h3 className="text-aic-navy mb-2 text-xl">Legal Enquiries</h3>
                   <p className="text-[#6b7280] mb-1">AI Integrity Certification (Pty) Ltd</p>
                   <p className="text-[#6b7280] mb-4">South Africa</p>
                   <a href={`mailto:${CONTACT_EMAIL}`} className="text-aic-copper underline font-bold text-lg">

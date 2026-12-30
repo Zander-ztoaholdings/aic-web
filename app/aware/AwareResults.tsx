@@ -74,8 +74,7 @@ export default function AwareResults({
         <div className={`mt-3 rounded-2xl border ${risk.border} ${risk.bg} p-8`}>
           <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
             <span
-              className="text-6xl font-bold text-[#0f1f3d] leading-none tabular-nums"
-              style={{ fontFamily: "'Merriweather', serif" }}
+              className="text-6xl text-[#0f1f3d] leading-none tabular-nums"
             >
               {result.integrityScore}
             </span>
@@ -102,8 +101,7 @@ export default function AwareResults({
       <section>
         <Eyebrow>Where you would be assessed</Eyebrow>
         <h2
-          className="text-2xl md:text-3xl text-[#0f1f3d] font-bold mt-3 mb-4 leading-tight"
-          style={{ fontFamily: "'Merriweather', serif" }}
+          className="text-2xl md:text-3xl text-[#0f1f3d] mt-3 mb-4 leading-tight"
         >
           Division {indication.division} — {indication.name}
         </h2>
@@ -162,8 +160,7 @@ export default function AwareResults({
       <section>
         <Eyebrow>Gap register</Eyebrow>
         <h2
-          className="text-2xl md:text-3xl text-[#0f1f3d] font-bold mt-3 mb-4 leading-tight"
-          style={{ fontFamily: "'Merriweather', serif" }}
+          className="text-2xl md:text-3xl text-[#0f1f3d] mt-3 mb-4 leading-tight"
         >
           {gaps.length === 0
             ? "Your answers raised no requirement-level gaps"
@@ -242,7 +239,7 @@ export default function AwareResults({
                     </div>
                     <div className="flex gap-2">
                       <dt className="font-semibold text-[#0f1f3d] shrink-0">Raised by:</dt>
-                      <dd className="italic">{triggeredBy.join(" · ")}</dd>
+                      <dd>{triggeredBy.join(" · ")}</dd>
                     </div>
                   </dl>
                 </li>
@@ -282,8 +279,7 @@ export default function AwareResults({
           The boundary
         </span>
         <h2
-          className="text-2xl md:text-3xl font-bold mt-3 mb-5 leading-tight"
-          style={{ fontFamily: "'Merriweather', serif" }}
+          className="text-2xl md:text-3xl mt-3 mb-5 leading-tight"
         >
           Why none of this is certification
         </h2>

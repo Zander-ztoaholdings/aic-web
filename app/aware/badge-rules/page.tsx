@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 // badge holders.
 
 const H = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mt-12 mb-3 text-xl font-semibold tracking-tight text-[#0f1f3d]">{children}</h2>
+  <h2 className="mt-12 mb-3 text-xl text-[#0f1f3d]">{children}</h2>
 );
 const P = ({ children }: { children: React.ReactNode }) => (
   <p className="mb-4 leading-relaxed text-[#4b5563]">{children}</p>
@@ -30,7 +30,7 @@ export default function BadgeRulesPage() {
     <div className="min-h-screen bg-[#f7f7f5] font-sans">
       <div className="mx-auto max-w-2xl px-4 py-20">
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-aic-copper">AIC Aware</span>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#0f1f3d]">Badge rules</h1>
+        <h1 className="mt-3 text-3xl text-[#0f1f3d]">Badge rules</h1>
         <p className="mt-3 text-[#6b7280]">Version 2026-10. These rules form part of the declaration every organisation confirms when its badge is issued.</p>
 
         <H>What the badge means</H>

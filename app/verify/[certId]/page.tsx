@@ -90,7 +90,7 @@ function Card({
           {icon}
         </div>
         <div className="min-w-0">
-          <h2 className="text-xl font-semibold text-[#0f1f3d] mb-2">{title}</h2>
+          <h2 className="text-xl text-[#0f1f3d] mb-2">{title}</h2>
           {children}
         </div>
       </div>

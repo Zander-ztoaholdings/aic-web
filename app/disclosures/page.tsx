@@ -82,7 +82,7 @@ export default function DisclosuresPage() {
                 Governance and disclosures
               </span>
             </div>
-            <h1 className="text-5xl md:text-6xl text-white mb-6" style={{ fontFamily: "'Merriweather', serif", fontWeight: 700 }}>
+            <h1 className="text-5xl md:text-6xl text-white mb-6">
               Public Disclosures &<br />
               <span className="text-[#c9920a]">Compliance</span>
             </h1>
@@ -153,7 +153,7 @@ export default function DisclosuresPage() {
                       <Scale className="w-6 h-6 text-[#c9920a]" />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-semibold text-[#0f1f3d] mb-2">
+                      <h2 className="text-2xl text-[#0f1f3d] mb-2">
                         Statement of Impartiality and Independence
                       </h2>
                       <p className="text-sm text-[#6b7280]/80">
@@ -164,7 +164,7 @@ export default function DisclosuresPage() {
 
                   <div className="space-y-6 text-[#0f1f3d] leading-relaxed">
                     <div>
-                      <h3 className="font-semibold text-[#0f1f3d] mb-2">Core Principle</h3>
+                      <h3 className="text-[#0f1f3d] mb-2">Core Principle</h3>
                       <p>
                         AI Integrity Certification (Pty) Ltd (AIC) operates as an independent, third-party certification body. We maintain strict impartiality in all certification activities and do not provide consultancy services to organizations seeking certification.
                       </p>
@@ -174,7 +174,7 @@ export default function DisclosuresPage() {
                       <div className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-[#c9920a] shrink-0 mt-0.5" />
                         <div>
-                          <h4 className="font-semibold text-[#0f1f3d] mb-2">Conflicts of Interest</h4>
+                          <h4 className="text-[#0f1f3d] mb-2">Conflicts of Interest</h4>
                           <p className="text-sm text-[#6b7280]">
                             AIC does <strong>not</strong> provide any of the following services to organizations it
                             certifies:
@@ -191,7 +191,7 @@ export default function DisclosuresPage() {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-[#0f1f3d] mb-2">Independence Safeguards</h3>
+                      <h3 className="text-[#0f1f3d] mb-2">Independence Safeguards</h3>
                       <p className="text-sm text-[#6b7280] mb-4">
                         Each safeguard below is marked with what it actually is
                         today. A commitment we have made and a mechanism that is
@@ -229,7 +229,7 @@ export default function DisclosuresPage() {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-[#0f1f3d] mb-2">Tools and certification</h3>
+                      <h3 className="text-[#0f1f3d] mb-2">Tools and certification</h3>
                       <p className="text-sm text-[#6b7280] leading-relaxed">
                         The AIC platform is a tool. Using it neither raises nor lowers an
                         organisation&apos;s chance of certification, which is decided only against
@@ -239,7 +239,7 @@ export default function DisclosuresPage() {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-[#0f1f3d] mb-2">Reporting Concerns</h3>
+                      <h3 className="text-[#0f1f3d] mb-2">Reporting Concerns</h3>
                       <p className="mb-3">
                         If you believe AIC has violated its impartiality commitments, you may report concerns confidentially to:
                       </p>
@@ -290,7 +290,7 @@ export default function DisclosuresPage() {
                         <Shield className="w-6 h-6 text-[#c9920a]" />
                       </div>
                       <div className="flex-1">
-                        <h2 className="text-2xl font-semibold text-[#0f1f3d] mb-2">
+                        <h2 className="text-2xl text-[#0f1f3d] mb-2">
                           AIC is not yet accredited
                         </h2>
                         <p className="text-[#0f1f3d] leading-relaxed">
@@ -306,7 +306,7 @@ export default function DisclosuresPage() {
 
                     <div className="border-t border-[#e5e7eb] pt-6 space-y-6">
                       <div>
-                        <h3 className="font-semibold text-[#0f1f3d] mb-2">The scheme we are pursuing</h3>
+                        <h3 className="text-[#0f1f3d] mb-2">The scheme we are pursuing</h3>
                         <p className="text-sm text-[#6b7280] leading-relaxed">
                           AIC&apos;s application to UKAS is for accreditation as a certification body for{" "}
                           <strong className="text-[#0f1f3d]">ISO/IEC 42001</strong>, the AI management
@@ -321,7 +321,7 @@ export default function DisclosuresPage() {
                       </div>
 
                       <div>
-                        <h3 className="font-semibold text-[#0f1f3d] mb-3">Where the application stands</h3>
+                        <h3 className="text-[#0f1f3d] mb-3">Where the application stands</h3>
                         <ol className="space-y-3">
                           {[
                             {
@@ -353,7 +353,7 @@ export default function DisclosuresPage() {
                       </div>
 
                       <div>
-                        <h3 className="font-semibold text-[#0f1f3d] mb-2">Other bodies engaged</h3>
+                        <h3 className="text-[#0f1f3d] mb-2">Other bodies engaged</h3>
                         <p className="text-sm text-[#6b7280] leading-relaxed">
                           SANAS, the South African National Accreditation System, has been engaged
                           and the conversation is open but has not progressed to assessment. DAkkS
@@ -364,7 +364,7 @@ export default function DisclosuresPage() {
                       </div>
 
                       <div className="bg-[#f0f4f8] border border-[#e5e7eb] rounded-lg p-6">
-                        <h3 className="font-semibold text-[#0f1f3d] mb-2">
+                        <h3 className="text-[#0f1f3d] mb-2">
                           What this means if you are considering certification
                         </h3>
                         <p className="text-sm text-[#6b7280] leading-relaxed">
@@ -388,7 +388,7 @@ export default function DisclosuresPage() {
                   have stayed empty after /registry, which reads live data,
                   started listing certificates. It now points to the real one. */}
               <Card className="p-8 mb-6">
-                <h2 className="text-2xl font-semibold text-[#0f1f3d] mb-2">Public register</h2>
+                <h2 className="text-2xl text-[#0f1f3d] mb-2">Public register</h2>
                 <p className="text-[#0f1f3d] leading-relaxed mb-6">
                   No organisation currently holds AIC certification. When one does, it appears on the
                   public register, where anyone can check whether a certificate is current without
@@ -419,7 +419,7 @@ export default function DisclosuresPage() {
                         <Scale className="w-6 h-6 text-[#c9920a]" />
                       </div>
                       <div>
-                      <h2 className="text-2xl font-semibold text-[#0f1f3d] mb-2">Appeals and Dispute Resolution</h2>
+                      <h2 className="text-2xl text-[#0f1f3d] mb-2">Appeals and Dispute Resolution</h2>
                         <p className="text-sm text-[#6b7280]/80">
                           Fair, transparent process for challenging certification decisions
                         </p>
@@ -428,7 +428,7 @@ export default function DisclosuresPage() {
 
                     <div className="space-y-6 text-[#0f1f3d] leading-relaxed">
                       <div>
-                        <h3 className="font-semibold text-[#0f1f3d] mb-3">Grounds for Appeal</h3>
+                        <h3 className="text-[#0f1f3d] mb-3">Grounds for Appeal</h3>
                         <p className="mb-3">You may file an appeal if you believe:</p>
                         <ul className="space-y-2">
                           {[
@@ -446,7 +446,7 @@ export default function DisclosuresPage() {
                       </div>
 
                       <div className="bg-[#f0f4f8] border border-[#e5e7eb] rounded-lg p-6">
-                        <h4 className="font-semibold text-[#0f1f3d] mb-1">Appeal Process Timeline</h4>
+                        <h4 className="text-[#0f1f3d] mb-1">Appeal Process Timeline</h4>
                         {/* Marked as undertakings, not as a running process.
                             AIC has issued no certificates, so no appeal has
                             ever been filed and none of these intervals has
@@ -480,7 +480,7 @@ export default function DisclosuresPage() {
                       </div>
 
                       <div>
-                        <h3 className="font-semibold text-[#0f1f3d] mb-3">How to File an Appeal</h3>
+                        <h3 className="text-[#0f1f3d] mb-3">How to File an Appeal</h3>
                         <div className="bg-aic-paper border border-[#e5e7eb] rounded-lg p-5">
                           <div className="space-y-3 text-sm">
                             <div>
@@ -508,7 +508,7 @@ export default function DisclosuresPage() {
                   </Card>
 
                   <Card className="p-8">
-                    <h3 className="font-semibold text-[#0f1f3d] mb-4">Recent Appeals Activity</h3>
+                    <h3 className="text-[#0f1f3d] mb-4">Recent Appeals Activity</h3>
                     <p className="text-sm text-[#6b7280]/80 mb-6">
                       Transparency report showing recent appeals filed and their outcomes (anonymized per confidentiality
                       requirements). No appeals have been filed yet.
@@ -554,7 +554,7 @@ export default function DisclosuresPage() {
       {/* Contact CTA */}
       <section className="py-16 bg-aic-paper border-t border-[#e5e7eb]">
         <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
-          <h2 className="text-3xl text-[#0f1f3d] mb-4" style={{ fontFamily: "'Merriweather', serif" }}>
+          <h2 className="text-3xl text-[#0f1f3d] mb-4">
             Questions about our processes?
           </h2>
           <p className="text-[#6b7280] mb-8">

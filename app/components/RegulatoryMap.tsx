@@ -786,8 +786,7 @@ export default function RegulatoryMap({
                   {expanded.region}, checked {expanded.verifiedAt}
                 </p>
                 <h2
-                  className="text-3xl md:text-4xl font-bold text-[#0f1f3d] leading-[1.05] tracking-[-0.03em] mb-4 text-balance"
-                  style={{ fontFamily: "'Merriweather', serif" }}
+                  className="text-3xl md:text-4xl text-[#0f1f3d] leading-[1.05] mb-4 text-balance"
                 >
                   {expandedName}
                 </h2>
@@ -936,7 +935,7 @@ export default function RegulatoryMap({
         {expanded ? null : selected ? (
           <div>
             <div className="flex items-start justify-between mb-4">
-              <h3 className="text-xl font-semibold text-[#0f1f3d]">{selectedName}</h3>
+              <h3 className="text-xl text-[#0f1f3d]">{selectedName}</h3>
               <button
                 onClick={() => setSelectedId(null)}
                 className="text-[#9ca3af] hover:text-[#0f1f3d] transition-colors"
@@ -952,7 +951,7 @@ export default function RegulatoryMap({
             >
               {selected.status}
             </span>
-            <h4 className="text-[#0f1f3d] font-semibold mt-4 mb-1">{selected.framework}</h4>
+            <h4 className="text-[#0f1f3d] mt-4 mb-1">{selected.framework}</h4>
             <p className="text-[13px] text-[#5e6b7b] mb-4">
               {selected.authority}
             </p>
@@ -1046,7 +1045,7 @@ export default function RegulatoryMap({
         ) : (
           <div>
             <div className="flex items-start justify-between mb-4">
-              <h3 className="text-xl font-semibold text-[#0f1f3d]">{selectedName}</h3>
+              <h3 className="text-xl text-[#0f1f3d]">{selectedName}</h3>
               <button
                 onClick={() => setSelectedId(null)}
                 className="text-[#9ca3af] hover:text-[#0f1f3d] transition-colors"

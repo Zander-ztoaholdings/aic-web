@@ -23,7 +23,7 @@ export default function SecurityPage() {
               <ShieldCheck className="w-6 h-6 text-aic-copper" />
               <span className="text-aic-copper text-xs uppercase tracking-widest font-mono font-bold">Institutional Trust</span>
             </div>
-            <h1 className="text-5xl mb-6 font-serif italic">Security</h1>
+            <h1 className="text-5xl mb-6">Security</h1>
             <p className="text-xl text-aic-paper/70 max-w-3xl leading-relaxed">
               How AIC protects the records organisations trust it with. Each statement below describes something in place today.
             </p>
@@ -33,10 +33,10 @@ export default function SecurityPage() {
 
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
-          <p className="text-[#6b7280]/60 mb-12 italic font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
+          <p className="text-[#6b7280]/60 mb-12 font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
           {SECTIONS.map((s, i) => (
             <div key={s.title}>
-              <h2 className={`text-aic-navy font-serif italic text-3xl mb-4 ${i === 0 ? "" : "mt-16"}`}>{i + 1}. {s.title}</h2>
+              <h2 className={`text-aic-navy text-3xl mb-4 ${i === 0 ? "" : "mt-16"}`}>{i + 1}. {s.title}</h2>
               <div className="space-y-3 mb-8">
                 {s.items.map((item) => (
                   <div key={item} className="flex gap-3 items-start py-2 border-b border-[#e5e7eb] last:border-0">
@@ -48,7 +48,7 @@ export default function SecurityPage() {
             </div>
           ))}
 
-          <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">{SECTIONS.length + 1}. Reporting a vulnerability</h2>
+          <h2 className="text-aic-navy text-3xl mb-4 mt-16">{SECTIONS.length + 1}. Reporting a vulnerability</h2>
           <p className="text-[#6b7280] mb-8 text-lg leading-relaxed">
             If you believe you have found a security issue, email{" "}
             <a href={`mailto:${CONTACT_EMAIL}?subject=Security%20report`} className="text-aic-copper hover:underline">{CONTACT_EMAIL}</a>{" "}

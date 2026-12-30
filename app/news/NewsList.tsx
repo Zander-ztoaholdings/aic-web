@@ -84,7 +84,7 @@ export default function NewsList({ items, initialKind = "all", lockKind = false,
           {lead && (
             <Link href={lead.href} className="group mt-8 block rounded-xl bg-aic-navy text-white p-7 md:p-10 hover:bg-[#0e1f36] transition-colors">
               <p className="text-sm text-[#e0b85a]">{KIND_LABEL[lead.kind]}, {lead.topic}</p>
-              <h2 className="mt-3 text-2xl md:text-[2.1rem] font-bold leading-[1.15] max-w-3xl group-hover:underline decoration-[#c9920a] underline-offset-4" style={{ fontFamily: "'Merriweather', serif" }}>{lead.title}</h2>
+              <h2 className="mt-3 text-2xl md:text-[2.1rem] leading-[1.15] max-w-3xl group-hover:underline decoration-[#c9920a] underline-offset-4">{lead.title}</h2>
               {lead.summary && <p className="mt-4 text-white/75 leading-relaxed max-w-3xl">{lead.summary}</p>}
               <p className="mt-5 text-sm text-white/60">{[lead.author, fmt(lead.date)].filter(Boolean).join(", ")}</p>
             </Link>
@@ -95,7 +95,7 @@ export default function NewsList({ items, initialKind = "all", lockKind = false,
                 <li key={`${i.kind}:${i.slug}`}>
                   <Link href={i.href} className="group flex h-full flex-col rounded-xl border border-[#dde2e8] bg-white p-6 hover:border-[#a8772a] transition-colors">
                     <p className="text-sm text-[#8a6114]">{KIND_LABEL[i.kind]}, {i.topic}</p>
-                    <h3 className="mt-2 text-lg font-bold leading-snug text-[#0e1b2c] group-hover:underline decoration-[#a8772a] underline-offset-4" style={{ fontFamily: "'Merriweather', serif" }}>{i.title}</h3>
+                    <h3 className="mt-2 text-lg font-medium leading-snug text-[#0e1b2c] group-hover:underline decoration-[#a8772a] underline-offset-4">{i.title}</h3>
                     {i.summary && <p className="mt-2 text-[15px] text-[#5e6b7b] leading-relaxed line-clamp-3">{i.summary}</p>}
                     <p className="mt-auto pt-4 text-sm text-[#5e6b7b]">
                       {[i.author, fmt(i.date)].filter(Boolean).join(", ")}
@@ -132,7 +132,7 @@ export function NewsSignup() {
 
   return (
     <section className="rounded-xl border border-[#dde2e8] bg-white p-7 md:p-9">
-      <h2 className="text-xl md:text-2xl font-bold text-[#0e1b2c]" style={{ fontFamily: "'Merriweather', serif" }}>Get new updates by email</h2>
+      <h2 className="text-xl md:text-2xl text-[#0e1b2c]">Get new updates by email</h2>
       <p className="mt-2 text-[#5e6b7b] leading-relaxed max-w-2xl">
         One email when we publish a policy update or a piece of analysis. No marketing sequence, and you can
         leave with one click. Prefer a feed reader? Use the <a href="/news/feed.xml" className="text-[#8a6114] underline underline-offset-2">RSS feed</a>.

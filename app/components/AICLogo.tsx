@@ -72,7 +72,7 @@ export function AICLogo({
               fill={primaryColor}
               fontSize="36"
               fontWeight="700"
-              style={{ fontFamily: "var(--font-serif), serif" }}
+              style={{ fontFamily: "var(--font-sans)" }}
               letterSpacing="-0.5"
             >
               AIC

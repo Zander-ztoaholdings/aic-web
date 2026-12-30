@@ -14,7 +14,7 @@ export default function PeekArticle({ href, kicker, title, summary, date, author
     <PeekModal label={title}>
       <div className="bg-aic-navy text-white px-6 sm:px-10 pt-7 pb-7 shrink-0">
         <p className="text-sm text-[#e0b85a]">{kicker}</p>
-        <h2 className="mt-2 text-2xl sm:text-3xl font-bold leading-tight" style={{ fontFamily: "'Merriweather', serif" }}>{title}</h2>
+        <h2 className="mt-2 text-2xl sm:text-3xl leading-tight">{title}</h2>
         <p className="mt-3 text-sm text-white/65">
           {author || "AIC editorial team"}
           {date && <>, <time dateTime={date}>{formatDate(date)}</time></>}

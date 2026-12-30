@@ -29,7 +29,7 @@ export default function JurisdictionFrameworks({ j }: { j: CountryRegulation }) 
         {/* 1. Tracked in the platform */}
         <section className="grid md:grid-cols-[11rem_minmax(0,1fr)] gap-3 md:gap-8 py-6" aria-labelledby="fw-tracked">
           <div>
-            <h3 id="fw-tracked" className="font-semibold text-[#0f1f3d] leading-snug">Track in the platform</h3>
+            <h3 id="fw-tracked" className="text-[#0f1f3d] leading-snug">Track in the platform</h3>
             <p className="text-sm text-[#5e6b7b] mt-1">Evidence from your connected systems, mapped to each requirement</p>
           </div>
           <div>
@@ -55,7 +55,7 @@ export default function JurisdictionFrameworks({ j }: { j: CountryRegulation }) 
         {/* 2. Industry frameworks */}
         <section className="grid md:grid-cols-[11rem_minmax(0,1fr)] gap-3 md:gap-8 py-6" aria-labelledby="fw-industry">
           <div>
-            <h3 id="fw-industry" className="font-semibold text-[#0f1f3d] leading-snug">Industry frameworks</h3>
+            <h3 id="fw-industry" className="text-[#0f1f3d] leading-snug">Industry frameworks</h3>
             <p className="text-sm text-[#5e6b7b] mt-1">AI mapped onto the safety discipline your sector already runs on</p>
           </div>
           <ul className="space-y-5">
@@ -76,7 +76,7 @@ export default function JurisdictionFrameworks({ j }: { j: CountryRegulation }) 
         {/* 3. Certification */}
         <section className="grid md:grid-cols-[11rem_minmax(0,1fr)] gap-3 md:gap-8 py-6" aria-labelledby="fw-cert">
           <div>
-            <h3 id="fw-cert" className="font-semibold text-[#0f1f3d] leading-snug">AIC certification</h3>
+            <h3 id="fw-cert" className="text-[#0f1f3d] leading-snug">AIC certification</h3>
             <p className="text-sm text-[#5e6b7b] mt-1">The independent audit</p>
           </div>
           <div className="text-sm text-[#5e6b7b] leading-[1.65] max-w-[62ch]">

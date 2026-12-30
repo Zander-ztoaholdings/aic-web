@@ -81,8 +81,7 @@ export default async function FrameworkDetailPage({
             {fw.kicker}
           </span>
           <h1
-            className="text-4xl md:text-5xl mt-4 mb-6 leading-[1.1] tracking-[-0.03em] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-4xl md:text-5xl mt-4 mb-6 leading-[1.1]"
           >
             {fw.title}
           </h1>
@@ -113,7 +112,7 @@ export default async function FrameworkDetailPage({
           <span className="text-aic-copper text-[0.7rem] uppercase tracking-[0.3em] font-bold">
             Positioning
           </span>
-          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-6 font-bold tracking-[-0.02em]">
+          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-6">
             What AIC maps, and against what
           </h2>
           <p className="text-[#6b7280] text-lg leading-relaxed">{fw.positioning}</p>
@@ -126,7 +125,7 @@ export default async function FrameworkDetailPage({
           <span className="text-aic-copper text-[0.7rem] uppercase tracking-[0.3em] font-bold">
             Translation
           </span>
-          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-10 font-bold tracking-[-0.02em]">
+          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-10">
             The established concept, and its AI equivalent
           </h2>
           <div className="overflow-x-auto">
@@ -168,7 +167,7 @@ export default async function FrameworkDetailPage({
           <span className="text-aic-copper text-[0.7rem] uppercase tracking-[0.3em] font-bold">
             Assessed Against
           </span>
-          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-10 font-bold tracking-[-0.02em]">
+          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-10">
             The safety measures a subject demonstrates
           </h2>
           <div className="grid sm:grid-cols-2 gap-6">
@@ -176,7 +175,7 @@ export default async function FrameworkDetailPage({
               <div key={m.title} className="flex gap-4 bg-white border border-[#e5e7eb] rounded-lg p-6">
                 <div className="text-aic-copper font-mono text-sm shrink-0">0{i + 1}</div>
                 <div>
-                  <h3 className="text-[#0f1f3d] font-semibold text-sm mb-1.5">{m.title}</h3>
+                  <h3 className="text-[#0f1f3d] font-medium text-sm mb-1.5">{m.title}</h3>
                   <p className="text-[#6b7280] text-sm leading-relaxed">{m.detail}</p>
                 </div>
               </div>
@@ -191,7 +190,7 @@ export default async function FrameworkDetailPage({
           <div className="flex items-start gap-4 border border-[#e5e7eb] rounded-xl p-8">
             <AlertTriangle className="w-6 h-6 text-aic-copper shrink-0 mt-1" />
             <div>
-              <h3 className="text-[#0f1f3d] font-semibold text-lg mb-3">
+              <h3 className="text-[#0f1f3d] font-medium text-lg mb-3">
                 Where this mapping has limits
               </h3>
               <p className="text-[#6b7280] leading-relaxed">{fw.gapWarning}</p>
@@ -221,8 +220,7 @@ export default async function FrameworkDetailPage({
       <section className="py-24 bg-aic-navy text-white text-center">
         <div className="max-w-2xl mx-auto px-5 md:px-8">
           <h2
-            className="text-3xl md:text-4xl mb-6 leading-[1.1] tracking-[-0.03em] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-3xl md:text-4xl mb-6 leading-[1.1]"
           >
             Want to talk through how this applies to your organisation?
           </h2>

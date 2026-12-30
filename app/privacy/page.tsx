@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
               <Lock className="w-6 h-6 text-aic-copper" />
               <span className="text-aic-copper text-xs uppercase tracking-widest font-mono font-bold">Institutional Trust</span>
             </div>
-            <h1 className="text-5xl mb-6 font-serif italic">
+            <h1 className="text-5xl mb-6">
               Privacy Policy
             </h1>
             <p className="text-xl text-aic-paper/70 max-w-3xl leading-relaxed">
@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
           <div className="prose prose-aic prose-lg max-w-none">
-            <p className="text-[#6b7280]/60 mb-12 italic font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
+            <p className="text-[#6b7280]/60 mb-12 font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
 
             {/* Principles strip */}
             <div className="grid md:grid-cols-3 gap-6 my-12">
@@ -43,14 +43,14 @@ export default function PrivacyPolicy() {
               ].map((item, i) => (
                 <div key={i} className="p-8 bg-aic-paper rounded-2xl border border-[#e5e7eb] shadow-sm">
                   {item.icon}
-                  <h3 className="font-bold text-aic-navy mb-2 font-serif text-lg">{item.title}</h3>
+                  <h3 className="font-medium text-aic-navy mb-2 text-lg">{item.title}</h3>
                   <p className="text-sm text-[#6b7280] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
 
             {/* 1 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">1. Who We Are</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">1. Who We Are</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               AI Integrity Certification (Pty) Ltd (&ldquo;AIC&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is a South African company
               providing AI governance certification services. We operate as a certification body
@@ -63,7 +63,7 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 2 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">2. What Personal Information We Collect</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">2. What Personal Information We Collect</h2>
             <p className="text-[#6b7280] mb-4 text-lg leading-relaxed">
               We collect only the minimum personal information necessary to deliver our services.
               This includes:
@@ -91,7 +91,7 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 3 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">3. Why We Collect It — Lawful Basis</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">3. Why We Collect It — Lawful Basis</h2>
             <p className="text-[#6b7280] mb-4 text-lg leading-relaxed">
               We process personal information on the following lawful bases under POPIA:
             </p>
@@ -110,7 +110,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* 4 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">4. Audit Evidence and Confidentiality</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">4. Audit Evidence and Confidentiality</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               Audit evidence submitted through the Governance Platform is processed exclusively
               for the purpose of the certification assessment. AIC does not:
@@ -130,7 +130,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* 5 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">5. Who We Share Information With</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">5. Who We Share Information With</h2>
             <p className="text-[#6b7280] mb-4 text-lg leading-relaxed">
               We do not sell personal information. We share it only in the following circumstances:
             </p>
@@ -151,7 +151,7 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* 6 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">6. How Long We Keep Your Information</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">6. How Long We Keep Your Information</h2>
             <div className="overflow-x-auto mb-8">
               <table className="w-full text-sm border-collapse">
                 <thead>
@@ -185,7 +185,7 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 7 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">7. Your Rights Under POPIA</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">7. Your Rights Under POPIA</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               As a data subject under POPIA, you have the following rights. To exercise any of
               them, contact our Information Officer (Section&nbsp;11) with proof of identity.
@@ -200,7 +200,7 @@ export default function PrivacyPolicy() {
                 { right: "Right to Complain", desc: "Lodge a complaint with the Information Regulator of South Africa if you believe we have violated POPIA." },
               ].map((item, i) => (
                 <div key={i} className="p-6 bg-aic-paper border border-[#e5e7eb] rounded-xl shadow-sm">
-                  <p className="font-bold text-aic-navy mb-1 font-serif">{item.right}</p>
+                  <p className="font-bold text-aic-navy mb-1">{item.right}</p>
                   <p className="text-[#6b7280] text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -212,7 +212,7 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 8 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">8. Automated Decision-Making</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">8. Automated Decision-Making</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               AIC may use software to organise evidence and highlight possible gaps during an
               assessment. Anything it produces is <strong>advisory only</strong> —
@@ -222,7 +222,7 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 9 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">9. Cookies and Analytics</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">9. Cookies and Analytics</h2>
             {/* This said the site used Vercel Analytics, stored no personal
                 identifiers and set no tracking cookies. All three were untrue:
                 it runs Google Analytics, which assigns a persistent client
@@ -277,7 +277,7 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 10 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">10. Changes to This Policy</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">10. Changes to This Policy</h2>
             <p className="text-[#6b7280] mb-8 text-lg leading-relaxed">
               We may update this policy from time to time. Material changes will be communicated
               via email to registered platform users and noted at the top of this page. Continued
@@ -286,12 +286,12 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* 11 */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">11. Contact Our Information Officer</h2>
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">11. Contact Our Information Officer</h2>
             <div className="bg-aic-paper border border-[#e5e7eb] rounded-2xl p-10 shadow-sm">
               <div className="flex items-start gap-6">
                 <Mail className="w-8 h-8 text-aic-copper shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-aic-navy mb-2 font-serif text-xl">Information Officer</h3>
+                  <h3 className="text-aic-navy mb-2 text-xl">Information Officer</h3>
                   <p className="text-[#6b7280] mb-1">Zander Wilken</p>
                   <p className="text-[#6b7280] mb-1">AI Integrity Certification (Pty) Ltd</p>
                   <p className="text-[#6b7280] mb-4">South Africa</p>

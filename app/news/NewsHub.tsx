@@ -43,7 +43,7 @@ export default async function NewsHub({ kind }: { kind: "all" | "policy" | "arti
             <p className="text-sm text-white/60 mb-4">
               {kind === "all" ? c.kicker : <><Link href="/news" className="hover:text-white">News</Link> / {c.kicker}</>}
             </p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>{c.h1}</h1>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">{c.h1}</h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">{c.lede}</p>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default async function NewsHub({ kind }: { kind: "all" | "policy" | "arti
 
         <aside className="space-y-8 self-start">
           <nav aria-label="Guides">
-            <h2 className="text-base font-bold text-[#0e1b2c]" style={{ fontFamily: "'Merriweather', serif" }}>Guides</h2>
+            <h2 className="text-base font-medium text-[#0e1b2c]">Guides</h2>
             <p className="mt-1 text-sm text-[#5e6b7b]">The questions we are asked most, answered in full.</p>
             <ul className="mt-4 space-y-3">
               {GUIDES.map((g) => (
@@ -66,12 +66,12 @@ export default async function NewsHub({ kind }: { kind: "all" | "policy" | "arti
             </ul>
           </nav>
           <div className="border-t border-[#dde2e8] pt-6">
-            <h2 className="text-base font-bold text-[#0e1b2c]" style={{ fontFamily: "'Merriweather', serif" }}>Where the law stands</h2>
+            <h2 className="text-base font-medium text-[#0e1b2c]">Where the law stands</h2>
             <p className="mt-1 text-sm text-[#5e6b7b] leading-relaxed">Updates record what changed. The regulatory map records the current position in each country we track.</p>
             <Link href="/regulatory-map" className="mt-3 inline-block text-sm font-semibold text-[#8a6114] hover:underline">Open the regulatory map</Link>
           </div>
           <div className="border-t border-[#dde2e8] pt-6">
-            <h2 className="text-base font-bold text-[#0e1b2c]" style={{ fontFamily: "'Merriweather', serif" }}>Words we use</h2>
+            <h2 className="text-base font-medium text-[#0e1b2c]">Words we use</h2>
             <p className="mt-1 text-sm text-[#5e6b7b] leading-relaxed">Automated decision, human in the loop, conformity assessment and the rest, defined plainly.</p>
             <Link href="/glossary" className="mt-3 inline-block text-sm font-semibold text-[#8a6114] hover:underline">Open the glossary</Link>
           </div>

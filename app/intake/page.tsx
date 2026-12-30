@@ -38,7 +38,7 @@ export default function IntakePage() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-10 items-end">
           <div className="max-w-2xl">
             <p className="text-sm text-white/60 mb-4">Founding cohort</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">
               Join the November intake
             </h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">
@@ -68,7 +68,7 @@ export default function IntakePage() {
 
       <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-8 lg:gap-14">
         <div>
-          <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>What joining includes</h2>
+          <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">What joining includes</h2>
           <p className="text-[#5e6b7b] leading-[1.65] mt-3">In the order you would use it.</p>
         </div>
         <ol className="bg-white border border-[#dde2e8] rounded-xl divide-y divide-[#dde2e8]">
@@ -86,7 +86,7 @@ export default function IntakePage() {
 
       <section className="bg-white border-y border-[#dde2e8]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-8 lg:gap-14">
-          <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>The line AIC will not cross</h2>
+          <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">The line AIC will not cross</h2>
           <div className="text-[#2b3a4d] leading-[1.75] max-w-[66ch] space-y-4">
             <p>
               AIC sets up its own tools for you. It never writes your policies or designs your
@@ -108,7 +108,7 @@ export default function IntakePage() {
 
       <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
         <div className="max-w-2xl">
-          <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>Who it is for</h2>
+          <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">Who it is for</h2>
           <p className="text-[#5e6b7b] leading-[1.7] mt-3">
             Organisations that use AI, or automated scoring, in decisions that affect people: credit,
             insurance, hiring, healthcare, collections, pricing. If POPIA section 71 applies to you,

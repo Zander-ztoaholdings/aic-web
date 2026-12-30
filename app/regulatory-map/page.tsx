@@ -37,8 +37,7 @@ export default async function RegulatoryMapPage() {
       <section className="bg-aic-navy text-white py-24 relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-5 md:px-8 relative z-10">
           <h1
-            className="text-4xl md:text-6xl mb-6 leading-[1.05] tracking-[-0.03em] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-4xl md:text-6xl mb-6 leading-[1.05]"
           >
             Where AI regulation stands, by country
           </h1>
@@ -69,7 +68,7 @@ export default async function RegulatoryMapPage() {
               posture only works if the version it is at is stated up front,
               not discovered. */}
           <div className="mb-8 border border-[#dde2e8] bg-white rounded-xl p-5 md:p-6">
-            <h2 className="text-[15px] font-semibold text-[#0f1f3d] mb-1.5">Draft one, the first published version</h2>
+            <h2 className="text-[15px] font-medium text-[#0f1f3d] mb-1.5">Draft one, the first published version</h2>
             <p className="text-sm text-[#0f1f3d] leading-[1.7] max-w-3xl">
               This is the first public release of the regulatory map, and it
               will change. Coverage is partial on purpose — 28 jurisdictions,
@@ -90,7 +89,7 @@ export default async function RegulatoryMapPage() {
       {/* Disclaimer strip */}
       <section className="py-16 bg-white border-t border-[#e5e7eb]">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
-          <h2 className="text-lg font-semibold text-[#0f1f3d] mb-3">
+          <h2 className="text-lg font-medium text-[#0f1f3d] mb-3">
             How to use this map
           </h2>
           <p className="text-[#6b7280] leading-relaxed">

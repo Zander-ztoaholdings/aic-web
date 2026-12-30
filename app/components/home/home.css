@@ -1,5 +1,4 @@
-/* The home page's menu and the sections below the stack. Scoped to .aic-home,
-   and set in the stack's two typefaces (loaded in ../stack/stack.css). */
+/* The home page's sections below the stack. Scoped to .aic-home. */
 .aic-home {
   --sans: "Host Grotesk", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
@@ -12,47 +11,6 @@
   color: var(--ink);
 }
 .aic-home :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-/* ---- Menu ---- */
-.home-nav.aic-home { position: fixed; inset: 0 0 auto; z-index: 50; font-size: 14px; --bg: #fff; --fg: var(--ink); --soft: #5e6b7b; --line: #d5dae1; color: var(--fg); transition: transform 0.3s ease; }
-.home-nav.aic-home.dark-bar { --bg: #000; --fg: #fff; --soft: #a3abb6; --line: #3a3f48; }
-.home-nav.aic-home.away { transform: translateY(-101%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
-.home-nav .bar { display: flex; align-items: center; gap: 28px; height: 88px; padding: 0 24px 0 48px; background: var(--bg); transition: background-color 0.3s; }
-.home-nav .logo { font-size: 22px; font-weight: 500; line-height: 1; margin-right: 24px; }
-.home-nav .links { display: flex; gap: 24px; flex: 1; }
-.home-nav .links button { height: 40px; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
-.home-nav .links button:hover, .home-nav .links button[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 6px; }
-.home-nav .actions { display: flex; gap: 8px; }
-.home-nav :is(.login, .cta) { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; font-weight: 500; white-space: nowrap; }
-.home-nav .cta { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-.home-nav .login:hover { border-color: var(--fg); }
-.home-nav .burger { display: none; }
-.home-nav .skip { position: absolute; left: 12px; top: -60px; z-index: 1; padding: 10px 16px; border-radius: 6px; background: var(--gold); color: var(--navy); font-weight: 500; }
-.home-nav .skip:focus { top: 12px; }
-.home-nav .panel { position: absolute; inset: 100% 0 auto; background: var(--bg); border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; padding: 32px 48px 40px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45); }
-.home-nav .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
-.home-nav .columns a { display: block; padding: 8px 0; font-size: 16px; line-height: 1.35; }
-.home-nav .columns a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.home-nav .columns a span { display: block; font-size: 13px; color: var(--soft); }
-.home-nav .eyebrow { font: 11px/1.5 var(--mono); letter-spacing: 0; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; }
-@media (max-width: 1023px) {
-  .home-nav .bar { padding: 0 12px 0 48px; justify-content: space-between; }
-  .home-nav :is(.links, .bar .actions, .panel) { display: none; }
-  .home-nav .burger { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
-  .home-nav .sheet { height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: 8px 24px 40px; }
-  .home-nav details { border-bottom: 1px solid var(--line); }
-  .home-nav summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; font-size: 20px; cursor: pointer; list-style: none; }
-  .home-nav summary::-webkit-details-marker { display: none; }
-  .home-nav details[open] summary svg { transform: rotate(180deg); }
-  .home-nav .columns { gap: 20px; padding-bottom: 24px; }
-  .home-nav .sheet-actions { display: grid; gap: 10px; margin-top: 28px; }
-  .home-nav .sheet-actions a { height: 48px; font-size: 16px; }
-}
-@media (max-width: 767px) {
-  .home-nav .bar { height: 72px; padding-left: 32px; }
-  .home-nav .sheet { height: calc(100dvh - 72px); }
-}
-@media (prefers-reduced-motion: reduce) { .home-nav.aic-home { transition: none; } }
 
 /* ---- Page below the stack ---- */
 /* Pulled up one screen, so it slides over the stack's last screen, which stays put behind it. */

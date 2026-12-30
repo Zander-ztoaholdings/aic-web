@@ -28,7 +28,6 @@ export const metadata: Metadata = pageMetadata({
  * where this page said they would be. Every feature listed exists.
  */
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 const TOUR = ["ai-register", "risk-management", "supplier-ai-review", "decision-log", "evidence-packs", "trust-page"];
 
@@ -65,7 +64,7 @@ export default function PlatformPage() {
       <section className="bg-[#f5f7f9] overflow-hidden">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 pt-12 md:pt-20 pb-20 md:pb-28">
           <p className="text-center text-sm text-[#5e6b7b]">The AIC platform</p>
-          <h1 className="mt-4 mx-auto max-w-3xl text-center text-[2.25rem] md:text-[3.5rem] leading-[1.05] tracking-[-0.03em] font-bold text-balance" style={serif}>
+          <h1 className="mt-4 mx-auto max-w-3xl text-center text-[2.25rem] md:text-[3.5rem] leading-[1.05] text-balance">
             Your AI estate, kept on the record
           </h1>
           <p className="mt-5 mx-auto max-w-2xl text-center text-[17px] md:text-lg text-[#3d4a58] leading-[1.65] text-balance">
@@ -89,7 +88,7 @@ export default function PlatformPage() {
       {/* The line, before any feature. */}
       <section className="bg-[#0a1628] text-white">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-16 grid md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-5 md:gap-14">
-          <h2 className="text-[1.5rem] md:text-[1.9rem] font-bold leading-[1.15]" style={serif}>Tools on one side, the audit on the other</h2>
+          <h2 className="text-[1.5rem] md:text-[1.9rem] leading-[1.15]">Tools on one side, the audit on the other</h2>
           <div className="text-white/75 leading-[1.75] max-w-[66ch] space-y-3">
             <p>
               The platform is where you keep your record. Certification is an independent audit of it. Using the platform, or any tool in it,
@@ -106,7 +105,7 @@ export default function PlatformPage() {
       {/* Products */}
       <section aria-labelledby="products">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 id="products" className="text-center text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em]" style={serif}>What it does</h2>
+          <h2 id="products" className="text-center text-[1.75rem] md:text-[2.4rem] leading-[1.12]">What it does</h2>
           <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {CAPABILITIES.map((c) => (
               <li key={c.slug}>
@@ -117,7 +116,7 @@ export default function PlatformPage() {
                     </div>
                     <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0a1628] to-transparent" />
                   </div>
-                  <h3 className="mt-5 text-[19px] font-bold" style={serif}>{c.name}</h3>
+                  <h3 className="mt-5 text-[19px] font-medium">{c.name}</h3>
                   <p className="mt-2 text-[15px] leading-[1.65] text-[#5e6b7b]">{c.lede}</p>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#8a6114]">
                     Read more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -132,12 +131,12 @@ export default function PlatformPage() {
       {/* The workspace's own four menus. */}
       <section className="bg-[#f5f7f9]" aria-labelledby="workspace">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 id="workspace" className="text-center text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em]" style={serif}>Four menus, everything in its place</h2>
+          <h2 id="workspace" className="text-center text-[1.75rem] md:text-[2.4rem] leading-[1.12]">Four menus, everything in its place</h2>
           <p className="mt-4 mx-auto max-w-2xl text-center text-[#5e6b7b] leading-[1.7]">The page follows the workspace, so what you read here is where you will find it.</p>
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
             {PLATFORM_AREAS.map((area) => (
               <section key={area.id} id={area.id} className="scroll-mt-28 rounded-2xl border border-[#dde2e8] bg-white p-6 md:p-8">
-                <h3 className="text-[1.3rem] font-bold" style={serif}>{area.name}</h3>
+                <h3 className="text-[1.3rem]">{area.name}</h3>
                 <p className="mt-1 text-[15px] text-[#5e6b7b]">{area.summary}</p>
                 <dl className="mt-5 divide-y divide-[#eef1f5]">
                   {area.features.map((f) => (
@@ -159,7 +158,7 @@ export default function PlatformPage() {
       <section aria-labelledby="frameworks">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24 grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 id="frameworks" className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15]" style={serif}>{TRACKED_FRAMEWORKS.length} frameworks to track</h2>
+            <h2 id="frameworks" className="text-[1.6rem] md:text-[2rem] leading-[1.15]">{TRACKED_FRAMEWORKS.length} frameworks to track</h2>
             <p className="mt-3 text-[15px] text-[#5e6b7b] leading-[1.7]">
               A mapping says this evidence usually supports this requirement. It is not an auditor&apos;s conclusion, and the platform shows plainly which requirements it does not cover. To see which apply where you operate, open a country on the{" "}
               <Link href="/regulatory-map" className="font-semibold text-[#8a6114] underline-offset-2 hover:underline">regulatory map</Link>.
@@ -171,7 +170,7 @@ export default function PlatformPage() {
             </ul>
           </div>
           <div>
-            <h2 className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15]" style={serif}>Systems AIC can read</h2>
+            <h2 className="text-[1.6rem] md:text-[2rem] leading-[1.15]">Systems AIC can read</h2>
             <p className="mt-3 text-[15px] text-[#5e6b7b] leading-[1.7]">
               Read-only, and you can remove AIC&apos;s access from your side at any time. A connector AIC has not yet seen working against a real client account is marked new in the platform until it has.{" "}
               <Link href="/integrations" className="font-semibold text-[#8a6114] underline-offset-2 hover:underline">All integrations</Link>
@@ -192,7 +191,7 @@ export default function PlatformPage() {
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-20 grid gap-6 lg:grid-cols-2">
           <div id="agents" className="scroll-mt-28 rounded-2xl bg-white border border-[#dde2e8] p-6 md:p-8">
-            <h2 className="text-[1.3rem] font-bold" style={serif}>Agents, if you want them</h2>
+            <h2 className="text-[1.3rem]">Agents, if you want them</h2>
             <p className="mt-1 text-[15px] text-[#8a6114]">Optional, and no bearing on certification.</p>
             <div className="mt-4 space-y-3 text-[15px] text-[#3d4a58] leading-[1.7]">
               <p>
@@ -204,7 +203,7 @@ export default function PlatformPage() {
             </div>
           </div>
           <div id="insurers" className="scroll-mt-28 rounded-2xl bg-white border border-[#dde2e8] p-6 md:p-8">
-            <h2 className="text-[1.3rem] font-bold" style={serif}>Sharing with your insurer</h2>
+            <h2 className="text-[1.3rem]">Sharing with your insurer</h2>
             <p className="mt-1 text-[15px] text-[#8a6114]">On your terms, and only observations.</p>
             <div className="mt-4 space-y-3 text-[15px] text-[#3d4a58] leading-[1.7]">
               <p>
@@ -222,7 +221,7 @@ export default function PlatformPage() {
       {/* Close */}
       <section className="bg-[#0a1628] text-white">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-20 text-center">
-          <h2 className="mx-auto max-w-2xl text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] text-balance" style={serif}>Start with what you already run</h2>
+          <h2 className="mx-auto max-w-2xl text-[1.75rem] md:text-[2.4rem] leading-[1.12] text-balance">Start with what you already run</h2>
           <p className="mx-auto mt-4 max-w-xl text-white/70 leading-[1.7]">
             Registration is a short form. A set-up guide then walks you through declaring your first system, connecting your first source of evidence and choosing the frameworks you track.
           </p>
