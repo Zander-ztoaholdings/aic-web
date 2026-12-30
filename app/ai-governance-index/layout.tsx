@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   path: "/ai-governance-index",
   title: "AI Governance Index",
-  description: "AIC's public index of organisational AI accountability. It opens with the founding cohort, which is forming now.",
+  description: "AIC's public index of organisational AI accountability.",
   noindex: true,
 });
 

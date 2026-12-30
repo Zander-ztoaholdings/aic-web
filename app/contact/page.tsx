@@ -132,7 +132,6 @@ function ContactForm() {
     },
     platform: { type: "Platform", message: "" },
     healthcare: { type: "Corporate Certification", message: "We would like to hear when AIC's healthcare programme opens in Q2 2027." },
-    intake: { type: "Corporate Certification", message: "We would like to join the founding cohort." },
   };
   const preset = PRESETS[enquiry];
 

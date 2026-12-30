@@ -65,7 +65,7 @@ export default function Footer() {
       </div>
 
       {/* Main footer grid */}
-      <div className="max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-20 relative z-10">
+      <div className="max-w-[1920px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-20 relative z-10">
         {/* Six columns on a wide screen: the brand, then the site in the order
             of the menus, then what AIC builds on, then how to reach us. The
             standalone links (Workshops) sit with Company rather than in a

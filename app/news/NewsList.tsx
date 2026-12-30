@@ -90,12 +90,14 @@ export default function NewsList({ items, initialKind = "all", lockKind = false,
             <Tag>{KIND_LABEL[lead.kind]}, {lead.topic}</Tag>
             <div>
               <h2>{lead.title}</h2>
-              {lead.summary && <p>{lead.summary}</p>}
-              <p>{[lead.author, formatDate(lead.date)].filter(Boolean).join(", ")}</p>
+              <div>
+                {lead.summary && <p>{lead.summary}</p>}
+                <p>{[lead.author, formatDate(lead.date)].filter(Boolean).join(", ")}</p>
+              </div>
             </div>
           </Link>
           {rest.length > 0 && (
-            <div className="thirds">
+            <div className={rest.length === 2 ? "pair" : "thirds"}>
               {rest.map((i) => (
                 <Link key={`${i.kind}:${i.slug}`} href={i.href} className="card item">
                   <Tag>{KIND_LABEL[i.kind]}, {i.topic}</Tag>

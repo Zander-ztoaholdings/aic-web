@@ -63,7 +63,7 @@ function makeReq(overrides: Record<string, unknown> = {}, ip = "1.2.3.4") {
       role: "Director",
       country: "South Africa",
       enquiryType: "Certification",
-      message: "Interested in the founding cohort.",
+      message: "Interested in certification.",
       ...overrides,
     }),
   } as unknown as Parameters<typeof POST>[0];
