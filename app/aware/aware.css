@@ -85,7 +85,7 @@
 .aware .by-right li { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #d5dae1; font-size: 18px; }
 .aware .in-full .right .flagship { margin-top: 16px; background: var(--navy); color: #fff; }
 .aware .in-full .right .flagship p { margin-top: 12px; font-size: 15px; line-height: 1.5; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); }
-.aware .findings > button, .aware .fold { display: none; }
+.aware .findings > button { display: none; }
 .aware .findings + .findings ol { border-top: 0; }
 .aware .in-full .code { font: 13px/1.9 var(--mono); letter-spacing: 0; }
 .aware .labels { display: flex; flex-wrap: wrap; gap: 8px 24px; color: #4d5a6a; }
@@ -98,9 +98,6 @@
 .aware .codes a:hover { background: #e0e4e9; }
 
 /* The directory */
-.aware .state { padding: 28px; }
-.aware .state h2 { font-size: 28px; }
-.aware .state p { max-width: 60ch; margin-top: 12px; color: #3d4a58; }
 .aware .listed { border-top: 1px solid #d5dae1; }
 .aware .listed a { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4px 24px; align-items: baseline; padding: 20px 12px; border-bottom: 1px solid #d5dae1; color: #5e6b7b; }
 .aware .listed a:hover { background: var(--card); }
@@ -122,12 +119,7 @@
   .aware .stage .head { margin-bottom: 32px; }
   .aware .pair { grid-auto-flow: row; }
 
-  /* On a phone the result reads at a glance and opens on a tap. A fold's
-     button covers its whole row. */
-  .aware .fold { display: block; }
-  .aware .fold::before { content: ""; position: absolute; inset: 0; }
-  .aware .fold::after { content: "+"; display: block; width: 20px; text-align: center; font: 22px/1.1 var(--mono); }
-  .aware .fold[aria-expanded="true"]::after { content: "\2212"; }
+  /* On a phone the result reads at a glance and opens on a tap. */
   .aware .findings li { position: relative; grid-template-columns: 48px 1fr 20px; padding: 16px 0; }
   .aware .findings li p { font-size: 16px; line-height: 1.4; }
   .aware .findings li:not(.open) :is(.soft, .labels span:not(.is-flagship)) { display: none; }

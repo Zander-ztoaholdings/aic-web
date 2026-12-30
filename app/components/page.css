@@ -232,3 +232,18 @@
   .aic-page .opening.short { min-height: 0; }
   .aic-page .opening.short .say > div, .aic-page .terms section { grid-template-columns: 1fr; }
 }
+
+/* A card saying why a list is empty */
+.aic-page .state { padding: 28px; }
+.aic-page .state h2 { font-size: 28px; }
+.aic-page .state p { max-width: 60ch; margin-top: 12px; color: #3d4a58; }
+
+/* On a phone, detail is folded away until it is tapped. The button covers its
+   whole row, so the row needs position: relative. */
+.aic-page .fold { display: none; }
+@media (max-width: 767px) {
+  .aic-page .fold { display: block; }
+  .aic-page .fold::before { content: ""; position: absolute; inset: 0; }
+  .aic-page .fold::after { content: "+"; display: block; width: 20px; text-align: center; font: 22px/1.1 var(--mono); }
+  .aic-page .fold[aria-expanded="true"]::after { content: "\2212"; }
+}

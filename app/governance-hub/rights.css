@@ -1,0 +1,35 @@
+/* The Declaration's own parts: the five rights in the opening, and each right
+   in full. The rest is components/page.css. */
+.rights .five { display: grid; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.rights .five li + li { border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.rights .five a { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; height: 100%; padding: 20px 28px; font-size: clamp(26px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.035em; transition: background-color 0.2s; }
+.rights .five a:hover { background: rgba(255, 255, 255, 0.1); }
+.rights .five span { font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+
+.rights .right-row { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 64px; padding: 40px 0; border-top: 1px solid #d5dae1; }
+.rights .right-row:last-child { border-bottom: 1px solid #d5dae1; }
+.rights .right-row h3 { margin-top: 20px; font-size: clamp(32px, 3vw, 44px); }
+.rights .facts { padding: 0; }
+.rights .facts dd { font-size: 17px; }
+.rights .facts ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
+.rights .facts li::marker { color: var(--gold); }
+
+.rights .state h3 { font-size: 28px; }
+.rights .state a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.rights .updates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rights .updates .card { justify-content: space-between; gap: 48px; }
+.rights .updates p { margin-top: 10px; font-size: 15px; color: #3d4a58; }
+.rights button.button { cursor: pointer; }
+
+@media (max-width: 767px) {
+  .rights .five { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .rights .five a { flex-direction: row; justify-content: flex-start; align-items: baseline; padding: 16px 20px; font-size: 22px; }
+  .rights .five span { width: 96px; }
+  .rights .right-row { grid-template-columns: 1fr; gap: 0; padding: 0; }
+  .rights .name { position: relative; display: grid; grid-template-columns: 1fr 20px; align-items: center; min-height: 64px; }
+  .rights .name .tag { display: none; }
+  .rights .right-row h3 { margin: 0; font-size: 22px; }
+  .rights .right-row .facts { display: none; padding: 4px 0 28px; gap: 20px; }
+  .rights .right-row.open .facts { display: grid; }
+  .rights .updates { grid-template-columns: 1fr; }
+}
