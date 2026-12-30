@@ -1,15 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  ArrowLeft,
-  ShieldAlert,
-  ChevronDown,
-  Pencil,
-} from "lucide-react";
 import {
   questions,
   categoryMeta,
@@ -18,11 +10,14 @@ import {
 } from "@/app/data/questions";
 import { calculateAssessmentResult, type AssessmentResult } from "@/lib/scoring";
 import { analyseAware, type AwareAnalysis } from "@/lib/aware-analysis";
-import { requirements, RIGHTS } from "@/app/data/requirements-data";
+import { requirements, RIGHTS, type RightCode } from "@/app/data/requirements-data";
+import Tag from "@/app/components/Tag";
 import AwareResults from "./AwareResults";
 import { trackAwareStarted, trackAwareQuestionsDone, trackAwareCompleted, trackAwareReport } from "@/lib/analytics";
+import "@/app/components/page.css";
+import "./aware.css";
 
-type Stage = "welcome" | "intro" | "section" | "quiz" | "review" | "gate" | "results";
+type Stage = "intro" | "section" | "quiz" | "review" | "gate" | "results";
 
 const CATEGORY_LABEL: Record<Category, string> = {
   USAGE: "AI Usage Context",
@@ -41,81 +36,57 @@ function countIn(category: Category) {
   return questions.filter((q) => q.category === category).length;
 }
 
-/** Which number this question is within its own section. */
-function positionInSection(index: number) {
-  const cat = questions[index].category;
-  return questions.slice(0, index + 1).filter((q) => q.category === cat).length;
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-aic-copper">
-      {children}
-    </span>
-  );
-}
-
 /** The requirements a question tests against, expandable to their full text. */
 function RequirementAnchor({ question }: { question: Question }) {
-  const [open, setOpen] = useState(false);
   const codes = question.requirements ?? [];
   if (codes.length === 0) return null;
 
   return (
-    <div className="mt-4 border border-[#e5e7eb] rounded-xl overflow-hidden">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="w-full flex items-center gap-2.5 px-4 py-3 text-left hover:bg-[#f0f4f8] transition-colors"
-      >
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#6b7280]">
-          Tests against
-        </span>
-        <span className="flex flex-wrap gap-1.5">
-          {codes.map((c) => (
-            <span
-              key={c}
-              className="font-mono text-xs font-bold text-[#0f1f3d] bg-[#f0f4f8] border border-[#e5e7eb] px-2 py-0.5 rounded"
-            >
-              {c}
-            </span>
-          ))}
-        </span>
-        <ChevronDown
-          className={`w-3.5 h-3.5 text-[#6b7280] ml-auto shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <ul className="divide-y divide-[#e5e7eb] border-t border-[#e5e7eb]">
-          {codes.map((c) => {
-            const r = requirementByCode.get(c);
-            if (!r) return null;
-            return (
-              <li key={c} className="px-4 py-3.5 bg-[#fcfcfa]">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-xs font-bold text-[#0f1f3d]">{r.code}</span>
-                  <span className="text-[11px] text-[#6b7280]">{RIGHTS[r.right].name}</span>
-                  {r.flagship && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#c41e3a]">
-                      Flagship
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-[#0f1f3d] leading-relaxed">{r.text}</p>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+    <details className="anchor">
+      <summary>
+        Tests against
+        {codes.map((c) => (
+          <b key={c}>{c}</b>
+        ))}
+      </summary>
+      <ul>
+        {codes.map((c) => {
+          const r = requirementByCode.get(c);
+          if (!r) return null;
+          return (
+            <li key={c}>
+              <span>
+                <b>{r.code}</b> {RIGHTS[r.right].name}
+                {r.flagship && ", flagship"}
+              </span>
+              {r.text}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+/** One bar per section, as long as its share of the questions. */
+function Progress({ index }: { index: number }) {
+  return (
+    <div className="progress" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index}>
+      {categoryMeta.map((cat) => {
+        const first = questions.findIndex((q) => q.category === cat.key);
+        const n = countIn(cat.key);
+        const done = Math.min(Math.max(index - first, 0), n) / n;
+        return (
+          <span key={cat.key} style={{ flexGrow: n }}>
+            <i style={{ width: `${done * 100}%` }} />
+          </span>
+        );
+      })}
     </div>
   );
 }
 
 export default function AwareClient() {
-  // Starts on the intro. The animated three-beat welcome that used to sit in
-  // front of it (with a story-style progress bar across the top) added a
-  // screen of motion between the visitor and the thing they came for.
   const [stage, setStage] = useState<Stage>("intro");
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -139,6 +110,23 @@ export default function AwareClient() {
   );
 
   const q = questions[index];
+
+  // Each step replaces the one before it, so start it at the top of the window
+  // and move the keyboard and screen reader to its heading.
+  const page = useRef<HTMLDivElement>(null);
+  const step = stage === "quiz" ? q.id : stage;
+  const shown = useRef(step);
+  useEffect(() => {
+    if (shown.current === step) return;
+    shown.current = step;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    page.current?.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+  }, [step]);
+
+  function start() {
+    trackAwareStarted();
+    setStage("section");
+  }
 
   function answer(value: number) {
     setAnswers((prev) => ({ ...prev, [q.id]: value }));
@@ -187,7 +175,7 @@ export default function AwareClient() {
     setSubmitError(null);
 
     if (!attested) {
-      setSubmitError("Please confirm the declaration — it is what the endorsement rests on.");
+      setSubmitError("Please confirm the declaration. It is what the endorsement rests on.");
       return;
     }
 
@@ -231,378 +219,262 @@ export default function AwareClient() {
     await generatePDFReport(result, company.trim() || "Your Organisation", analysis);
   }
 
+  const example = ["HU-7", "EX-5", "CO-1"].map((code) => requirementByCode.get(code)!);
+  const section = metaFor(q.category);
+
   return (
-    <div className="bg-aic-paper min-h-screen font-sans">
-      <>
-      {/* ── Hero ─────────────────────────────────────────────────────
-          Leads with what you get back, because that is the reason to spend
-          ten minutes here. Shown only before the questions start, so it never
-          pushes the quiz down the page. */}
+    <div className="aic-page inner aware" ref={page}>
+      {/* Leads with what you get back, because that is the reason to spend ten
+          minutes here. */}
       {stage === "intro" && (
-      <section className="bg-aic-navy text-white">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] gap-10 lg:gap-14 items-center">
-          <div>
-            <p className="text-sm text-white/60 mb-4">AIC Aware, free and self-declared</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">
-              How accountable is your AI? Find out in ten minutes.
-            </h1>
-            <p className="text-lg text-white/75 leading-[1.7] mt-5 max-w-2xl">
-              {questions.length} questions against the same published standard AIC audits to. You get back
-              the Division you would be assessed in, and the requirements your own answers put at risk,
-              with the evidence an assessor would ask for.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
-              <button
-                type="button"
-                onClick={() => { trackAwareStarted(); setStage("section"); }}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#c9920a] px-6 py-3 text-[15px] font-semibold text-[#0e1b2c] hover:bg-[#dcae4c] transition-colors"
-              >
-                Start the assessment <ArrowRight className="w-4 h-4" />
-              </button>
-              <span className="text-sm text-white/60">No account needed. Nothing is published without your say-so.</span>
+        <>
+          <section className="opening">
+            <div className="say">
+              <Tag>AIC Aware, free and self-declared</Tag>
+              <div>
+                <h1>How accountable is your AI? Find out in ten minutes.</h1>
+                <p>
+                  {questions.length} questions against the same published standard AIC audits to. You
+                  get back the Division you would be assessed in, and the requirements your own
+                  answers put at risk, with the evidence an assessor would ask for.
+                </p>
+                <div className="buttons">
+                  <button type="button" onClick={start} className="button gold">Start the assessment</button>
+                </div>
+                <p className="small">No account needed. Nothing is published without your say-so.</p>
+              </div>
             </div>
-          </div>
-          <div className="rounded-2xl bg-white text-[#0e1b2c] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-semibold">What you get back</p>
-              <p className="text-[12px] text-[#b45309] font-medium">Example</p>
+            <div className="example">
+              <div className="top">
+                <Tag>What you get back</Tag>
+                <span>Example</span>
+              </div>
+              <dl>
+                <div>
+                  <dt>Your Division</dt>
+                  <dd className="large">3, Reviewed: AI decides, people review patterns and cases</dd>
+                </div>
+                <div>
+                  <dt>Requirements your answers put at risk</dt>
+                  {example.map((r) => (
+                    <dd key={r.code} className="risk">
+                      <b>{r.code}</b>
+                      <span>{r.text.split(". ")[0].replace(/\.$/, "")}.</span>
+                    </dd>
+                  ))}
+                </div>
+                <div>
+                  <dt>And</dt>
+                  <dd>
+                    The evidence an assessor would ask for, a report to download, and a badge once
+                    your organisation takes it from a platform account.
+                  </dd>
+                </div>
+              </dl>
             </div>
-            <dl className="mt-4 space-y-4 text-sm">
-              <div>
-                <dt className="text-[13px] text-[#5e6b7b]">Your Division</dt>
-                <dd className="mt-0.5 font-semibold">3, Reviewed: AI decides, people review patterns and cases</dd>
+          </section>
+
+          <div className="paper">
+            <section className="block" aria-labelledby="sections-title">
+              <div className="intro">
+                <h2 id="sections-title">Four sections, weighted the way the standard weights them</h2>
+                <p>
+                  Answer honestly. The output is a list of your own gaps, and a list built from
+                  flattering answers is worth nothing to you. Every question shows why it is asked
+                  and which published requirements it bears on, so you can check the instrument
+                  rather than trust it.
+                </p>
               </div>
-              <div>
-                <dt className="text-[13px] text-[#5e6b7b]">Requirements your answers put at risk</dt>
-                <dd className="mt-1.5 space-y-1.5">
-                  {["HU-7", "EX-5", "CO-1"].map((code) => {
-                    const r = requirements.find((x) => x.code === code);
-                    return r ? (
-                      <p key={code} className="leading-snug"><span className="font-semibold mr-1.5">{code}</span><span className="text-[#5e6b7b]">{r.text.split(". ")[0].replace(/\.$/, "")}.</span></p>
-                    ) : null;
-                  })}
-                </dd>
+              <ol className="fours">
+                {categoryMeta.map((cat) => (
+                  <li key={cat.key} className="card">
+                    <Tag>{countIn(cat.key)} questions</Tag>
+                    <div>
+                      <p className="figure">{Math.round(cat.weight * 100)}%<small> of the result</small></p>
+                      <h3>{CATEGORY_LABEL[cat.key]}</h3>
+                      <p>{cat.purpose}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="buttons">
+                <button type="button" onClick={start} className="button solid">Begin the assessment</button>
+                <Link href="/aware/directory" className="button">See who else has declared</Link>
               </div>
-              <div>
-                <dt className="text-[13px] text-[#5e6b7b]">And</dt>
-                <dd className="mt-0.5">The evidence an assessor would ask for, a report to download, and a badge once your organisation takes it from a platform account.</dd>
-              </div>
-            </dl>
+            </section>
           </div>
-        </div>
-      </section>
+        </>
       )}
 
-      <div className="max-w-3xl mx-auto px-5 md:px-8 py-14 md:py-20">
-        <AnimatePresence mode="wait">
-          {/* ── Intro ──────────────────────────────────────────────── */}
-          {stage === "intro" && (
-            <motion.div key="intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              
-              <h2
-                className="text-2xl md:text-3xl text-[#0f1f3d] mb-5 leading-tight"
-              >
-                Four sections, weighted the way the standard weights them
-              </h2>
-              <p className="text-[#6b7280] leading-relaxed mb-8">
-                Answer honestly — the output is a list of your own gaps, and a list built from
-                flattering answers is worth nothing to you. Every question shows why it is asked and
-                which published requirements it bears on, so you can check the instrument rather
-                than trust it.
-              </p>
-
-              <div className="divide-y divide-[#e5e7eb] border-y border-[#e5e7eb] mb-9">
-                {categoryMeta.map((cat) => (
-                  <div key={cat.key} className="py-5">
-                    <div className="flex items-baseline justify-between gap-4 mb-2">
-                      <h3 className="text-base font-medium text-[#0f1f3d]">
-                        {CATEGORY_LABEL[cat.key]}
-                      </h3>
-                      <span className="text-[13px] text-[#5e6b7b] tabular-nums shrink-0">
-                        {countIn(cat.key)} questions, {Math.round(cat.weight * 100)}% of the result
-                      </span>
-                    </div>
-                    <p className="text-sm text-[#6b7280] leading-relaxed">{cat.purpose}</p>
-                  </div>
-                ))}
+      {stage === "section" && (
+        <section key={q.category} className="opening step">
+          <div className="say">
+            <Tag>
+              Section {categoryMeta.indexOf(section) + 1} of {categoryMeta.length}
+            </Tag>
+            <div>
+              <h1 tabIndex={-1}>{CATEGORY_LABEL[q.category]}</h1>
+              <p>{section.purpose}</p>
+              <div className="buttons">
+                <button type="button" onClick={() => setStage("quiz")} className="button gold">Continue</button>
               </div>
+            </div>
+          </div>
+          <dl className="numbers-in-brief">
+            <div>
+              <dt>Questions</dt>
+              <dd>{countIn(q.category)}</dd>
+            </div>
+            <div>
+              <dt>Of the score</dt>
+              <dd>{Math.round(section.weight * 100)}%</dd>
+            </div>
+            <div className="wide">
+              <dt>Rights touched</dt>
+              <dd>{section.rights.map((r) => RIGHTS[r as RightCode].name).join(", ")}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
 
-              <button
-                type="button"
-                onClick={() => { trackAwareStarted(); setStage("section"); }}
-                className="inline-flex items-center gap-2 bg-[#c9920a] hover:bg-[#b07d08] text-white px-8 py-4 rounded-full transition-all text-sm font-bold shadow-lg hover:-translate-y-0.5"
-              >
-                Begin the assessment <ArrowRight className="w-4 h-4" />
-              </button>
-              <div className="mt-6">
-                <Link
-                  href="/aware/directory"
-                  className="text-sm text-[#6b7280] hover:text-aic-copper transition-colors"
+      {stage === "quiz" && (
+        <div key={q.id} className="stage step">
+          <Progress index={index} />
+          <div className="question">
+            <div className="ask">
+              <Tag>
+                {CATEGORY_LABEL[q.category]}, {index + 1} of {questions.length}
+              </Tag>
+              <h1 tabIndex={-1}>{q.text}</h1>
+            </div>
+            <div className="options">
+              {q.options.map((opt) => (
+                <button
+                  key={opt.text}
+                  type="button"
+                  aria-pressed={answers[q.id] === opt.value}
+                  onClick={() => answer(opt.value)}
                 >
-                  See who else has declared →
-                </Link>
-              </div>
-            </motion.div>
-          )}
-
-          {/* ── Section intro ──────────────────────────────────────── */}
-          {stage === "section" && (
-            <motion.div key={`sec-${q.category}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <Eyebrow>
-                Section {categoryMeta.findIndex((c) => c.key === q.category) + 1} of{" "}
-                {categoryMeta.length}
-              </Eyebrow>
-              <h2
-                className="text-3xl md:text-4xl text-[#0f1f3d] mt-3 mb-5 leading-tight"
-              >
-                {CATEGORY_LABEL[q.category]}
-              </h2>
-              <p className="text-[#6b7280] leading-relaxed mb-6">{metaFor(q.category).purpose}</p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#6b7280] mb-9 pb-9 border-b border-[#e5e7eb]">
-                <span>
-                  <strong className="text-[#0f1f3d] tabular-nums">{countIn(q.category)}</strong>{" "}
-                  questions
-                </span>
-                <span>
-                  <strong className="text-[#0f1f3d] tabular-nums">
-                    {Math.round(metaFor(q.category).weight * 100)}%
-                  </strong>{" "}
-                  of the score
-                </span>
-                <span className="flex items-center gap-1.5">
-                  Rights touched:
-                  {metaFor(q.category).rights.map((r) => (
-                    <span key={r} className="font-mono font-bold text-[#0f1f3d]">
-                      {r}
-                    </span>
-                  ))}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setStage("quiz")}
-                className="inline-flex items-center gap-2 bg-[#0f1f3d] hover:bg-[#0a1628] text-white px-7 py-3.5 rounded-full transition-all text-sm font-bold"
-              >
-                Continue <ArrowRight className="w-4 h-4" />
-              </button>
-            </motion.div>
-          )}
-
-          {/* ── Question ───────────────────────────────────────────── */}
-          {stage === "quiz" && (
-            <motion.div key={q.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <div className="mb-8">
-                <div className="flex items-center justify-between gap-4 mb-2">
-                  <Eyebrow>{CATEGORY_LABEL[q.category]}</Eyebrow>
-                  <span className="font-mono text-xs text-[#6b7280] tabular-nums shrink-0">
-                    {positionInSection(index)} / {countIn(q.category)} in section · {index + 1} of{" "}
-                    {questions.length}
-                  </span>
-                </div>
-                <div className="h-1.5 bg-[#e5e7eb] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#c9920a] transition-all duration-300"
-                    style={{ width: `${(index / questions.length) * 100}%` }}
-                  />
-                </div>
-              </div>
-
-              <h2 className="text-xl md:text-2xl text-[#0f1f3d] mb-5 leading-snug">
-                {q.text}
-              </h2>
-
-              {q.rationale && (
-                <div className="border-l-2 border-aic-copper pl-4 mb-6">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-aic-copper mb-1.5">
-                    Why this is asked
-                  </div>
-                  <p className="text-sm text-[#6b7280] leading-relaxed">{q.rationale}</p>
-                </div>
-              )}
-
-              <div className="space-y-3">
-                {q.options.map((opt) => {
-                  const selected = answers[q.id] === opt.value;
-                  return (
-                    <button
-                      key={opt.text}
-                      type="button"
-                      onClick={() => answer(opt.value)}
-                      className={`w-full text-left px-5 py-4 rounded-xl border transition-all ${
-                        selected
-                          ? "border-[#c9920a] bg-[#c9920a]/5"
-                          : "border-[#e5e7eb] bg-white hover:border-[#c9920a]/50 hover:bg-[#f0f4f8]"
-                      }`}
-                    >
-                      <span className="text-sm text-[#0f1f3d]">{opt.text}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <RequirementAnchor question={q} />
-
-              <button
-                type="button"
-                onClick={back}
-                className="inline-flex items-center gap-1.5 text-sm text-[#6b7280] hover:text-[#0f1f3d] mt-8 transition-colors"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> {returnToReview ? "Back to review" : "Back"}
-              </button>
-            </motion.div>
-          )}
-
-          {/* ── Review ─────────────────────────────────────────────── */}
-          {stage === "review" && (
-            <motion.div key="review" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <Eyebrow>Before you see the result</Eyebrow>
-              <h2
-                className="text-2xl md:text-3xl text-[#0f1f3d] mt-3 mb-4 leading-tight"
-              >
-                Review your answers
-              </h2>
-              <p className="text-[#6b7280] leading-relaxed mb-8">
-                The gap register is built directly from these, so it is worth thirty seconds. Change
-                anything that reads more optimistically than the reality.
-              </p>
-
-              {categoryMeta.map((cat) => (
-                <div key={cat.key} className="mb-8">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-aic-copper mb-3">
-                    {CATEGORY_LABEL[cat.key]}
-                  </div>
-                  <ul className="divide-y divide-[#e5e7eb] border-y border-[#e5e7eb]">
-                    {questions
-                      .map((qq, i) => ({ qq, i }))
-                      .filter(({ qq }) => qq.category === cat.key)
-                      .map(({ qq, i }) => {
-                        const chosen = qq.options.find((o) => o.value === answers[qq.id]);
-                        return (
-                          <li key={qq.id} className="py-3.5 flex items-start gap-4">
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs text-[#6b7280] leading-snug mb-1">{qq.text}</p>
-                              <p className="text-sm text-[#0f1f3d] font-medium leading-snug">
-                                {chosen?.text ?? "—"}
-                              </p>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => editAnswer(i)}
-                              className="inline-flex items-center gap-1 text-xs text-aic-copper font-semibold hover:underline shrink-0 mt-0.5"
-                            >
-                              <Pencil className="w-3 h-3" /> Change
-                            </button>
-                          </li>
-                        );
-                      })}
-                  </ul>
-                </div>
+                  {opt.text}
+                </button>
               ))}
-
-              <button
-                type="button"
-                onClick={() => { trackAwareQuestionsDone(); setStage("gate"); }}
-                className="inline-flex items-center gap-2 bg-[#c9920a] hover:bg-[#b07d08] text-white px-8 py-4 rounded-full transition-all text-sm font-bold shadow-lg"
-              >
-                These are accurate — continue <ArrowRight className="w-4 h-4" />
+            </div>
+            <div className="why">
+              {q.rationale && (
+                <>
+                  <h2>Why this is asked</h2>
+                  <p>{q.rationale}</p>
+                </>
+              )}
+              <RequirementAnchor question={q} />
+              <button type="button" onClick={back} className="button">
+                {returnToReview ? "Back to review" : "Back"}
               </button>
-            </motion.div>
-          )}
+            </div>
+          </div>
+        </div>
+      )}
 
-          {/* ── Gate ───────────────────────────────────────────────── */}
-          {stage === "gate" && result && (
-            <motion.div key="gate" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <Eyebrow>Last step</Eyebrow>
-              <h2
-                className="text-2xl md:text-3xl text-[#0f1f3d] mt-3 mb-4 leading-tight"
-              >
-                Where should the report go?
-              </h2>
-              <p className="text-[#6b7280] leading-relaxed mb-8">
+      {stage === "review" && (
+        <div className="stage step">
+          <Progress index={questions.length} />
+          <div className="head">
+            <div>
+              <Tag>Before you see the result</Tag>
+              <h1 tabIndex={-1}>Review your answers</h1>
+            </div>
+            <p>
+              The gap register is built directly from these, so it is worth thirty seconds. Change
+              anything that reads more optimistically than the reality.
+            </p>
+          </div>
+          {categoryMeta.map((cat) => (
+            <section key={cat.key} className="answers">
+              <h2>{CATEGORY_LABEL[cat.key]}</h2>
+              <ul>
+                {questions.map((qq, i) =>
+                  qq.category === cat.key ? (
+                    <li key={qq.id}>
+                      <div>
+                        <p className="soft">{qq.text}</p>
+                        <p>{qq.options.find((o) => o.value === answers[qq.id])?.text ?? "-"}</p>
+                      </div>
+                      <button type="button" onClick={() => editAnswer(i)} className="button" aria-label={`Change: ${qq.text}`}>
+                        Change
+                      </button>
+                    </li>
+                  ) : null
+                )}
+              </ul>
+            </section>
+          ))}
+          <div className="buttons end">
+            <button type="button" onClick={() => { trackAwareQuestionsDone(); setStage("gate"); }} className="button gold">
+              These are accurate, continue
+            </button>
+          </div>
+        </div>
+      )}
+
+      {stage === "gate" && result && (
+        <div className="stage step">
+          <Progress index={questions.length} />
+          <div className="question">
+            <div className="ask">
+              <Tag>Last step</Tag>
+              <h1 tabIndex={-1}>Where should the report go?</h1>
+              <p>
                 Your answers are already recorded against nothing but this session until you submit.
                 We ask for an email so the report has somewhere to go and so we can follow up on the
-                gaps it surfaces — nothing here is sold or shared.
+                gaps it surfaces. Nothing here is sold or shared.
               </p>
+            </div>
+            <form onSubmit={submitGate} className="card">
+              <label>
+                Work email
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                />
+              </label>
+              <label>
+                Organisation name
+                <input
+                  type="text"
+                  autoComplete="organization"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder="Optional"
+                />
+              </label>
+              {/* The badge and directory listing are issued from a free platform
+                  account, not from here: a checkbox on an anonymous form let anyone
+                  list, and badge, any company name. See app/aware/AwareResults.tsx. */}
+              <label className="confirm">
+                <input type="checkbox" checked={attested} onChange={(e) => setAttested(e.target.checked)} />
+                <span>
+                  I confirm these answers reflect my organisation&apos;s AI governance practices to
+                  the best of my knowledge, and I understand this is a self-declaration (Tier D
+                  evidence under the standard), not an independent audit, and that it confers
+                  neither AIC Assessed nor AIC Certified status.
+                </span>
+              </label>
+              {submitError && <p role="alert" className="error">{submitError}</p>}
+              <button type="submit" disabled={submitting} className="button gold">
+                {submitting ? "Recording your declaration…" : "See my full result"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
 
-              <form onSubmit={submitGate} className="space-y-5">
-                <div>
-                  <label htmlFor="aware-email" className="block text-sm font-medium text-[#0f1f3d] mb-1.5">
-                    Work email
-                  </label>
-                  <input
-                    id="aware-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-[#e5e7eb] bg-white focus:border-[#c9920a] focus:outline-none text-sm"
-                    placeholder="you@company.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="aware-company" className="block text-sm font-medium text-[#0f1f3d] mb-1.5">
-                    Organisation name
-                  </label>
-                  <input
-                    id="aware-company"
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-[#e5e7eb] bg-white focus:border-[#c9920a] focus:outline-none text-sm"
-                    placeholder="Optional"
-                  />
-                </div>
-
-                {/* The badge and directory listing are issued from a free platform
-                    account, not from here: a checkbox on an anonymous form let anyone
-                    list, and badge, any company name. See app/aware/AwareResults.tsx. */}
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={attested}
-                    onChange={(e) => setAttested(e.target.checked)}
-                    className="mt-1 w-4 h-4 accent-[#c9920a]"
-                  />
-                  <span className="text-sm text-[#6b7280] leading-relaxed">
-                    I confirm these answers reflect my organisation&apos;s AI governance practices to
-                    the best of my knowledge, and I understand this is a self-declaration — Tier D
-                    evidence under the standard — not an independent audit, and that it confers
-                    neither AIC Assessed nor AIC Certified status.
-                  </span>
-                </label>
-
-                {submitError && (
-                  <p className="text-sm text-[#c41e3a] flex items-start gap-1.5">
-                    <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" /> {submitError}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center gap-2 bg-[#c9920a] hover:bg-[#b07d08] disabled:opacity-60 text-white px-8 py-4 rounded-full transition-all text-sm font-bold shadow-lg"
-                >
-                  {submitting ? "Recording your declaration…" : "See my full result"}{" "}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            </motion.div>
-          )}
-
-          {/* ── Results ────────────────────────────────────────────── */}
-          {stage === "results" && result && analysis && (
-            <motion.div key="results" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-              <AwareResults
-                result={result}
-                analysis={analysis}
-                organisation={company.trim()}
-                onDownload={downloadPDF}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      </>
+      {stage === "results" && result && analysis && (
+        <AwareResults result={result} analysis={analysis} organisation={company.trim()} onDownload={downloadPDF} />
+      )}
     </div>
   );
 }
