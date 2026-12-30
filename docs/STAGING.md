@@ -22,6 +22,11 @@ A task branch is named after the objective it serves and the task:
 `chore/<name>`. One task, one branch. A branch lives only as long as its task;
 if a task would take more than a few days, split it.
 
+**Only `main` and `staging` stay.** When a pull request into `staging` is merged,
+`.github/workflows/tidy-branches.yml` deletes its branch. Push work the day you
+do it, so nothing exists only on one computer. If a pull request is closed
+without merging, delete its branch once nobody needs the work.
+
 ## The flow for one task
 
 1. **Branch** from the latest `staging`:

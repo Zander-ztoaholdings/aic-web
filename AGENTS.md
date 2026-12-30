@@ -20,7 +20,7 @@ npm run build
 
 The same as the platform repository.
 
-1. **One task, one branch,** cut from the latest `staging`: `o<n>/<task>`, `fix/<what>` or `chore/<what>`.
+1. **One task, one branch,** cut from the latest `staging`: `o<n>/<task>`, `fix/<what>` or `chore/<what>`. It is deleted by itself once merged, so only `main` and `staging` stay. Never commit to a local `main`, and push your branch the day you work on it.
 2. **Run type-check, lint, tests and the build** before every push.
 3. **Open a pull request into `staging`** and fill in the template. Merge it only when every CI check is green.
 4. **Release:** a pull request from `staging` into `main`, which only Zander merges, with a merge commit. `.github/workflows/release.yml` tags it.
