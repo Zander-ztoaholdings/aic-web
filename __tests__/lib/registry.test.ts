@@ -311,7 +311,7 @@ describe("honest failure states", () => {
 
 describe("register not yet provisioned (current production state)", () => {
   // The live database is not connected yet. Until it is, the register must show
-  // the §8.5 founding-cohort empty state — NOT an outage banner. "Nothing is
+  // the empty state — NOT an outage banner. "Nothing is
   // certified" is true; "the register is down" would not be.
   beforeEach(() => {
     delete process.env.DATABASE_URL;

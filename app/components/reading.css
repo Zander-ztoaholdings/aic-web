@@ -1,7 +1,8 @@
 /* Long pages to read. The text itself is .aic-prose, in globals.css. */
 .reading .opening h1 { font-size: clamp(34px, 4.2vw, 64px); }
 .reading .opening .tag a:hover { text-decoration: underline; }
-.reading .opening .say p.byline { font-size: 15px; }
+.reading .opening .say p.byline { margin-top: 20px; font-size: 15px; }
+.reading .intro { margin-bottom: 32px; }
 .reading .text { display: grid; grid-template-columns: 1fr 2fr; gap: 32px 64px; align-items: start; }
 .reading .text > aside { position: sticky; top: calc(var(--nav-height) + 24px); }
 .reading .text > article { min-width: 0; max-width: 72ch; }
@@ -36,6 +37,7 @@
 .reading .sources { display: grid; gap: 10px; padding-left: 24px; list-style: decimal; }
 .reading .text .sources a { display: inline; padding: 0; border: 0; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; overflow-wrap: anywhere; }
 .reading .text .note { max-width: 70ch; }
+.reading .text .aic-prose + .note { margin-top: 40px; padding-top: 20px; border-top: 1px solid #d5dae1; }
 .reading .text .note a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 
 /* An article opened over its list */

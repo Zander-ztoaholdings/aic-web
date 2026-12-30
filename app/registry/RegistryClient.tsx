@@ -86,11 +86,11 @@ export default function RegistryClient({
             <div className="card state">
               <h3>No organisation holds AIC certification yet.</h3>
               <p>
-                The register opens with our founding cohort, currently forming. Each entry will show
-                the organisation, its certificate, Division, status, scope and how long it is valid.
+                The register opens with the first organisation AIC certifies. Each entry will show the
+                organisation, its certificate, Division, status, scope and how long it is valid.
               </p>
               <div className="buttons">
-                <Link href="/intake" className="button solid">Join the founding cohort</Link>
+                <Link href="/certification" className="button solid">How certification works</Link>
                 <Link href="/disclosures#accreditation" className="button">Read AIC&apos;s accreditation status</Link>
               </div>
             </div>

@@ -77,7 +77,7 @@ export default function CertificateResult({ certId, result }: { certId: string; 
         <p>
           AIC has no certificate on record matching this ID.
           {result.outcome === "register-empty" &&
-            " No certifications have been issued yet. The register opens with our founding cohort, currently forming."}
+            " No certifications have been issued yet."}
         </p>
         <Report certId={certId} />
       </Record>

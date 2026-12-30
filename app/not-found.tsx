@@ -12,7 +12,7 @@ const PLACES = [
   { href: "/aware", label: "AIC Aware", note: "The free ten-minute self-assessment" },
   { href: "/regulatory-map", label: "Regulatory map", note: "AI regulation, country by country" },
   { href: "/about", label: "About AIC", note: "Who we are and why AIC exists" },
-  { href: "/intake", label: "The founding cohort", note: "Be assessed first" },
+  { href: "/certification", label: "Certification", note: "What an assessment covers, and who decides" },
 ];
 
 export default function NotFound() {
