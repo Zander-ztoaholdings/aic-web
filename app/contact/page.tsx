@@ -4,18 +4,16 @@ import { GENERAL_EMAIL, PARTNERS_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import React, { Suspense, useState, ChangeEvent, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { CheckCircle, Globe } from "lucide-react";
+import Row from "@/app/components/Row";
+import Tag from "@/app/components/Tag";
 import { trackLead } from "@/lib/analytics";
-import { Button } from "@/app/components/ui/button";
-import { Card } from "@/app/components/ui/card";
-import { Input } from "@/app/components/ui/input";
-import { Textarea } from "@/app/components/ui/textarea";
+import "@/app/components/page.css";
+import "@/app/components/company.css";
 
 // These named a credential scheme (CAEL / SAIGS / AAEP) and an ISO/IEC 42001
 // certification offering. Both were removed from the rest of the site as
-// claims AIC cannot currently back — the portals advertising them were deleted
-// outright — but they survived here, still being offered to anyone filling in
+// claims AIC cannot currently back (the portals advertising them were deleted
+// outright), but they survived here, still being offered to anyone filling in
 // the form. Descriptions now say only what AIC can stand behind. The final
 // taxonomy is a commercial decision, not a technical one.
 const enquiryTypes = [
@@ -34,21 +32,75 @@ const enquiryTypes = [
 // a page with no heading at all.
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#f5f7f9] text-[#0f1f3d]">
-      <section className="bg-aic-navy text-white">
-        <div className="max-w-6xl mx-auto px-5 md:px-6 py-14 md:py-16">
-          <h1 className="text-[2rem] md:text-5xl leading-[1.08]">
-            Talk to AIC
-          </h1>
-          <p className="text-lg text-white/75 leading-[1.7] max-w-2xl mt-4">
-            About certification, the platform, a workshop, the regulatory map, or working
-            together. Every enquiry is read by a person, and you will hear back by email.
-          </p>
+    <div className="aic-page inner">
+      <section className="opening short">
+        <div className="say">
+          <Tag>Contact</Tag>
+          <div>
+            <h1>Talk to AIC</h1>
+            <p>
+              About certification, the platform, a workshop, the regulatory map, or working together.
+              Every enquiry is read by a person, and you will hear back by email.
+            </p>
+          </div>
         </div>
       </section>
-      <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <ContactForm />
-      </Suspense>
+
+      <div className="paper">
+        <div className="block write">
+          <aside>
+            <dl>
+              <div>
+                <dt>General enquiries</dt>
+                <dd><a href={`mailto:${GENERAL_EMAIL}`}>{GENERAL_EMAIL}</a></dd>
+              </div>
+              <div>
+                <dt>Partnerships</dt>
+                <dd><a href={`mailto:${PARTNERS_EMAIL}`}>{PARTNERS_EMAIL}</a></dd>
+              </div>
+              <div>
+                <dt>Office</dt>
+                <dd>15 Smit Street, Johannesburg, Gauteng, 2000, South Africa</dd>
+              </div>
+            </dl>
+          </aside>
+          <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
+            <ContactForm />
+          </Suspense>
+        </div>
+
+        <section id="partners" className="block" aria-labelledby="partners-title">
+          <div className="intro">
+            <h2 id="partners-title">Working with AIC</h2>
+            <p>
+              No partner can influence whether anyone is certified. The{" "}
+              <Link href="/impartiality">impartiality statement</Link> sets out how we keep it that way, and
+              the <Link href="/partners">partner programme</Link> sets out the terms.
+            </p>
+          </div>
+          <div className="terms">
+            <Row level={3} title="Insurers and brokers">
+              <p>Whether verified accountability for AI decisions carries underwriting signal.</p>
+              <p><Link href="/insurers">What we offer insurers</Link></p>
+            </Row>
+            <Row level={3} title="Industry bodies">
+              <p>
+                Mapping AI onto the frameworks your members already use, as the{" "}
+                <Link href="/frameworks">industry frameworks</Link> do.
+              </p>
+            </Row>
+            <Row level={3} title="Researchers and journalists">
+              <p>The standard, the regulatory map and the evidence behind them.</p>
+            </Row>
+            <Row level={3} title="Technology vendors">
+              <p>
+                Connecting your product to the <Link href="/platform#compliance">platform</Link> as a source
+                of evidence.
+              </p>
+            </Row>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
@@ -146,245 +198,81 @@ function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#f0f4f8] pt-24 pb-16 px-4 flex flex-col items-center justify-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-2xl w-full"
-        >
-          <Card className="p-12 text-center">
-            <div className="w-20 h-20 bg-[#c9920a]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="w-10 h-10 text-[#c9920a]" />
-            </div>
-            <h2 className="text-3xl text-[#0f1f3d] mb-4">
-              Message received
-            </h2>
-            <p className="text-[#6b7280] text-lg mb-6 leading-relaxed">
-              Thank you, <strong>{formData.firstName}</strong>. A person at AIC reads every enquiry and will reply by email.
-            </p>
-            <Button
-              onClick={() => { setSubmitted(false); setFormData({ firstName: "", lastName: "", email: "", company: "", jobTitle: "", country: "", enquiryType: "", message: "" }); }}
-              className="bg-[#c9920a] hover:bg-[#b07d08] text-white px-8"
-            >
-              Send another enquiry
-            </Button>
-          </Card>
-        </motion.div>
+      <div className="card state" role="status">
+        <h2>Message received</h2>
+        <p>Thank you, {formData.firstName}. A person at AIC reads every enquiry and will reply by email.</p>
+        <div className="buttons">
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              setSubmitted(false);
+              setFormData({ firstName: "", lastName: "", email: "", company: "", jobTitle: "", country: "", enquiryType: "", message: "" });
+            }}
+          >
+            Send another enquiry
+          </button>
+        </div>
       </div>
     );
   }
 
+  const text = (name: "firstName" | "lastName" | "email" | "company" | "jobTitle" | "country", label: string, autoComplete: string) => (
+    <label>
+      <span>{label}</span>
+      <input
+        name={name}
+        type={name === "email" ? "email" : "text"}
+        autoComplete={autoComplete}
+        value={formData[name]}
+        onChange={handleChange}
+        required
+      />
+    </label>
+  );
+
   return (
-    <div>
-      <section className="py-12 md:py-16">
-        <div className="max-w-6xl mx-auto px-5 md:px-6 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-10 lg:gap-14 items-start">
-            <div className="order-1">
-              <Card className="p-6 md:p-8 border-[#dde2e8] shadow-none rounded-2xl">
-                <form onSubmit={handleSubmit} className="space-y-6 relative">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="firstName" className="text-sm font-medium text-[#0f1f3d]">First name</label>
-                      <Input
-                        id="firstName"
-                        name="firstName"
-                        placeholder="John"
-                        value={formData.firstName}
-                        onChange={handleChange}
-                        required
-                        className="bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a]"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="lastName" className="text-sm font-medium text-[#0f1f3d]">Last name</label>
-                      <Input
-                        id="lastName"
-                        name="lastName"
-                        placeholder="Doe"
-                        value={formData.lastName}
-                        onChange={handleChange}
-                        required
-                        className="bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium text-[#0f1f3d]">Work email</label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="john.doe@company.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a]"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor="company" className="text-sm font-medium text-[#0f1f3d]">Organisation</label>
-                      <Input
-                        id="company"
-                        name="company"
-                        placeholder="Organisation name"
-                        value={formData.company}
-                        onChange={handleChange}
-                        required
-                        className="bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a]"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="jobTitle" className="text-sm font-medium text-[#0f1f3d]">Job title</label>
-                      <Input
-                        id="jobTitle"
-                        name="jobTitle"
-                        placeholder="Chief Risk Officer"
-                        value={formData.jobTitle}
-                        onChange={handleChange}
-                        required
-                        className="bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label htmlFor="country" className="text-sm font-medium text-[#0f1f3d]">Country</label>
-                    <div className="relative">
-                      <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6b7280]/60" />
-                      <Input
-                        id="country"
-                        name="country"
-                        placeholder="South Africa"
-                        value={formData.country}
-                        onChange={handleChange}
-                        required
-                        className="pl-10 bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-4 pt-2">
-                    <label className="text-sm font-medium text-[#0f1f3d] flex items-center gap-2">
-                                            What are you looking for?
-                    </label>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {enquiryTypes.map((type) => (
-                        <label
-                          key={type.value}
-                          className={`flex items-start gap-3 p-4 border rounded-xl cursor-pointer transition-all ${
-                            formData.enquiryType === type.value
-                              ? "border-[#a8772a] bg-[#a8772a]/5 ring-1 ring-[#a8772a]"
-                              : "border-[#dde2e8] hover:border-[#a8772a]/40 hover:bg-[#f5f7f9]"
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name="enquiryType"
-                            value={type.value}
-                            checked={formData.enquiryType === type.value}
-                            onChange={handleChange}
-                            className="mt-1 w-4 h-4 text-[#c9920a] border-[#e5e7eb] focus:ring-[#c9920a]"
-                            required
-                          />
-                          <div>
-                            <div className="font-semibold text-[#0f1f3d] text-sm">{type.label}</div>
-                            <div className="text-xs text-[#6b7280] leading-snug mt-0.5">{type.description}</div>
-                          </div>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 pt-2">
-                    <label htmlFor="message" className="text-sm font-medium text-[#0f1f3d]">Message <span className="text-[#5e6b7b] font-normal">(optional)</span></label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      placeholder="Tell us about your organisation, your AI systems, or your specific requirements..."
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="bg-aic-paper border-[#e5e7eb] focus:ring-[#a8772a]/20 focus:border-[#a8772a] min-h-[120px]"
-                    />
-                  </div>
-
-                  {error && (
-                    <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-                      {error}
-                    </p>
-                  )}
-
-                  <div className="pt-4">
-                    <Button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full bg-[#0f1f3d] hover:bg-[#1a3160] text-white py-6 text-base font-semibold transition-colors disabled:opacity-60"
-                    >
-                      {loading ? "Sending…" : "Send enquiry"}
-                    </Button>
-                    <p className="text-center text-xs text-[#5e6b7b] mt-4">
-                      We use your details only to answer this enquiry. See the <Link href="/privacy" className="underline underline-offset-2">privacy notice</Link> for how they are kept.
-                    </p>
-                  </div>
-                </form>
-              </Card>
-            </div>
-
-            <aside className="order-2 space-y-8 lg:sticky lg:top-28">
-              <div>
-                <h2 className="mb-3">Write to us directly</h2>
-                <dl className="space-y-3 text-[15px]">
-                  <div>
-                    <dt className="text-[13px] text-[#5e6b7b]">General enquiries</dt>
-                    <dd><a href={`mailto:${GENERAL_EMAIL}`} className="hover:text-[#8a6114]">{GENERAL_EMAIL}</a></dd>
-                  </div>
-                  <div>
-                    <dt className="text-[13px] text-[#5e6b7b]">Partnerships</dt>
-                    <dd><a href={`mailto:${PARTNERS_EMAIL}`} className="hover:text-[#8a6114]">{PARTNERS_EMAIL}</a></dd>
-                  </div>
-                  <div>
-                    <dt className="text-[13px] text-[#5e6b7b]">Office</dt>
-                    <dd className="leading-[1.55]">15 Smit Street, Johannesburg, Gauteng, 2000, South Africa</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div id="partners" className="scroll-mt-28 border-t border-[#dde2e8] pt-8">
-                <h2 className="mb-2">Working with AIC</h2>
-                <p className="text-sm text-[#5e6b7b] leading-[1.65] mb-4">
-                  AIC has no partner programme to sell you. These are the conversations we are open to,
-                  and every one of them stays on the right side of the impartiality line: no partner
-                  can influence whether anyone is certified.
-                </p>
-                <ul className="space-y-3 text-sm leading-[1.6]">
-                  <li>
-                    <span className="font-semibold">Insurers and brokers.</span>{" "}
-                    <span className="text-[#5e6b7b]">Whether verified accountability for AI decisions carries underwriting signal.</span>{" "}
-                    <Link href="/insurers" className="text-[#8a6114] underline-offset-2 hover:underline">What we offer insurers</Link>
-                  </li>
-                  <li>
-                    <span className="font-semibold">Industry bodies.</span>{" "}
-                    <span className="text-[#5e6b7b]">Mapping AI onto the frameworks your members already use, as the <Link href="/frameworks" className="text-[#8a6114] underline-offset-2 hover:underline">industry frameworks</Link> do.</span>
-                  </li>
-                  <li>
-                    <span className="font-semibold">Researchers and journalists.</span>{" "}
-                    <span className="text-[#5e6b7b]">The standard, the regulatory map and the evidence behind them.</span>
-                  </li>
-                  <li>
-                    <span className="font-semibold">Technology vendors.</span>{" "}
-                    <span className="text-[#5e6b7b]">Connecting your product to the <Link href="/platform#compliance" className="text-[#8a6114] underline-offset-2 hover:underline">platform</Link> as a source of evidence.</span>
-                  </li>
-                </ul>
-                <p className="text-sm text-[#5e6b7b] leading-[1.65] mt-4">
-                  How AIC keeps those relationships at arm&apos;s length is set out in the{" "}
-                  <Link href="/impartiality" className="text-[#8a6114] underline-offset-2 hover:underline">impartiality statement</Link>.
-                </p>
-              </div>
-            </aside>
+    <form onSubmit={handleSubmit} className="card form">
+      <div role="group" aria-label="What are you looking for?">
+        <span>What are you looking for?</span>
+        <div className="choices">
+          {enquiryTypes.map((type) => (
+            <label key={type.value}>
+              <input
+                type="radio"
+                name="enquiryType"
+                value={type.value}
+                checked={formData.enquiryType === type.value}
+                onChange={handleChange}
+                required
+              />
+              <span>{type.label}</span>
+              <small>{type.description}</small>
+            </label>
+          ))}
         </div>
-      </section>
-    </div>
+      </div>
+      <div className="pair">
+        {text("firstName", "First name", "given-name")}
+        {text("lastName", "Last name", "family-name")}
+        {text("email", "Work email", "email")}
+        {text("company", "Organisation", "organization")}
+        {text("jobTitle", "Job title", "organization-title")}
+        {text("country", "Country", "country-name")}
+      </div>
+      <label>
+        <span>Message<small> (optional)</small></span>
+        <textarea name="message" rows={4} value={formData.message} onChange={handleChange} />
+      </label>
+
+      {error && <p role="alert" className="problem">{error}</p>}
+
+      <div className="send">
+        <button type="submit" disabled={loading} className="button solid">{loading ? "Sending" : "Send enquiry"}</button>
+        <p>
+          We use your details only to answer this enquiry. See the <Link href="/privacy">privacy notice</Link>.
+        </p>
+      </div>
+    </form>
   );
 }
