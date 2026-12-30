@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Row from "@/app/components/Row";
 import Tag from "@/app/components/Tag";
@@ -19,18 +20,33 @@ export function Buttons() {
   );
 }
 
-/** The opening of a page about one part of the platform, with its screen beside the words. */
-export function ProductOpening({ name, title, lede, scene }: { name: string; title: string; lede: string; scene: Mock }) {
+/** The opening of a page with a screen of the platform beside the words. */
+export function ProductOpening({
+  name,
+  title,
+  lede,
+  scene,
+  within = { href: "/platform", label: "The platform" },
+  buttons = <Buttons />,
+}: {
+  name: string;
+  title: string;
+  lede: string;
+  scene: Mock;
+  /** The page this one sits under. */
+  within?: { href: string; label: string };
+  buttons?: ReactNode;
+}) {
   return (
     <section className="opening product">
       <div className="say">
         <Tag>
-          <span><Link href="/platform">The platform</Link> / {name}</span>
+          <span><Link href={within.href}>{within.label}</Link> / {name}</span>
         </Tag>
         <div>
           <h1>{title}</h1>
           <p>{lede}</p>
-          <Buttons />
+          {buttons}
         </div>
       </div>
       <div className="show">

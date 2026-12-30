@@ -265,3 +265,23 @@
   .aic-page .terms .body { padding-bottom: 24px; font-size: 16px; }
   .aic-page .terms section:not(.open) .body { display: none; }
 }
+
+/* Forms */
+.aic-page .form { display: grid; gap: 24px; padding: 28px; }
+.aic-page .form label > span, .aic-page .form [role="group"] > span { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 500; }
+.aic-page .form small { font-size: inherit; font-weight: 400; color: #5e6b7b; }
+.aic-page .form :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; font-size: 16px; }
+.aic-page .form :is(input, select, textarea):focus { border-color: var(--ink); }
+.aic-page .form .buttons { margin-top: 0; }
+.aic-page .form .button { background: #fff; cursor: pointer; }
+.aic-page .form .button.solid { background: var(--ink); }
+.aic-page .form .button:disabled { opacity: 0.4; cursor: not-allowed; }
+.aic-page .form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.aic-page .form .problem { padding: 14px; border: 1px solid #e3b8b5; border-radius: 8px; background: #fff; color: #a8281f; }
+.aic-page .form .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.aic-page .form .send p { font-size: 14px; color: #5e6b7b; }
+
+@media (max-width: 767px) {
+  .aic-page .form { padding: 20px 16px; }
+  .aic-page .form .pair { grid-template-columns: 1fr; }
+}
