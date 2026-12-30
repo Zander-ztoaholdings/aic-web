@@ -207,6 +207,9 @@
 .aic-page .in-full li button { align-self: start; min-height: 0; text-align: left; font: 13px/1.9 var(--mono); letter-spacing: 0; cursor: pointer; }
 .aic-page .in-full li p { max-width: 68ch; font-size: 17px; }
 .aic-page .in-full li .soft { margin-top: 6px; font-size: 15px; color: #4d5a6a; }
+.aic-page .in-full .number { font: 13px/1.9 var(--mono); letter-spacing: 0; }
+.aic-page .in-full .right .note { font-size: 15px; letter-spacing: -0.02em; }
+.aic-page .in-full .right .note a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .aic-page .in-full li .labels { margin-top: 12px; font-size: 14px; }
 
 /* A shorter opening for a smaller page: the heading, then the words beside it */
@@ -224,6 +227,10 @@
 .aic-page .terms ol { display: grid; gap: 14px; padding-left: 24px; list-style: decimal; }
 .aic-page .terms li::marker { color: var(--gold); }
 .aic-page .terms strong { font-weight: 500; color: var(--ink); }
+/* Definitions inside a term: short entries, each with its meaning beside it */
+.aic-page .terms .entries { display: grid; }
+.aic-page .terms .entries > div { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #d5dae1; }
+.aic-page .terms .entries dt { font-weight: 500; color: var(--ink); }
 /* What a safeguard is today: running, promised, or missing */
 .aic-page .safeguards .head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .aic-page .safeguards .committed i { background: #a9b5c4; }
@@ -265,6 +272,7 @@
   .aic-page .terms .head .fold { grid-column: 2; grid-row: 1; }
   .aic-page .terms :is(h2, h3) { font-size: 20px; }
   .aic-page .terms .body { padding-bottom: 24px; font-size: 16px; }
+  .aic-page .terms .entries > div { grid-template-columns: 1fr; }
   .aic-page .terms section:not(.open) .body { display: none; }
 }
 
