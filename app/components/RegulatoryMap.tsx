@@ -2,20 +2,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  Mail,
-  X,
-  CheckCircle2,
-  Search,
-  ArrowRight,
-  ArrowLeft,
-  ChevronDown,
-} from "lucide-react";
+import { X } from "lucide-react";
 import { scrollElementToTop, isAtTop } from "@/lib/scroll";
 import JurisdictionRecord, {
   type RecordUpdate,
 } from "@/app/components/JurisdictionRecord";
 import { COUNTRY_FRAMES } from "@/app/data/country-frames";
+import "@/app/components/page.css";
+import "@/app/components/record.css";
+import "@/app/components/map.css";
+import { frameworks } from "@/app/data/frameworks-data";
+import { requirements } from "@/app/data/requirements-data";
+import { shortDate } from "@/lib/dates";
 import { trackedFor } from "@/app/data/jurisdiction-frameworks";
 import {
   regulatoryData,
@@ -33,15 +31,6 @@ const REGION_ORDER = [
   "Middle East",
   "Asia-Pacific",
 ] as const;
-
-const STATUS_TONE: Record<string, string> = {
-  "In force": "bg-[#10b981]/10 text-[#0a7a54]",
-  "Enacted — phasing in": "bg-aic-copper/10 text-aic-copper",
-  "Proposed / draft legislation": "bg-[#c9920a]/10 text-[#8a6607]",
-  "Voluntary framework": "bg-[#6b7280]/10 text-[#4b5563]",
-  "Guidance only": "bg-[#6b7280]/10 text-[#4b5563]",
-  "No dedicated AI law identified": "bg-[#f0f4f8] text-[#9ca3af]",
-};
 
 interface CountryFeature {
   id: string;
@@ -191,6 +180,11 @@ export default function RegulatoryMap({
     return searchRef.current;
   }
 
+  /** The map is hidden on phones and tablets, so there is nothing to zoom there. */
+  function mapShowing() {
+    return (mapCardRef.current?.offsetHeight ?? 0) > 0;
+  }
+
   function select(id: string) {
     setSelectedId(id);
     if (!isAtTop(frameTarget())) scrollElementToTop(frameTarget());
@@ -315,6 +309,7 @@ export default function RegulatoryMap({
       if (!j) return;
       const feature = countries.find((c) => c.id === id);
       setSelectedId(id);
+      if (!mapShowing()) return;
       setExpandedId(id);
       // The stage resizes with the rest of the layout, before the camera moves.
       const frame = feature ? frameFor(feature) : null;
@@ -363,6 +358,11 @@ export default function RegulatoryMap({
     entered.current = true;
     if (!j) return;
     const feature = countries.find((c) => c.id === j.id);
+    if (!mapShowing()) {
+      setSelectedId(j.id);
+      if (!isAtTop(frameTarget())) scrollElementToTop(frameTarget());
+      return;
+    }
     setSelectedId(j.id);
     setExpandedId(j.id);
     const frame = feature ? frameFor(feature) : null;
@@ -555,69 +555,43 @@ export default function RegulatoryMap({
       >
         {/* Search. Rendered above the map on every breakpoint, and on mobile it
             is the ONLY way in — see the note on the SVG wrapper below. */}
-        <div ref={searchRef} className={`relative mb-4 ${expanded ? "hidden" : ""}`}>
+        <div ref={searchRef} className={`find ${expanded ? "off" : ""}`}>
           <label htmlFor="jurisdiction-search" className="sr-only">
             Search for a country
           </label>
-          <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9ca3af] pointer-events-none" />
-            <input
-              id="jurisdiction-search"
-              type="text"
-              role="combobox"
-              aria-expanded={open && matches.length > 0}
-              aria-controls="jurisdiction-search-results"
-              aria-autocomplete="list"
-              aria-activedescendant={
-                open && matches.length > 0 ? `jsr-${activeIndex}` : undefined
-              }
-              autoComplete="off"
-              placeholder="Search for a country — try Vatican, Malta, Singapore"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setOpen(true);
-              }}
-              onFocus={() => setOpen(true)}
-              onKeyDown={onSearchKeyDown}
-              disabled={loading}
-              className="w-full pl-10 pr-4 py-3 rounded-lg border border-[#e5e7eb] bg-white text-sm text-[#0f1f3d] placeholder:text-[#9ca3af] focus:outline-none focus:border-aic-copper focus:ring-2 focus:ring-aic-copper/20 transition-all disabled:opacity-50"
-            />
-          </div>
+          <input
+            id="jurisdiction-search"
+            type="text"
+            role="combobox"
+            aria-expanded={open && matches.length > 0}
+            aria-controls="jurisdiction-search-results"
+            aria-autocomplete="list"
+            aria-activedescendant={open && matches.length > 0 ? `jsr-${activeIndex}` : undefined}
+            autoComplete="off"
+            placeholder="Search for a country"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setOpen(true);
+            }}
+            onFocus={() => setOpen(true)}
+            onKeyDown={onSearchKeyDown}
+            disabled={loading}
+          />
 
           {open && query.trim() !== "" && (
-            <ul
-              id="jurisdiction-search-results"
-              role="listbox"
-              aria-label="Matching countries"
-              className="absolute z-20 mt-2 w-full bg-white border border-[#e5e7eb] rounded-lg shadow-lg overflow-hidden max-h-80 overflow-y-auto"
-            >
+            <ul id="jurisdiction-search-results" role="listbox" aria-label="Matching countries">
               {matches.length === 0 ? (
-                <li className="px-4 py-3 text-sm text-[#9ca3af]">
-                  No country matches “{query.trim()}”.
-                </li>
+                <li className="nothing">No country matches “{query.trim()}”.</li>
               ) : (
                 matches.map((m, i) => (
                   <li key={m.country.id} id={`jsr-${i}`} role="option" aria-selected={i === activeIndex}>
-                    <button
-                      type="button"
-                      onMouseEnter={() => setActiveIndex(i)}
-                      onClick={() => choose(m.country.id)}
-                      className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition-colors ${
-                        i === activeIndex ? "bg-[#f0f4f8]" : "bg-white"
-                      }`}
-                    >
-                      <span className="text-sm text-[#0f1f3d]">{m.country.name}</span>
+                    <button type="button" onMouseEnter={() => setActiveIndex(i)} onClick={() => choose(m.country.id)}>
+                      {m.country.name}
                       {/* Says up front whether there is anything to read, so an
-                          uncovered country is not a dead end the user discovers
-                          only after clicking. */}
-                      <span
-                        className={`text-[11px] font-semibold shrink-0 ${
-                          m.mapped ? "text-aic-copper" : "text-[#9ca3af]"
-                        }`}
-                      >
-                        {m.mapped ? "Mapped" : "Not yet mapped"}
-                      </span>
+                          uncovered country is not a dead end found only after
+                          clicking. */}
+                      <span>{m.mapped ? "Mapped" : "Not yet mapped"}</span>
                     </button>
                   </li>
                 ))
@@ -638,12 +612,10 @@ export default function RegulatoryMap({
             clears, and then the camera travels. See LAYOUT_MS. */}
         <div
           ref={mapCardRef}
-          className={`hidden lg:block bg-white border border-[#e5e7eb] rounded-xl overflow-hidden transition-[padding] duration-300 ease-out ${
-            expanded ? "p-0" : "p-4 sm:p-8"
-          }`}
+          className={`globe ${expanded ? "close-up" : ""}`}
         >
           {loading ? (
-            <div className="aspect-[960/520] flex items-center justify-center text-[#9ca3af] text-sm">
+            <div className="aspect-[960/520] flex items-center justify-center">
               Loading map…
             </div>
           ) : (
@@ -655,7 +627,7 @@ export default function RegulatoryMap({
               }
               className="w-full h-auto overflow-hidden"
               role="img"
-              aria-label="World map — click a country to see its regulatory status"
+              aria-label="World map: click a country to see its regulatory status"
             >
               {/* The camera. Scaling this group leaves every projected path
                   untouched, which is what keeps the map's own texture through
@@ -688,12 +660,14 @@ export default function RegulatoryMap({
                         : isHovered
                         ? hasData
                           ? "#dcae4c"
-                          : "#c4c9d1"
-                        : "#e5e7eb"
+                          : "#bcc5d1"
+                        : hasData
+                        ? "#8f9caf"
+                        : "#d3d9e1"
                     }
                     // The subject gets a hard edge against the ground; everyone
                     // else keeps the hairline that separates neighbours.
-                    stroke={isExpanded ? "#0a1628" : "#ffffff"}
+                    stroke={isExpanded ? "#0a1628" : "#f1f2f4"}
                     strokeWidth={isExpanded ? 1.25 : 0.5}
                     // Borders stay hairlines at 20x rather than swelling into
                     // bands and eating the country they outline.
@@ -771,104 +745,43 @@ export default function RegulatoryMap({
               }}
             >
               <div className="pointer-events-auto max-w-sm">
-                {/* A filled button rather than the caps-lock link this used to
-                    be. It sat here quietly enough to be missed entirely. */}
-                <button
-                  ref={centerBackRef}
-                  type="button"
-                  onClick={() => collapse()}
-                  className="inline-flex items-center gap-2 bg-aic-navy text-white px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#0f1f3d] transition-colors mb-6"
-                >
-                  <ArrowLeft className="w-4 h-4 text-aic-copper" />
+                <button ref={centerBackRef} type="button" onClick={() => collapse()} className="button solid">
                   Back to the world map
                 </button>
-                <p className="text-[13px] text-[#5e6b7b] mb-3">
-                  {expanded.region}, checked {expanded.verifiedAt}
-                </p>
-                <h2
-                  className="text-3xl md:text-4xl text-[#0f1f3d] leading-[1.05] mb-4 text-balance"
-                >
-                  {expandedName}
-                </h2>
-                <span
-                  className={`inline-block text-xs font-semibold px-2.5 py-1 rounded mb-4 ${
-                    STATUS_TONE[expanded.status] ?? "bg-[#f0f4f8] text-[#6b7280]"
-                  }`}
-                >
-                  {expanded.status}
-                </span>
-                <p className="text-[#0f1f3d] font-semibold leading-snug">
-                  {expanded.framework}
-                </p>
-                <p className="text-sm text-[#5e6b7b] mt-1">
-                  {expanded.authority}
-                </p>
+                <p className="under">{expanded.region}, checked {shortDate(expanded.verifiedAt)}</p>
+                <h2>{expandedName}</h2>
+                <span className="status">{expanded.status}</span>
+                <p className="law">{expanded.framework}</p>
+                <p className="under">{expanded.authority}</p>
                 <FrameworkSummary j={expanded} />
               </div>
             </div>
           )}
-          <div className={`items-center gap-6 mt-6 pt-6 border-t border-[#e5e7eb] text-xs text-[#6b7280] ${expanded ? "hidden" : "flex"}`}>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-sm bg-[#e5e7eb] inline-block" />
-              Not yet mapped
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-sm bg-[#dcae4c] inline-block" />
-              Hover a mapped jurisdiction
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-sm bg-aic-copper inline-block" />
-              Selected
-            </div>
-          </div>
+          {!expanded && (
+            <ul className="key">
+              <li><i style={{ background: "#8f9caf" }} />Mapped</li>
+              <li><i style={{ background: "#d3d9e1" }} />Not yet mapped</li>
+              <li><i style={{ background: "#c9920a" }} />Selected</li>
+            </ul>
+          )}
         </div>
         {/* Mobile substitute for the map: the 28 covered jurisdictions, grouped
             by region, so someone on a phone can browse rather than having to
             already know the name of the country they want. */}
-        <div className={expanded ? "hidden" : "lg:hidden"}>
-          {loading ? (
-            <div className="bg-white border border-[#e5e7eb] rounded-xl p-6 text-sm text-[#9ca3af]">
-              Loading jurisdictions…
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {REGION_ORDER.map((region) => {
-                const inRegion = Object.values(regulatoryData)
+        <div className={selectedId ? "off" : "regions"}>
+          {REGION_ORDER.map((region) => (
+            <div key={region}>
+              <h3>{region}</h3>
+              <div className="buttons">
+                {Object.values(regulatoryData)
                   .filter((c) => c.region === region)
-                  .map((c) => ({
-                    reg: c,
-                    name:
-                      countries.find((f) => f.id === c.id)?.name ?? c.framework,
-                  }))
-                  .sort((a, b) => a.name.localeCompare(b.name));
-                if (inRegion.length === 0) return null;
-                return (
-                  <div key={region}>
-                    <h3 className="text-[13px] font-medium text-[#5e6b7b] mb-2">
-                      {region}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {inRegion.map(({ reg, name }) => (
-                        <button
-                          key={reg.id}
-                          type="button"
-                          onClick={() => select(reg.id)}
-                          aria-pressed={selectedId === reg.id}
-                          className={`text-sm px-3 py-2 rounded-lg border transition-all ${
-                            selectedId === reg.id
-                              ? "border-aic-copper bg-aic-copper/10 text-aic-copper font-semibold"
-                              : "border-[#e5e7eb] bg-white text-[#0f1f3d] hover:border-aic-copper/40"
-                          }`}
-                        >
-                          {name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
+                  .sort((a, b) => a.name.localeCompare(b.name))
+                  .map((c) => (
+                    <Link key={c.id} href={`/regulatory-map/${c.slug}`} className="button">{c.name}</Link>
+                  ))}
+              </div>
             </div>
-          )}
+          ))}
         </div>
 
         {/* There is a great deal below this and no way to tell from the stage,
@@ -888,21 +801,17 @@ export default function RegulatoryMap({
               onClick={() =>
                 window.scrollBy({ top: window.innerHeight * 0.72, behavior: "smooth" })
               }
-              className="group inline-flex flex-col items-center gap-1.5 text-[#9ca3af] hover:text-aic-copper transition-colors"
+              className="button"
             >
-              <span className="text-[13px] font-medium">
-                Scroll for the full record
-              </span>
-              <ChevronDown className="w-5 h-5 animate-bounce motion-reduce:animate-none" />
+              Scroll for the full record
             </button>
           </div>
         )}
 
-        <p className={`text-xs text-[#9ca3af] mt-4 ${expanded ? "hidden" : ""}`}>
-          Every jurisdiction on this map has been checked against its primary
-          source since {oldestVerification()}; each entry carries its own
-          verification date. General orientation only — not legal advice. Verify
-          against primary sources before relying on it.
+        <p className={expanded ? "off" : `note ${selectedId ? "with-panel" : ""}`}>
+          Every jurisdiction here has been checked against its primary source since{" "}
+          {shortDate(oldestVerification())}, and each entry carries its own date. General orientation
+          only, not legal advice.
         </p>
       </div>
 
@@ -930,47 +839,22 @@ export default function RegulatoryMap({
             the map slid away under you and the thing you had just clicked was
             gone. The panel scrolls; nothing else moves. */}
         <div
-          className="w-full lg:w-[26rem] lg:border-l lg:border-[#e5e7eb] lg:pl-8 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto overscroll-contain"
+          className="beside w-full lg:w-[26rem] lg:pl-2 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto overscroll-contain"
         >
         {expanded ? null : selected ? (
           <div>
-            <div className="flex items-start justify-between mb-4">
-              <h3 className="text-xl text-[#0f1f3d]">{selectedName}</h3>
-              <button
-                onClick={() => setSelectedId(null)}
-                className="text-[#9ca3af] hover:text-[#0f1f3d] transition-colors"
-                aria-label="Close"
-              >
+            <div className="name">
+              <h3>{selectedName}</h3>
+              <button type="button" onClick={() => setSelectedId(null)} aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <span
-              className={`inline-block text-xs font-semibold px-2.5 py-1 rounded ${
-                STATUS_TONE[selected.status] ?? "bg-[#f0f4f8] text-[#6b7280]"
-              }`}
-            >
-              {selected.status}
-            </span>
-            <h4 className="text-[#0f1f3d] mt-4 mb-1">{selected.framework}</h4>
-            <p className="text-[13px] text-[#5e6b7b] mb-4">
-              {selected.authority}
-            </p>
-            <p className="text-[#6b7280] text-sm leading-relaxed mb-6">{selected.summary}</p>
-
-            {/* The credibility line. A regulatory map is only worth anything if
-                the reader can tell how current THIS entry is, rather than
-                inferring it from a single date covering the whole dataset. */}
-            <div className="flex items-start gap-2.5 mb-8 p-3 rounded-lg bg-[#f0f4f8] border border-[#e5e7eb]">
-              <CheckCircle2 className="w-4 h-4 text-aic-copper shrink-0 mt-0.5" />
-              <div className="text-xs text-[#6b7280] leading-relaxed">
-                <span className="font-semibold text-[#0f1f3d]">
-                  Checked {selected.verifiedAt}
-                </span>
-                <br />
-                This entry was last verified against its primary source on that
-                date. It is not a live feed.
-              </div>
-            </div>
+            <span className="status">{selected.status}</span>
+            <p className="law">{selected.framework}</p>
+            <p className="under">{selected.authority}</p>
+            <p className="gist">{selected.summary}</p>
+            {/* How current THIS entry is, not one date for the whole map. */}
+            <p className="under">Checked {shortDate(selected.verifiedAt)}. Not a live feed.</p>
 
             {/* The doorway.
                 
@@ -994,46 +878,30 @@ export default function RegulatoryMap({
                   return;
                 if (
                   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-                  !selectedFeature
+                  !selectedFeature ||
+                  !mapShowing()
                 )
                   return;
                 e.preventDefault();
                 expand(selected.id);
               }}
-              className="group w-full inline-flex items-center justify-between gap-3 bg-aic-navy text-white px-5 py-4 rounded-lg hover:bg-[#0f1f3d] transition-colors mb-3"
+              className="button solid"
             >
-              <span className="text-left">
-                <span className="block font-semibold text-sm">Open {selectedName}</span>
-                <span className="block text-[11px] text-white/50 mt-0.5">
-                  {selected.detail
-                    ? "Zoom in — obligations, dates, enforcement, sources"
-                    : "Zoom in — verification record and what is not yet mapped"}
-                </span>
-              </span>
-              <ArrowRight className="w-4 h-4 shrink-0 text-aic-copper transition-transform group-hover:translate-x-0.5" />
+              Open {selectedName}
             </a>
 
             {/* The map states a position; these are the dated, sourced changes
                 behind it. Without them the two halves of the site describe the
                 same regulation at different granularities and never meet. */}
             {(updatesByCountry[selected.id]?.length ?? 0) > 0 && (
-              <div className="mb-8">
-                <h5 className="text-sm font-semibold text-[#0f1f3d] mb-3">
-                  What has changed here
-                </h5>
-                <ul className="space-y-2">
+              <div className="moved">
+                <h4>What has changed here</h4>
+                <ul>
                   {updatesByCountry[selected.id].map((u) => (
                     <li key={u.slug}>
-                      <Link
-                        href={`/policy/${u.slug}`}
-                        className="group block border border-[#e5e7eb] rounded-lg p-3 hover:border-aic-copper/40 hover:bg-[#f0f4f8] transition-all"
-                      >
-                        <span className="block text-[12px] text-[#5e6b7b] mb-1">
-                          {u.date} · {u.tag}
-                        </span>
-                        <span className="block text-sm text-[#0f1f3d] leading-snug group-hover:text-aic-copper transition-colors">
-                          {u.title}
-                        </span>
+                      <Link href={`/policy/${u.slug}`}>
+                        {u.title}
+                        <span>{shortDate(u.date)}, {u.tag}</span>
                       </Link>
                     </li>
                   ))}
@@ -1044,19 +912,15 @@ export default function RegulatoryMap({
           </div>
         ) : (
           <div>
-            <div className="flex items-start justify-between mb-4">
-              <h3 className="text-xl text-[#0f1f3d]">{selectedName}</h3>
-              <button
-                onClick={() => setSelectedId(null)}
-                className="text-[#9ca3af] hover:text-[#0f1f3d] transition-colors"
-                aria-label="Close"
-              >
+            <div className="name">
+              <h3>{selectedName}</h3>
+              <button type="button" onClick={() => setSelectedId(null)} aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-[#6b7280] text-sm leading-relaxed mb-6">
-              This jurisdiction hasn&apos;t been mapped yet. We&apos;d rather say that plainly than
-              guess at a regulatory position we haven&apos;t verified.
+            <p className="gist">
+              This jurisdiction hasn&apos;t been mapped yet. We&apos;d rather say that plainly than guess
+              at a regulatory position we haven&apos;t verified.
             </p>
             {/* Carries the country through to the form. Previously this
                 dropped the visitor on a blank contact page, so the one piece
@@ -1066,10 +930,9 @@ export default function RegulatoryMap({
               href={`/contact?jurisdiction=${encodeURIComponent(
                 selectedName ?? ""
               )}`}
-              className="w-full inline-flex items-center justify-center gap-2 bg-aic-navy text-white px-5 py-3 rounded-lg font-semibold text-sm hover:bg-[#0f1f3d] transition-all"
+              className="button solid"
             >
-              <Mail className="w-4 h-4" />
-              Ask us to prioritise {selectedName ?? "this jurisdiction"}
+              Ask us to map {selectedName ?? "this jurisdiction"} next
             </Link>
           </div>
         )}
@@ -1101,16 +964,15 @@ export default function RegulatoryMap({
               collapse();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="inline-flex items-center gap-2 bg-aic-navy text-white px-4 py-3 rounded-lg font-semibold text-sm shadow-lg shadow-aic-navy/20 hover:bg-[#0f1f3d] transition-colors"
+            className="button solid"
           >
-            <ArrowLeft className="w-4 h-4 text-aic-copper" />
             Back to the world map
           </button>
         </div>
       )}
 
       {expanded && settled && (
-        <div className="mt-6 lg:mt-8 border-t border-[#e5e7eb]">
+        <div className="record">
           <JurisdictionRecord
             j={expanded}
             updates={(updatesByCountry[expanded.id] ?? []) as RecordUpdate[]}
@@ -1127,27 +989,16 @@ export default function RegulatoryMap({
  */
 function FrameworkSummary({ j }: { j: CountryRegulation }) {
   const t = trackedFor(j.id);
-  const names = [...t.home, ...t.international].map((f) => f.name);
+  const names = [...t.home, ...t.international];
   const mapped = j.detail?.coverage?.filter(Boolean).length ?? 0;
   return (
-    <div className="mt-6 border-t border-[#dde2e8] pt-4">
-      <p className="text-[13px] font-medium text-[#5e6b7b] mb-2">What AIC offers here</p>
-      <ul className="space-y-1.5 text-sm text-[#0f1f3d] leading-snug">
-        <li>
-          <span className="font-semibold">{names.length} frameworks to track</span>{" "}
-          <span className="text-[#5e6b7b]">in the platform: {names.join(", ")}</span>
-        </li>
-        <li>
-          <span className="font-semibold">3 industry frameworks</span>{" "}
-          <span className="text-[#5e6b7b]">for process safety, financial services and medical devices</span>
-        </li>
-        <li>
-          <span className="font-semibold">The AIC standard</span>{" "}
-          <span className="text-[#5e6b7b]">
-            {mapped ? (mapped === j.detail!.obligations.length ? `paired with all ${mapped} duties recorded here` : `paired with ${mapped} of the ${j.detail!.obligations.length} duties recorded here`) : "the same in every jurisdiction"}
-          </span>
-        </li>
-      </ul>
-    </div>
+    <ul className="offers" aria-label="What AIC offers here">
+      <li><strong>{names.length}</strong> frameworks to track in the platform</li>
+      <li><strong>{frameworks.length}</strong> industry frameworks</li>
+      <li>
+        <strong>{mapped || requirements.length}</strong>{" "}
+        {mapped ? `of ${j.detail!.obligations.length} duties here meet the AIC standard` : "requirements in the AIC standard, the same everywhere"}
+      </li>
+    </ul>
   );
 }

@@ -1,0 +1,49 @@
+/* The regulatory map: search, the map, and the panel beside it */
+.aic-page .off { display: none; }
+.aic-page .find { position: relative; margin-bottom: 8px; }
+.aic-page .find input { width: 100%; height: 56px; padding: 0 20px; border: 1px solid #c9ced6; border-radius: 12px; background: #fff; font-size: 17px; }
+.aic-page .find input:focus { border-color: var(--ink); }
+.aic-page .find ul { position: absolute; z-index: 20; width: 100%; max-height: 340px; margin-top: 8px; border: 1px solid #c9ced6; border-radius: 12px; background: #fff; overflow-y: auto; }
+.aic-page .find .nothing { padding: 14px 20px; color: #5e6b7b; }
+.aic-page .find li button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0 20px; text-align: left; cursor: pointer; }
+.aic-page .find li[aria-selected="true"] button { background: var(--card); }
+.aic-page .find li span { font-size: 14px; color: #5e6b7b; }
+
+.aic-page .globe { padding: 32px; border-radius: 16px; background: var(--card); overflow: hidden; }
+.aic-page .globe.close-up { padding: 0; }
+.aic-page .globe .button { margin-bottom: 28px; }
+.aic-page .globe h2 { margin: 8px 0 16px; }
+.aic-page .globe .law, .aic-page .beside .law { margin-top: 16px; font-size: 18px; line-height: 1.35; }
+.aic-page .globe .under, .aic-page .beside .under { margin-top: 4px; font-size: 14px; color: #5e6b7b; }
+.aic-page .key { display: flex; gap: 24px; margin-top: 24px; font-size: 14px; color: #3d4a58; }
+.aic-page .key li { display: flex; align-items: center; gap: 8px; }
+.aic-page .key i { width: 12px; height: 12px; border-radius: 3px; }
+.aic-page .offers { margin-top: 20px; border-top: 1px solid #c9ced6; font-size: 15px; }
+.aic-page .offers li { padding: 8px 0; border-bottom: 1px solid #c9ced6; }
+.aic-page .offers strong { display: inline-block; min-width: 24px; font-weight: 500; }
+
+.aic-page .beside > div { padding: 28px; border-radius: 16px; background: var(--card); }
+.aic-page .beside .name { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 16px; }
+.aic-page .beside .name h3 { font-size: 32px; }
+.aic-page .beside .name button { flex: none; min-height: 0; padding: 8px; margin: -4px -8px 0 0; cursor: pointer; }
+.aic-page .beside .gist { margin-top: 20px; color: #3d4a58; }
+.aic-page .beside .gist + .under { margin-top: 16px; }
+.aic-page .beside .button { width: 100%; justify-content: center; margin-top: 24px; }
+.aic-page .moved { margin-top: 28px; }
+.aic-page .moved h4 { font-size: 15px; font-weight: 500; }
+.aic-page .moved li a { display: block; padding: 12px 0; border-bottom: 1px solid #c9ced6; font-size: 15px; line-height: 1.35; }
+.aic-page .moved li a:hover { color: #8a6114; }
+.aic-page .moved span { display: block; margin-top: 4px; font-size: 14px; color: #5e6b7b; }
+
+.aic-page .regions { display: grid; gap: 28px; padding-top: 24px; }
+.aic-page .regions h3 { font-size: 20px; }
+.aic-page .regions .buttons { margin-top: 12px; }
+.aic-page .record { margin-top: 72px; }
+
+@media (min-width: 1024px) {
+  .aic-page .regions { display: none; }
+}
+@media (max-width: 1023px) {
+  .aic-page .globe, .aic-page .note.with-panel { display: none; }
+  .aic-page .beside > div { padding: 24px 20px; }
+}
