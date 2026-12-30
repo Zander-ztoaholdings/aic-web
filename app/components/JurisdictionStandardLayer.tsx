@@ -2,10 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import Row from "@/app/components/Row";
+import Tag from "@/app/components/Tag";
+import { shortDate } from "@/lib/dates";
 import type { CountryRegulation } from "@/app/data/regulatory-data";
 import { DIVISION_PROFILES } from "@/app/data/divisions";
 import {
+  requirements,
   RIGHTS,
   requirementsForDivision,
   countByRight,
@@ -27,14 +30,14 @@ const RIGHT_ORDER: RightCode[] = ["HU", "EX", "EM", "CO", "TR"];
  * for any of the twenty-eight jurisdictions on the map, and a body whose entire
  * position is that unbacked claims should be catchable cannot be the one
  * publishing them. What AIC does own, in full and in public, is its own
- * requirement matrix — forty-four requirements across five Divisions, already
+ * requirement matrix: forty-four requirements across five Divisions, already
  * published at /standard.
  *
  * So this answers a question that is genuinely answerable: given how your
  * organisation actually uses AI, this is what certification would ask of you,
  * and over there is what the law separately requires. The two are deliberately
  * kept apart. Certification is not compliance, and the disclaimer at the bottom
- * is not boilerplate — it is the distinction the whole scheme rests on.
+ * is not boilerplate: it is the distinction the whole scheme rests on.
  */
 export default function JurisdictionStandardLayer({
   j,
@@ -42,8 +45,8 @@ export default function JurisdictionStandardLayer({
   j: CountryRegulation;
 }) {
   // Division 3 (Reviewed) is the default because it is the most common shape
-  // of the problem — an AI making operational decisions with humans reviewing
-  // patterns — not because it is a recommendation.
+  // of the problem (an AI making operational decisions with humans reviewing
+  // patterns), not because it is a recommendation.
   const [division, setDivision] = useState(3);
 
   const profile = DIVISION_PROFILES.find((d) => d.division === division);
@@ -54,152 +57,92 @@ export default function JurisdictionStandardLayer({
     [applicable]
   );
 
+  const most = Math.max(...RIGHT_ORDER.map((code) => byRight[code]));
+
   if (!profile) return null;
 
   return (
-    <div>
-      <h2
-        id="aic-standard"
-        className="scroll-mt-28 text-xl md:text-[1.6rem] text-[#0f1f3d] font-bold leading-[1.2] tracking-[-0.01em]"
-        style={{ fontFamily: "'Merriweather', serif" }}
-      >
-        What AIC certification would ask of you here
-      </h2>
-      <p className="text-[#5e6b7b] leading-[1.65] mt-2 mb-5 max-w-[62ch]">
-        {j.framework} is what the law says. This is what the AIC standard says —
-        a separate question, and one that does not change at the border. What
-        changes is which Division your organisation is in, and that depends on
-        how much human judgement sits between your AI and the decision.
-      </p>
-
-      {/* The selector is the sector view, honestly labelled. A Division is a
-          mode of operation, not an industry, and the examples underneath are
-          how AIC describes where each mode shows up in practice. */}
-      <div
-        className="flex flex-wrap gap-2 mb-6"
-        role="tablist"
-        aria-label="AIC Division"
-      >
-        {DIVISION_PROFILES.map((d) => {
-          const active = d.division === division;
-          return (
-            <button
-              key={d.division}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setDivision(d.division)}
-              className={`text-left px-3.5 py-2 rounded-lg border text-sm transition-colors ${
-                active
-                  ? "border-[#a8772a] bg-[#a8772a]/10 text-[#7a5518] font-semibold"
-                  : "border-[#e5e7eb] bg-white text-[#0f1f3d] hover:border-[#a8772a]/50"
-              }`}
-            >
-              <span className="text-[11px] opacity-70 block">
-                Division {d.division}
-              </span>
-              {d.name}
-            </button>
-          );
-        })}
+    <section className="block" aria-labelledby="aic-standard">
+      <div className="intro">
+        <h2 id="aic-standard">What AIC certification would ask of you here</h2>
+        <p>
+          {j.framework} is what the law says. The AIC standard is a separate question, and it does not
+          change at the border. Pick how your organisation uses AI.
+        </p>
       </div>
 
-      <div className="border border-[#e5e7eb] rounded-xl bg-white overflow-hidden">
-        <div className="p-6 border-b border-[#f1f1f0]">
-          <p
-            className="text-lg text-[#0f1f3d] font-bold leading-[1.3] mb-2"
-            style={{ fontFamily: "'Merriweather', serif" }}
+      {/* A Division is a mode of operation, not an industry. */}
+      <div className="buttons picker" role="tablist" aria-label="AIC Division">
+        {DIVISION_PROFILES.map((d) => (
+          <button
+            key={d.division}
+            type="button"
+            role="tab"
+            aria-selected={d.division === division}
+            onClick={() => setDivision(d.division)}
+            className={d.division === division ? "button solid" : "button"}
           >
-            &ldquo;{profile.tagline}&rdquo;
+            {d.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="division">
+        <div className="face navy">
+          <Tag>Division {division}</Tag>
+          <div>
+            <h3>{profile.name}</h3>
+            <p>{profile.tagline}</p>
+          </div>
+        </div>
+        <div className="asks">
+          <p className="count">
+            <strong>{applicable.length}</strong> of {requirements.length} requirements apply
           </p>
-          <p className="text-sm text-[#5e6b7b] leading-[1.65]">{profile.who}</p>
+          <ul>
+            {RIGHT_ORDER.map((code) => (
+              <li key={code}>
+                <span>{RIGHTS[code].name}</span>
+                <i style={{ width: `${(byRight[code] / most) * 100}%` }} aria-hidden="true" />
+                <span>{byRight[code]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
 
-        {profile.examples && (
-          <div className="p-6 border-b border-[#f1f1f0] bg-[#f0f4f8]/60">
-            <h3 className="text-[13px] font-medium text-[#5e6b7b] mb-2">
-              Where this shows up
-            </h3>
-            <p className="text-sm text-[#0f1f3d] leading-[1.7]">
-              {profile.examples}
-            </p>
-          </div>
-        )}
-
-        <div className="p-6 border-b border-[#f1f1f0]">
-          <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl font-bold text-[#0f1f3d] tabular-nums">
-              {applicable.length}
-            </span>
-            <span className="text-sm text-[#5e6b7b]">
-              of 44 requirements apply to a Division {division} organisation
-            </span>
-          </div>
-          <div className="space-y-2">
-            {RIGHT_ORDER.map((code) => {
-              const n = byRight[code];
-              const pct = (n / applicable.length) * 100;
-              return (
-                <div key={code} className="flex items-center gap-3">
-                  <span className="text-sm text-[#0f1f3d] w-32 shrink-0">
-                    {RIGHTS[code].name}
-                  </span>
-                  <span
-                    className="h-1.5 rounded-full bg-aic-copper/70 shrink-0"
-                    style={{ width: `${Math.max(pct, 2)}%` }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm text-[#5e6b7b] tabular-nums">{n}</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
+      <div className="terms after">
+        <Row level={3} title="Who this is">
+          <p>{profile.who}</p>
+          {profile.examples && <p>{profile.examples}</p>}
+          {profile.note && <p>{profile.note}</p>}
+        </Row>
         {flagships.length > 0 && (
-          <div className="p-6 border-b border-[#f1f1f0]">
-            <h3 className="text-[13px] font-medium text-[#5e6b7b] mb-3">
-              The ones that are hard to fake
-            </h3>
-            <ul className="space-y-3">
+          <Row level={3} title="The ones that are hard to fake">
+            <ul className="flagships">
               {flagships.map((r) => (
-                <li key={r.code} className="flex gap-3">
-                  <Star className="w-3.5 h-3.5 text-aic-copper shrink-0 mt-1" />
-                  <span className="text-sm text-[#0f1f3d] leading-[1.6]">
-                    <span className="text-[12.5px] font-medium text-[#5e6b7b] mr-2">
-                      {r.code}
-                    </span>
-                    {r.text}
-                  </span>
+                <li key={r.code}>
+                  <Link href={`/standard#req-${r.code}`}>{r.code}</Link> {r.text}
                 </li>
               ))}
             </ul>
-          </div>
+          </Row>
         )}
-
-        <div className="p-6 text-sm text-[#5e6b7b] leading-[1.65]">
-          <p className="mb-3">
-            <strong className="text-[#0f1f3d]">Measured by:</strong> {profile.kpi}
-          </p>
-          {profile.note && <p className="mb-3">{profile.note}</p>}
+        <Row level={3} title="How it is measured">
+          <p>{profile.kpi}</p>
           <p>
-            Standard {STANDARD_VERSION}, issued {STANDARD_ISSUED}.{" "}
-            <Link href="/standard" className="text-[#8a6114] underline-offset-2 hover:underline">
-              Read all 44 requirements
-            </Link>
-            .
+            Standard {STANDARD_VERSION}, issued {shortDate(STANDARD_ISSUED)}.{" "}
+            <Link href="/standard">Read all {requirements.length} requirements</Link>
           </p>
-        </div>
+        </Row>
       </div>
 
       {/* Said plainly, next to the law rather than in a footer, because this is
           exactly the confusion the map is most likely to create. */}
-      <p className="text-xs text-[#5e6b7b] leading-[1.7] mt-4">
-        AIC certification is not {j.name} compliance and does not establish it.
-        A certified organisation has been assessed against the standard above;
-        whether it satisfies {j.framework} is a separate question for{" "}
-        {j.authority}, and neither answer substitutes for the other.
+      <p className="note">
+        AIC certification is not {j.name} compliance and does not establish it. Whether a certified
+        organisation satisfies {j.framework} is a separate question for {j.authority}.
       </p>
-    </div>
+    </section>
   );
 }

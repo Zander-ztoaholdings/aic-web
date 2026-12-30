@@ -15,9 +15,8 @@ export const dynamic = "force-dynamic";
 export default async function RegistryPage() {
   const entries = await listRegistry();
   return (
-    <>
-      <RegistryClient entries={entries} />
+    <RegistryClient entries={entries}>
       <AwareLookup />
-    </>
+    </RegistryClient>
   );
 }

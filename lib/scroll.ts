@@ -5,9 +5,9 @@ import { useEffect } from "react";
 /**
  * Where the top of the page actually begins.
  *
- * The header is sticky and 111px tall, so anything scrolled to y=0 sits
- * underneath it. This is the one place that number lives; globals.css derives
- * its scroll-padding-top from the same value via --header-offset, and every
+ * The header is sticky and 88px tall, so anything scrolled to y=0 sits
+ * underneath it. This is the one place that number lives; the
+ * scroll-padding-top in globals.css must match it, and every
  * programmatic scroll on the site uses scrollToY below rather than inventing
  * its own offset.
  */

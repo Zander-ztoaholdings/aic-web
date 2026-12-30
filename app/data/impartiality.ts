@@ -10,7 +10,7 @@ export const SAFEGUARDS: { title: string; state: SafeguardState; desc: string }[
   {
     title: "No advisory relationship",
     state: "in force",
-    desc: "AIC never certifies an organisation it has a commercial or advisory relationship with. Not a cooling-off period — a permanent bar, and the rule the entire body is built on.",
+    desc: "AIC never certifies an organisation it has a commercial or advisory relationship with. This is a permanent bar, not a cooling-off period, and the rule the entire body is built on.",
   },
   {
     title: "Training separated from certification",

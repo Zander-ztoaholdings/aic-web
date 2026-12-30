@@ -203,7 +203,7 @@ export default function MockScene({ mock, compact = false, eager = false }: { mo
               </span>
               <span className="text-[11px] text-white/50">SHA-256</span>
             </div>
-            <p className="mt-1.5 break-all text-[11.5px] leading-relaxed text-white/75 font-[ui-monospace,monospace]">
+            <p className="mt-1.5 break-all text-[11.5px] leading-relaxed text-white/75 font-mono">
               {moved ? mock.hash : "Fingerprinting the contents…"}
             </p>
           </div>
@@ -242,14 +242,14 @@ export default function MockScene({ mock, compact = false, eager = false }: { mo
 
       {mock.kind === "code" && (
         <Frame sample={mock.sample !== false} title={mock.title}>
-          <pre className="overflow-x-auto rounded-xl bg-[#0a1628] p-4 text-[12px] leading-[1.6] text-white/85 font-[ui-monospace,monospace]">
+          <pre className="overflow-x-auto rounded-xl bg-[#0a1628] p-4 text-[12px] leading-[1.6] text-white/85 font-mono">
             {mock.request.join("\n")}
           </pre>
           <div className="mt-3 flex items-center justify-between gap-3">
             <motion.pre
               initial={reduce ? false : { opacity: 0 }}
               animate={moved ? { opacity: 1 } : undefined}
-              className="min-w-0 overflow-x-auto text-[12px] leading-[1.6] text-[#5e6b7b] font-[ui-monospace,monospace]"
+              className="min-w-0 overflow-x-auto text-[12px] leading-[1.6] text-[#5e6b7b] font-mono"
             >
               {mock.response.join("\n")}
             </motion.pre>

@@ -1,0 +1,28 @@
+/* The integrations page's own parts. The rest is components/page.css. */
+.integrations .numbers-in-brief dd.text { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -0.035em; }
+.integrations .opening .tag a:hover { text-decoration: underline; }
+.integrations .how h2 { font-size: 24px; }
+.integrations .how p { margin-top: 10px; font-size: 15px; color: #3d4a58; }
+.integrations .thirds.two { grid-template-columns: 1fr 1fr; }
+
+.integrations .filters { display: grid; gap: 8px; }
+.integrations .filters input { width: 100%; max-width: 420px; height: 44px; padding: 0 16px; border: 1px solid #c9ced6; border-radius: 8px; font-size: 16px; background: #fff; }
+.integrations .filters .buttons { margin-top: 0; }
+.integrations .filters .button { height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; cursor: pointer; }
+.integrations .filters .button span { opacity: 0.65; }
+
+.integrations .system { gap: 16px; }
+.integrations .system .who { display: flex; align-items: center; gap: 12px; }
+.integrations .system .who > div { flex: 1; min-width: 0; }
+.integrations .system h3 { font-size: 18px; }
+.integrations .system .who p { margin-top: 2px; font-size: 14px; color: #5e6b7b; }
+.integrations .system .reads { flex: 1; font-size: 15px; color: #3d4a58; }
+.integrations .system.built .tag i { background: #a9b5c4; }
+
+@media (max-width: 767px) {
+  .integrations .thirds.two { grid-template-columns: 1fr; }
+  .integrations .filters .buttons { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  .integrations .filters .button { flex: none; }
+  .integrations .system { padding: 14px; gap: 12px; }
+  .integrations .system:not(.open) .reads { display: none; }
+}

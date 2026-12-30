@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Row from "@/app/components/Row";
+import Tag from "@/app/components/Tag";
+import "@/app/components/page.css";
 import { pageMetadata, SITE_URL, breadcrumbLd } from "@/lib/seo";
 import { SECTIONS } from "@/app/data/security";
 
@@ -33,58 +36,79 @@ export default function TrustPage() {
     breadcrumbLd([{ name: "Home", path: "/" }, { name: "Trust centre", path: "/trust" }]),
   ];
   return (
-    <div className="bg-[#f5f7f9] min-h-screen text-[#0e1b2c]">
+    <div className="aic-page inner">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <section className="bg-aic-navy text-white">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20">
-          <div className="max-w-3xl">
-            <p className="text-sm text-white/60 mb-4">Trust centre</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>We ask for evidence, so we publish ours</h1>
-            <p className="text-lg text-white/75 leading-[1.7] mt-5">How AIC protects the information you give it, keeps organisations apart, stays independent of what it certifies, and where its own accreditation stands.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-        <h2 className="text-2xl md:text-[1.9rem] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>At a glance</h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {glance.map((g) => (
-            <li key={g.area} className="rounded-xl border border-[#dde2e8] bg-white p-5">
-              <p className="text-sm font-semibold text-[#8a6114]">{g.area}</p>
-              <p className="mt-1.5 text-[16px] leading-relaxed text-[#2b3a4d]">{g.item}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-[15px]"><Link href="/security" className="font-semibold text-[#8a6114] hover:underline">Read the full security page</Link></p>
-      </section>
-
-      <section className="bg-white border-y border-[#dde2e8]">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-8 lg:gap-14">
+      <section className="opening short">
+        <div className="say">
+          <Tag>Trust centre</Tag>
           <div>
-            <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>Accreditation, stated plainly</h2>
-          </div>
-          <div className="text-[17px] leading-[1.75] text-[#2b3a4d] space-y-4 max-w-[66ch]">
-            <p>AIC is not yet accredited. Our disclosures page says exactly what that means for a certificate AIC issues today, and what it does not mean.</p>
-            <Link href="/disclosures#accreditation" className="inline-block text-[15px] font-semibold text-[#8a6114] hover:underline">Accreditation status</Link>
+            <h1>We ask for evidence, so we publish ours</h1>
+            <p>
+              How AIC protects the information you give it, keeps organisations apart, stays independent
+              of what it certifies, and where its own accreditation stands.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-        <h2 className="text-2xl md:text-[1.9rem] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Documents</h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {DOCS.map((d) => (
-            <li key={d.href}><Link href={d.href} className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors">
-              <h3 className="text-lg font-bold">{d.title}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-[#5e6b7b]">{d.text}</p>
-            </Link></li>
-          ))}
-        </ul>
-        <h2 className="mt-14 text-2xl md:text-[1.9rem] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Check something you were given</h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          <li><Link href="/verify" className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors"><h3 className="text-lg font-bold">A certificate</h3><p className="mt-1.5 text-[15px] text-[#5e6b7b]">Confirm a certificate is genuine and current.</p></Link></li>
-          <li><a href={`${PLATFORM}/verify-pack`} className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors"><h3 className="text-lg font-bold">An evidence pack</h3><p className="mt-1.5 text-[15px] text-[#5e6b7b]">Check a pack was issued by AIC and has not been changed. The file stays on your computer.</p></a></li>
-        </ul>
-      </section>
+      <div className="paper">
+        <section className="block" aria-labelledby="glance-title">
+          <div className="intro">
+            <h2 id="glance-title">At a glance</h2>
+            <p><Link href="/security">Read the full security page</Link></p>
+          </div>
+          <div className="terms">
+            {glance.map((g) => (
+              <Row key={g.area} level={3} title={g.area}>
+                <p>{g.item}</p>
+              </Row>
+            ))}
+          </div>
+        </section>
+
+        <section className="block closing" aria-labelledby="accreditation-title">
+          <h2 id="accreditation-title">AIC is not yet accredited.</h2>
+          <div>
+            <p>
+              Our disclosures page says exactly what that means for a certificate AIC issues today, and
+              what it does not mean.
+            </p>
+            <div className="buttons">
+              <Link href="/disclosures#accreditation" className="button gold">Accreditation status</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="block" aria-labelledby="documents-title">
+          <div className="intro">
+            <h2 id="documents-title">Documents</h2>
+          </div>
+          <div className="thirds">
+            {DOCS.map((d) => (
+              <Link key={d.href} href={d.href} className="card">
+                <span className="words">
+                  <strong>{d.title}</strong>
+                  <span>{d.text}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="block offer first plain" aria-labelledby="check-title">
+          <h2 id="check-title">Check something you were given</h2>
+          <div>
+            <p>
+              Confirm a certificate is genuine and current, or check that an evidence pack was issued by
+              AIC and has not been changed. The pack stays on your computer.
+            </p>
+            <div className="buttons">
+              <Link href="/verify" className="button solid">Check a certificate</Link>
+              <a href={`${PLATFORM}/verify-pack`} className="button">Check an evidence pack</a>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

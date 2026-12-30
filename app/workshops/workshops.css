@@ -1,0 +1,10 @@
+/* The workshops page's own parts. The rest is components/page.css. */
+.workshops .in-full { margin-top: 48px; }
+.workshops .in-full a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.workshops .thirds p { margin-top: 10px; font-size: 15px; color: #3d4a58; }
+.workshops .enquire { display: grid; grid-template-columns: 1fr 2fr; gap: 32px 64px; align-items: start; }
+.workshops .enquire h2 + p { margin-top: 20px; color: #3d4a58; }
+
+@media (max-width: 1023px) {
+  .workshops .enquire { grid-template-columns: 1fr; }
+}

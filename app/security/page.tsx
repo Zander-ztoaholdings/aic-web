@@ -1,7 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ShieldCheck } from "lucide-react";
+import Row from "@/app/components/Row";
+import Tag from "@/app/components/Tag";
+import "@/app/components/page.css";
 import { SECTIONS } from "@/app/data/security";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
@@ -10,53 +9,44 @@ import { CONTACT_EMAIL } from "@/lib/contact";
  * client's security lead or an insurer can check it. Every statement here
  * must stay true; if a control changes, this page changes with it.
  */
-
-
-
 export default function SecurityPage() {
   return (
-    <div className="bg-aic-paper min-h-screen font-sans">
-      <section className="bg-aic-navy text-aic-paper py-24 relative overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-8 relative z-10">
-          <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="flex items-center gap-2 mb-4">
-              <ShieldCheck className="w-6 h-6 text-aic-copper" />
-              <span className="text-aic-copper text-xs uppercase tracking-widest font-mono font-bold">Institutional Trust</span>
+    <div className="aic-page inner">
+      <section className="opening short">
+        <div className="say">
+          <Tag>Security</Tag>
+          <div>
+            <h1>Security</h1>
+            <div>
+              <p>
+                How AIC protects the records organisations trust it with. Each statement below describes
+                something in place today.
+              </p>
+              <p>Last updated: October 2026</p>
             </div>
-            <h1 className="text-5xl mb-6 font-serif italic">Security</h1>
-            <p className="text-xl text-aic-paper/70 max-w-3xl leading-relaxed">
-              How AIC protects the records organisations trust it with. Each statement below describes something in place today.
-            </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-5 md:px-8">
-          <p className="text-[#6b7280]/60 mb-12 italic font-mono text-sm uppercase tracking-widest">Last Updated: October 2026</p>
+      <div className="paper">
+        <section className="block terms" aria-label="What is in place">
           {SECTIONS.map((s, i) => (
-            <div key={s.title}>
-              <h2 className={`text-aic-navy font-serif italic text-3xl mb-4 ${i === 0 ? "" : "mt-16"}`}>{i + 1}. {s.title}</h2>
-              <div className="space-y-3 mb-8">
-                {s.items.map((item) => (
-                  <div key={item} className="flex gap-3 items-start py-2 border-b border-[#e5e7eb] last:border-0">
-                    <ShieldCheck className="w-4 h-4 text-aic-copper shrink-0 mt-1" />
-                    <p className="text-[#6b7280] text-base leading-relaxed">{item}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Row key={s.title} title={`${i + 1}. ${s.title}`}>
+              <ul>
+                {s.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </Row>
           ))}
-
-          <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">{SECTIONS.length + 1}. Reporting a vulnerability</h2>
-          <p className="text-[#6b7280] mb-8 text-lg leading-relaxed">
+          <Row title={`${SECTIONS.length + 1}. Reporting a vulnerability`}>
+            <p>
             If you believe you have found a security issue, email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Security%20report`} className="text-aic-copper hover:underline">{CONTACT_EMAIL}</a>{" "}
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Security%20report`}>{CONTACT_EMAIL}</a>{" "}
             with &ldquo;Security report&rdquo; in the subject, what you found and how to reproduce it. We acknowledge reports within two working days and will not take action against
             anyone who reports in good faith, avoids other people&apos;s data, and gives us reasonable time to fix the issue.
-          </p>
-        </div>
-      </section>
+            </p>
+          </Row>
+        </section>
+      </div>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
-import { CATEGORIES, INTEGRATIONS, type IntegrationCategory, type IntegrationStatus } from "@/app/data/integrations";
+import Tag from "@/app/components/Tag";
+import { CATEGORIES, INTEGRATIONS, type Integration, type IntegrationCategory, type IntegrationStatus } from "@/app/data/integrations";
 import IntegrationLogo from "./IntegrationLogo";
 
 type StatusFilter = "all" | IntegrationStatus;
@@ -12,14 +12,9 @@ const STATUS_LABEL: Record<IntegrationStatus, string> = {
   built: "Built, awaiting first client",
 };
 
-const STATUS_TONE: Record<IntegrationStatus, string> = {
-  live: "bg-[#2e7a57]/10 text-[#22603f]",
-  built: "bg-[#eef1f5] text-[#3d4a58]",
-};
-
 /**
  * A browsable library of the systems AIC reads: search, a category filter and
- * a status filter. Vendor marks come from IntegrationLogo.
+ * a status filter. On a phone, what each one reads opens on a tap.
  */
 export default function IntegrationsLibrary() {
   const [query, setQuery] = useState("");
@@ -42,69 +37,66 @@ export default function IntegrationsLibrary() {
     ).sort((a, b) => (a.status === b.status ? a.name.localeCompare(b.name) : a.status === "live" ? -1 : 1));
   }, [query, category, status]);
 
-  const pill = (active: boolean) =>
-    `inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[14px] font-medium transition-colors ${
-      active ? "border-[#0e1b2c] bg-[#0e1b2c] text-white" : "border-[#dde2e8] bg-white text-[#0e1b2c] hover:border-[#a8772a]"
-    }`;
+  const look = (active: boolean) => `button${active ? " solid" : ""}`;
 
   return (
     <div>
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <label className="relative block w-full md:max-w-sm">
-          <span className="sr-only">Search integrations</span>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5e6b7b]" aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name or what it reads"
-            className="h-11 w-full rounded-full border border-[#dde2e8] bg-white pl-10 pr-4 text-[15px] text-[#0e1b2c] placeholder:text-[#7a8696] focus:border-[#0e1b2c] focus:outline-none"
-          />
-        </label>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by status">
+      <div className="filters">
+        <input
+          type="search"
+          aria-label="Search integrations"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by name or what it reads"
+        />
+        <div className="buttons" role="group" aria-label="Filter by status">
           {(["all", "live", "built"] as StatusFilter[]).map((s) => (
-            <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)} className={pill(status === s)}>
+            <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)} className={look(status === s)}>
               {s === "all" ? "All statuses" : STATUS_LABEL[s]}
+            </button>
+          ))}
+        </div>
+        <div className="buttons" role="group" aria-label="Filter by category">
+          {(["All", ...CATEGORIES] as const).map((c) => (
+            <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={look(category === c)}>
+              {c} <span>{counts[c] ?? 0}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-        {(["All", ...CATEGORIES] as const).map((c) => (
-          <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={pill(category === c)}>
-            {c}
-            <span className={category === c ? "text-white/70" : "text-[#7a8696]"}>{counts[c] ?? 0}</span>
-          </button>
-        ))}
-      </div>
-
-      <p className="mt-6 text-[14px] text-[#5e6b7b]" aria-live="polite">
+      <p className="note" aria-live="polite">
         Showing {shown.length} of {INTEGRATIONS.length}
       </p>
 
       {shown.length === 0 ? (
-        <div className="mt-4 rounded-xl border border-[#dde2e8] bg-white p-8 text-center">
-          <p className="text-[16px] font-medium">Nothing matches that search.</p>
-          <p className="mt-1 text-[15px] text-[#5e6b7b]">Try another name, or tell us which system you need below.</p>
+        <div className="card state">
+          <h3>Nothing matches that search.</h3>
+          <p>Try another name, or tell us which system you need below.</p>
         </div>
       ) : (
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((i) => (
-            <li key={i.name} className="flex flex-col rounded-xl border border-[#dde2e8] bg-white p-5">
-              <div className="flex items-start gap-3">
-                <IntegrationLogo name={i.name} />
-                <div className="min-w-0">
-                  <h3 className="text-[16.5px] font-bold leading-snug">{i.name}</h3>
-                  <p className="text-[13.5px] text-[#5e6b7b]">{i.category}</p>
-                </div>
-              </div>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-[#2b3a4d]">{i.reads}</p>
-              <span className={`mt-4 inline-flex w-fit rounded-full px-2.5 py-1 text-[12.5px] font-medium ${STATUS_TONE[i.status]}`}>{STATUS_LABEL[i.status]}</span>
-            </li>
-          ))}
+        <ul className="thirds">
+          {shown.map((i) => <System key={i.name} {...i} />)}
         </ul>
       )}
     </div>
+  );
+}
+
+function System({ name, category, status, reads }: Integration) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className={`card system ${status}${open ? " open" : ""}`}>
+      <div className="who">
+        <IntegrationLogo name={name} />
+        <div>
+          <h3>{name}</h3>
+          <p>{category}</p>
+        </div>
+        <button type="button" className="fold" aria-label={`What AIC reads from ${name}`} aria-expanded={open} onClick={() => setOpen(!open)} />
+      </div>
+      <p className="reads">{reads}</p>
+      <Tag>{STATUS_LABEL[status]}</Tag>
+    </li>
   );
 }

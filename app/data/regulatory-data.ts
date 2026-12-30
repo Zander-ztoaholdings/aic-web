@@ -27,6 +27,11 @@ export function oldestVerification(): string {
     .sort()[0];
 }
 
+/** The name as it reads in a sentence: "the United States", but "Japan". */
+export function inSentence(name: string): string {
+  return /^(United|Netherlands)/.test(name) ? `the ${name}` : name;
+}
+
 /** The most recent check, for a "last activity" line. Never the headline claim. */
 export function newestVerification(): string {
   return Object.values(regulatoryData)
@@ -42,7 +47,7 @@ export function stalerThan(isoDate: string): CountryRegulation[] {
 
 export type RegStatus =
   | "In force"
-  | "Enacted — phasing in"
+  | "Enacted, phasing in"
   | "Proposed / draft legislation"
   | "Voluntary framework"
   | "Guidance only"
@@ -131,7 +136,7 @@ const EU_AI_ACT_DETAIL: JurisdictionDetail = {
     "Article 5 prohibitions are in force: social scoring, untargeted facial-image scraping, emotion inference in workplaces and schools, and certain biometric categorisation and predictive policing.",
     "Article 50 transparency applies: people must be told when they are interacting with an AI system, and synthetic audio, image, video and text must be marked in a machine-readable way.",
     "General-purpose AI model obligations under Articles 51–56 apply to providers, including technical documentation and copyright policy.",
-    "High-risk obligations — risk management, data governance, logging, human oversight, conformity assessment — are deferred, not cancelled. Systems being built now will be in scope on the new dates.",
+    "High-risk obligations (risk management, data governance, logging, human oversight, conformity assessment) are deferred, not cancelled. Systems being built now will be in scope on the new dates.",
   ],
   coverage: [
     { codes: ["HU-3"], note: "The standard does not test for the prohibited practices themselves. A complete, current inventory of your AI systems is how you would know whether any of them falls into one." },
@@ -145,18 +150,18 @@ const EU_AI_ACT_DETAIL: JurisdictionDetail = {
     { date: "27 Jul 2026", event: "Digital Omnibus on AI entered into force, amending the Act." },
     { date: "2 Aug 2026", event: "Article 50 transparency obligations took effect." },
     { date: "2 Dec 2026", event: "Grace period closes for marking content from systems already on the market, and for the new prohibition covering non-consensual intimate imagery and CSAM generation." },
-    { date: "2 Dec 2027", event: "Annex III standalone high-risk obligations apply — deferred from 2 Aug 2026." },
-    { date: "2 Aug 2028", event: "Annex I high-risk obligations for regulated products apply — deferred from 2 Aug 2027." },
+    { date: "2 Dec 2027", event: "Annex III standalone high-risk obligations apply, deferred from 2 Aug 2026." },
+    { date: "2 Aug 2028", event: "Annex I high-risk obligations for regulated products apply, deferred from 2 Aug 2027." },
   ],
   enforcement:
     "The European AI Office, alongside national market surveillance authorities in each member state. The Omnibus gave the AI Office direct investigation and on-site inspection powers, the ability to accept binding commitments, and the power to impose fines.",
   sources: [
     {
-      label: "Regulation (EU) 2024/1689 — the AI Act",
+      label: "Regulation (EU) 2024/1689: the AI Act",
       url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
     },
     {
-      label: "Regulation (EU) 2026/1744 — Digital Omnibus on AI",
+      label: "Regulation (EU) 2026/1744: Digital Omnibus on AI",
       url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
     },
   ],
@@ -164,10 +169,10 @@ const EU_AI_ACT_DETAIL: JurisdictionDetail = {
 
 const SOUTH_AFRICA_DETAIL: JurisdictionDetail = {
   obligations: [
-    "A decision producing legal consequences, or affecting someone to a substantial degree, may not be based solely on automated processing — this expressly covers profiling of work performance, creditworthiness, reliability, location, health, personal preferences and conduct.",
+    "A decision producing legal consequences, or affecting someone to a substantial degree, may not be based solely on automated processing. This expressly covers profiling of work performance, creditworthiness, reliability, location, health, personal preferences and conduct.",
     "The prohibition lifts where the decision is made in connection with a contract and either the data subject's request has been met or appropriate safeguards are in place, or where a law provides safeguards.",
     "Where an automated decision is permitted, the data subject must be given an opportunity to make representations about it.",
-    "The responsible party must supply sufficient information about the underlying logic of the processing for that response to be meaningful — which is, in practice, an explainability duty.",
+    "The responsible party must supply sufficient information about the underlying logic of the processing for that response to be meaningful, which is, in practice, an explainability duty.",
   ],
   coverage: [
     { codes: ["HU-4", "HU-5", "HU-7", "HU-8"], note: "This is the core of the standard. A person must be able to intervene, the override has to work in production, and the record has to show it being used at the level you declared." },
@@ -184,7 +189,7 @@ const SOUTH_AFRICA_DETAIL: JurisdictionDetail = {
     "The Information Regulator. Administrative fines reach R10 million; serious offences carry up to R10 million and/or 10 years' imprisonment. The Regulator has begun issuing administrative fines in practice rather than only enforcement notices.",
   sources: [
     {
-      label: "POPIA section 71 — automated decision making",
+      label: "POPIA section 71: automated decision making",
       url: "https://popia.co.za/section-71-automated-decision-making/",
     },
   ],
@@ -193,7 +198,7 @@ const SOUTH_AFRICA_DETAIL: JurisdictionDetail = {
 const UK_DETAIL: JurisdictionDetail = {
   obligations: [
     "No dedicated AI statute and no AI-specific obligations. Existing law applies unchanged: data protection, equality, consumer, financial services and sectoral safety rules all reach AI systems already.",
-    "Five non-statutory principles guide regulators — safety and robustness, transparency and explainability, fairness, accountability and governance, and contestability and redress.",
+    "Five non-statutory principles guide regulators: safety and robustness, transparency and explainability, fairness, accountability and governance, and contestability and redress.",
     "Obligations arrive through your sector regulator rather than through an AI law, so the compliance question is which regulator you already answer to.",
   ],
   coverage: [
@@ -209,7 +214,7 @@ const UK_DETAIL: JurisdictionDetail = {
     "No single AI regulator. The ICO, FCA, PRA, CMA, Ofcom, MHRA, HSE and NCSC each apply their existing powers and penalties within their own remit.",
   sources: [
     {
-      label: "CMS AI Regulation Scanner — United Kingdom",
+      label: "CMS AI Regulation Scanner: United Kingdom",
       url: "https://cms.law/en/int/expert-guides/ai-regulation-scanner/united-kingdom",
     },
   ],
@@ -219,7 +224,7 @@ const US_DETAIL: JurisdictionDetail = {
   obligations: [
     "No binding federal AI statute. Congress has not preempted state AI law, and previous attempts to do so have failed.",
     "The NIST AI Risk Management Framework is voluntary. It is the de facto national reference and is what most US procurement language points at, but nothing makes it mandatory.",
-    "Binding obligations come from states, and the state picture is actively unsettled rather than merely fragmented — the leading example was repealed and rewritten in 2026.",
+    "Binding obligations come from states, and the state picture is actively unsettled rather than merely fragmented: the leading example was repealed and rewritten in 2026.",
     "Sector regulators (FTC, EEOC, financial and health regulators) apply existing law to AI, which is where most live enforcement risk actually sits.",
   ],
   coverage: [
@@ -230,7 +235,7 @@ const US_DETAIL: JurisdictionDetail = {
   ],
   keyDates: [
     { date: "14 May 2026", event: "Colorado repealed its original AI Act (SB 24-205) and replaced it with SB 26-189, dropping mandatory risk-management programmes, impact assessments and the standalone anti-discrimination duty." },
-    { date: "1 Jan 2027", event: "Colorado's replacement law takes effect — consumer notice for consequential automated decisions, adverse-outcome disclosure within 30 days, and three-year record retention. Enforcement depends on Attorney General rulemaking, currently subject to a court stay." },
+    { date: "1 Jan 2027", event: "Colorado's replacement law takes effect: consumer notice for consequential automated decisions, adverse-outcome disclosure within 30 days, and three-year record retention. Enforcement depends on Attorney General rulemaking, currently subject to a court stay." },
   ],
   enforcement:
     "State attorneys general for state AI statutes; federal sector regulators under existing authority. A federal executive order has directed the Justice Department to challenge state AI laws and threatened federal broadband funding over them, so the preemption question is live and unresolved.",
@@ -252,7 +257,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "U.S. National Institute of Standards and Technology",
     status: "Voluntary framework",
     summary:
-      "No single federal AI law, and no federal preemption of state law. NIST's AI RMF is the voluntary national reference. Binding rules come from individual states, and that layer is unsettled rather than merely patchy — Colorado repealed and rewrote its AI Act in 2026, and a federal executive order now directs litigation against state AI laws.",
+      "No single federal AI law, and no federal preemption of state law. NIST's AI RMF is the voluntary national reference. Binding rules come from individual states, and that layer is unsettled rather than merely patchy: Colorado repealed and rewrote its AI Act in 2026, and a federal executive order now directs litigation against state AI laws.",
     pdfSlug: "united-states",
     detail: US_DETAIL,
     verifiedAt: "2026-11-02",
@@ -266,7 +271,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Innovation, Science and Economic Development Canada",
     status: "No dedicated AI law identified",
     summary:
-      "Bill C-27, which contained the Artificial Intelligence and Data Act (AIDA), died on the Order Paper when Parliament was prorogued in January 2025 and was not reinstated (confirmed via Parliament's LEGISinfo). No successor federal AI-specific bill has been identified as of this review; ISED's AIDA page remains archived. On 4 June 2026 ISED released a National Artificial Intelligence Strategy, \"AI for All\" — described on its own pages as a policy strategy, not legislation, and naming no specific AI bill before Parliament.",
+      "Bill C-27, which contained the Artificial Intelligence and Data Act (AIDA), died on the Order Paper when Parliament was prorogued in January 2025 and was not reinstated (confirmed via Parliament's LEGISinfo). No successor federal AI-specific bill has been identified as of this review; ISED's AIDA page remains archived. On 4 June 2026 ISED released a National Artificial Intelligence Strategy, \"AI for All\", described on its own pages as a policy strategy, not legislation, and naming no specific AI bill before Parliament.",
     pdfSlug: "canada",
     verifiedAt: "2026-11-02",
   },
@@ -303,7 +308,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / national market surveillance authorities",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
       "As an EU member state, France applies the EU AI Act directly. The Act is risk-tiered (unacceptable / high / limited / minimal risk) and its obligations are phasing in on a multi-year timetable from 2024.",
     pdfSlug: "eu-france",
@@ -317,7 +322,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / BNetzA and other national authorities",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
       "Germany applies the EU AI Act directly as an EU member state, alongside its own data protection and sectoral supervisory bodies for enforcement.",
     pdfSlug: "eu-germany",
@@ -331,7 +336,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / national authorities",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
       "Italy applies the EU AI Act directly as an EU member state; obligations phase in through 2026–2027 by risk tier.",
     pdfSlug: "eu-italy",
@@ -345,9 +350,9 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / AESIA (Spain's AI supervisory agency)",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
-      "Spain applies the EU AI Act directly and has stood up AESIA, a dedicated national AI supervisory agency — one of the first EU states to do so.",
+      "Spain applies the EU AI Act directly and has stood up AESIA, a dedicated national AI supervisory agency, one of the first EU states to do so.",
     pdfSlug: "eu-spain",
     detail: EU_AI_ACT_DETAIL,
     verifiedAt: "2026-11-02",
@@ -359,7 +364,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / national authorities",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
       "The Netherlands applies the EU AI Act directly as an EU member state.",
     pdfSlug: "eu-netherlands",
@@ -373,7 +378,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / national authorities",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
       "Poland applies the EU AI Act directly as an EU member state.",
     pdfSlug: "eu-poland",
@@ -387,7 +392,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     region: "Europe",
     framework: "EU Artificial Intelligence Act",
     authority: "European Commission / national authorities",
-    status: "Enacted — phasing in",
+    status: "Enacted, phasing in",
     summary:
       "Ireland applies the EU AI Act directly as an EU member state and hosts EU headquarters for a number of AI-deploying multinationals, raising its practical enforcement profile.",
     pdfSlug: "eu-ireland",
@@ -430,7 +435,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Nkom (Norwegian Communications Authority)",
     status: "Proposed / draft legislation",
     summary:
-      "As an EEA (not EU) member, Norway's incorporation of the EU AI Act into the EEA Agreement is still pending — no EEA Joint Committee Decision has been adopted (per EFTA's eea-lex tracker). Norway's domestic implementing law (KI-loven) has not passed the Storting; the government now plans a further hearing in autumn 2026, reflecting the EU's Digital Omnibus changes, before presenting the bill in spring 2027 (per Regjeringen.no).",
+      "As an EEA (not EU) member, Norway's incorporation of the EU AI Act into the EEA Agreement is still pending: no EEA Joint Committee Decision has been adopted (per EFTA's eea-lex tracker). Norway's domestic implementing law (KI-loven) has not passed the Storting; the government now plans a further hearing in autumn 2026, reflecting the EU's Digital Omnibus changes, before presenting the bill in spring 2027 (per Regjeringen.no).",
     pdfSlug: "norway",
     verifiedAt: "2026-11-02",
   },
@@ -443,7 +448,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Information Regulator (South Africa)",
     status: "In force",
     summary:
-      "South Africa has no standalone AI law. POPIA Section 71 gives data subjects rights around solely automated decision-making with legal or similarly significant effect — the closest existing binding hook for AI accountability, and the anchor for AIC's own methodology.",
+      "South Africa has no standalone AI law. POPIA Section 71 gives data subjects rights around solely automated decision-making with legal or similarly significant effect, the closest existing binding hook for AI accountability, and the anchor for AIC's own methodology.",
     pdfSlug: "south-africa",
     detail: SOUTH_AFRICA_DETAIL,
     verifiedAt: "2026-10-26",
@@ -548,7 +553,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Cabinet AI Strategy Headquarters / METI",
     status: "In force",
     summary:
-      "Japan enacted the AI Promotion Act in 2025 (effective June 2025) — a binding but non-punitive framework law setting government AI-strategy duties and a business best-efforts obligation, enforced only through public disclosure rather than fines. The non-binding AI Guidelines for Business continue to apply alongside it.",
+      "Japan enacted the AI Promotion Act in 2025 (effective June 2025), a binding but non-punitive framework law setting government AI-strategy duties and a business best-efforts obligation, enforced only through public disclosure rather than fines. The non-binding AI Guidelines for Business continue to apply alongside it.",
     pdfSlug: "japan",
     verifiedAt: "2026-11-02",
   },
@@ -561,7 +566,7 @@ export const regulatoryData: Record<string, CountryRegulation> = {
     authority: "Ministry of Science and ICT",
     status: "In force",
     summary:
-      "South Korea's Basic Act on AI Development and Trust took effect on 22 January 2026 and remains in force. A partial amendment (Act No. 21311) and a revised Enforcement Decree took effect 21 July 2026, adding an AI product/service certification scheme with public-procurement incentives, an expanded definition of vulnerable groups, and new AI-usage-cost and startup-funding support — one of the first comprehensive binding AI statutes outside the EU, confirmed via the Korea Legislation Research Institute's statute mirror of the current law.go.kr text.",
+      "South Korea's Basic Act on AI Development and Trust took effect on 22 January 2026 and remains in force. A partial amendment (Act No. 21311) and a revised Enforcement Decree took effect 21 July 2026, adding an AI product/service certification scheme with public-procurement incentives, an expanded definition of vulnerable groups, and new AI-usage-cost and startup-funding support. It is one of the first comprehensive binding AI statutes outside the EU, confirmed via the Korea Legislation Research Institute's statute mirror of the current law.go.kr text.",
     pdfSlug: "south-korea",
     verifiedAt: "2026-11-02",
   },

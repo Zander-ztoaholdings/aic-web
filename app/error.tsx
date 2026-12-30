@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
+import Tag from '@/app/components/Tag';
+import '@/app/components/page.css';
 
 export default function Error({
   error,
@@ -14,30 +17,25 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-aic-paper flex flex-col items-center justify-center p-6 text-center">
-      <div className="max-w-md">
-        <div className="h-px w-12 bg-aic-gold mx-auto mb-8" />
-
-        <h2 className="text-4xl font-serif font-medium text-aic-black mb-6 tracking-tight">
-          Something went wrong.
-        </h2>
-
-        <p className="text-[#6b7280] font-serif leading-relaxed mb-12 italic">
-          An unexpected error occurred on this page. Try again, and if it keeps
-          happening, let us know.
-        </p>
-
-        <button
-          onClick={reset}
-          className="inline-block px-10 py-4 bg-aic-black text-aic-paper font-mono text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-aic-gold hover:text-black transition-all duration-500 shadow-xl"
-        >
-          Try Again
-        </button>
-      </div>
-
-      <div className="absolute bottom-12 left-12 text-[10px] font-mono text-[#6b7280]/40 uppercase tracking-widest hidden lg:block">
-        AI Integrity Certification
-      </div>
+    <div className="aic-page inner">
+      <section className="opening short">
+        <div className="say">
+          <Tag>Error</Tag>
+          <div>
+            <h1>Something went wrong</h1>
+            <div>
+              <p>
+                An unexpected error occurred on this page. Try again, and if it keeps happening,{" "}
+                <Link href="/contact">let us know</Link>.
+              </p>
+              <div className="buttons">
+                <button type="button" onClick={reset} className="button gold">Try again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="paper" />
     </div>
   );
 }

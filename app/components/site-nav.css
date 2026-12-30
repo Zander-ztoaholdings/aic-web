@@ -1,0 +1,43 @@
+/* The menu on every page (SiteNav.tsx). Its height, 88px and 72px on phones, is
+   --nav-height in globals.css. */
+.site-nav { position: sticky; top: 0; z-index: 50; font: 400 14px/1.5 var(--font-sans); letter-spacing: -0.02em; --ink: #0e1b2c; --navy: #0a1628; --gold: #c9920a; --mono: var(--font-mono); --bg: #fff; --fg: var(--ink); --soft: #5e6b7b; --line: #d5dae1; color: var(--fg); transition: transform 0.3s ease; }
+.site-nav.over { position: fixed; inset: 0 0 auto; }
+.site-nav :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.site-nav.dark-bar { --bg: #000; --fg: #fff; --soft: #a3abb6; --line: #3a3f48; }
+.site-nav.away { transform: translateY(-101%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+.site-nav .bar { display: flex; align-items: center; gap: 28px; height: 88px; padding: 0 24px 0 48px; background: var(--bg); transition: background-color 0.3s; }
+.site-nav .logo { font-size: 22px; font-weight: 500; line-height: 1; margin-right: 24px; }
+.site-nav .links { display: flex; gap: 24px; flex: 1; }
+.site-nav .links button { height: 40px; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+.site-nav .links button:hover, .site-nav .links button[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 6px; }
+.site-nav .actions { display: flex; gap: 8px; }
+.site-nav :is(.login, .cta) { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; font-weight: 500; white-space: nowrap; }
+.site-nav .cta { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.site-nav .login:hover { border-color: var(--fg); }
+.site-nav .burger { display: none; }
+.site-nav .skip { position: absolute; left: 12px; top: -60px; z-index: 1; padding: 10px 16px; border-radius: 6px; background: var(--gold); color: var(--navy); font-weight: 500; }
+.site-nav .skip:focus { top: 12px; }
+.site-nav .panel { position: absolute; inset: 100% 0 auto; background: var(--bg); border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; padding: 32px 48px 40px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45); }
+.site-nav .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+.site-nav .columns a { display: block; padding: 8px 0; font-size: 16px; line-height: 1.35; }
+.site-nav .columns a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-nav .columns a span { display: block; font-size: 13px; color: var(--soft); }
+.site-nav .eyebrow { font: 11px/1.5 var(--mono); letter-spacing: 0; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; }
+@media (max-width: 1023px) {
+  .site-nav .bar { padding: 0 12px 0 48px; justify-content: space-between; }
+  .site-nav :is(.links, .bar .actions, .panel) { display: none; }
+  .site-nav .burger { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+  .site-nav .sheet { height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: 8px 24px 40px; }
+  .site-nav details { border-bottom: 1px solid var(--line); }
+  .site-nav summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; font-size: 20px; cursor: pointer; list-style: none; }
+  .site-nav summary::-webkit-details-marker { display: none; }
+  .site-nav details[open] summary svg { transform: rotate(180deg); }
+  .site-nav .columns { gap: 20px; padding-bottom: 24px; }
+  .site-nav .sheet-actions { display: grid; gap: 10px; margin-top: 28px; }
+  .site-nav .sheet-actions a { height: 48px; font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .site-nav .bar { height: 72px; padding-left: 32px; }
+  .site-nav .sheet { height: calc(100dvh - 72px); }
+}
+@media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }

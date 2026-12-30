@@ -1,0 +1,32 @@
+/* News' own parts. The rest is components/page.css. */
+.news .opening .tag a:hover { text-decoration: underline; }
+.news .filters { display: grid; gap: 8px; margin-bottom: 32px; }
+.news .filters .buttons { margin-top: 0; }
+.news .filters .button { gap: 6px; cursor: pointer; }
+.news .filters .button span { opacity: 0.65; }
+.news .filters .topics .button { height: 36px; padding: 0 12px; font-size: 14px; }
+.news .lead { min-height: 340px; justify-content: space-between; gap: 48px; padding: 28px; background: var(--navy); color: #fff; }
+.news a.lead:hover { background: #12233d; }
+.news .lead .tag i { background: var(--gold); }
+.news .lead h2 { max-width: 24ch; font-size: clamp(30px, 3.6vw, 56px); }
+.news .lead p { max-width: 70ch; margin-top: 16px; color: rgba(255, 255, 255, 0.75); }
+.news .item :is(h2, h3) { margin-top: 40px; font-size: 22px; }
+.news .item p { margin-top: 10px; font-size: 15px; color: #3d4a58; }
+.news .item .summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.news .item .when { margin-top: auto; padding-top: 24px; font-size: 14px; color: #5e6b7b; }
+.news .signup { display: flex; gap: 8px; margin-top: 24px; }
+.news .signup input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 16px; }
+.news .signup .button { cursor: pointer; }
+.news .closing [role] { margin-top: 24px; color: #fff; }
+
+.news .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+@media (max-width: 767px) {
+  .news .filters .topics { flex-wrap: nowrap; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  .news .filters .topics .button { flex: none; }
+  .news .pair { grid-template-columns: 1fr; }
+  .news .lead { min-height: 0; padding: 20px; }
+  .news .item :is(h2, h3) { margin-top: 20px; font-size: 20px; }
+  .news .item .summary { -webkit-line-clamp: 2; }
+  .news .item .when { padding-top: 14px; }
+}

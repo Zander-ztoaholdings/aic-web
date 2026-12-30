@@ -147,24 +147,13 @@ export default function RootLayout({
   return (
     <html lang="en-ZA">
       <head>
-        {/* Fonts loaded via <link> rather than a CSS @import, so the browser can
-            start fetching them in parallel with the stylesheet instead of only
-            discovering them after globals.css has downloaded and parsed. */}
         <link rel="alternate" type="application/rss+xml" title="AIC news" href="/news/feed.xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font --
-            That rule targets the Pages Router's _document.js, where a font link
-            would only apply to one page. This is the App Router root layout, so
-            it applies site-wide. Worth revisiting with next/font/google to
-            self-host, which would also remove the two external round trips —
-            that change means replacing the ~47 inline
-            style={{ fontFamily: "'Merriweather', serif" }} usages, since
-            next/font generates a hashed family name. */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        />
+        {/* The site is set in Host Grotesk and Geist Mono, self-hosted in
+            globals.css. Space Grotesk is only for the words inside the AIC logo. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- that rule is about the Pages Router */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" />
         {/* Structured data as plain <script>, not next/script: this guarantees
             it lands in the server-rendered HTML where crawlers read it without
             having to execute JS. (Next's own docs recommend this for JSON-LD.) */}

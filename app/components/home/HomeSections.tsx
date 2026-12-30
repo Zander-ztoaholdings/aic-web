@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { PLATFORM_AREAS } from "@/app/data/platform-data";
 import RuleBadge from "../RuleBadge";
+import Tag from "../Tag";
 import LazyFilm from "./LazyFilm";
-import "./home.css";
+import "../page.css";
 
 // The rules a client's AI is already held to. Statuses and dates match
 // regulatory-data.ts, which carries the sources; nothing here goes further.
@@ -61,19 +61,10 @@ const AREA_PICTURES: Record<string, string> = {
   certification: "/home/signing.jpg",
 };
 
-function Tag({ children }: { children: ReactNode }) {
-  return (
-    <span className="tag">
-      <i aria-hidden="true" />
-      {children}
-    </span>
-  );
-}
-
 /** Everything on the home page after the stack. It slides up over the stack's last screen. */
 export default function HomeSections() {
   return (
-    <div id="below-stack" className="aic-home home-page">
+    <div id="below-stack" className="aic-page">
       <div className="paper">
         <section className="block" aria-labelledby="rules-title">
           <div className="intro">
@@ -90,7 +81,7 @@ export default function HomeSections() {
               </div>
             </div>
           </div>
-          <div className="grid">
+          <div className="mosaic">
             {RULES.map((r, i) => (
               <Link key={r.name} href={r.href} className={`card rule ${r.look}`}>
                 <span className="picture">
@@ -132,7 +123,7 @@ export default function HomeSections() {
         </section>
 
         <section className="block" aria-labelledby="platform-title">
-          <div className="grid">
+          <div className="mosaic">
             <div className="card story tall">
               <Tag>The platform</Tag>
               <h2 id="platform-title">Between audits, the record keeps itself</h2>

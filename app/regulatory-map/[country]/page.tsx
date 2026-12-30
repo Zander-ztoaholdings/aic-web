@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { pageMetadata, breadcrumbLd } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import Tag from "@/app/components/Tag";
+import { shortDate } from "@/lib/dates";
 import {
   allJurisdictions,
+  inSentence,
   jurisdictionBySlug,
   countriesForJurisdictions,
 } from "@/app/data/regulatory-data";
@@ -18,12 +20,12 @@ import JurisdictionRecord from "@/app/components/JurisdictionRecord";
  *
  * The brief that prompted it assumed the panel was a thin summary and that a
  * country page would add depth. Reading the code, the opposite was true: the
- * panel already rendered the entire record — status, framework, authority,
+ * panel already rendered the entire record: status, framework, authority,
  * summary, obligations, key dates, enforcement, sources, updates and the PDF.
  * There was no further depth to reveal, because there is no further data.
  *
  * So this page is not built for depth. It is built for distribution. A social
- * campaign cannot point at a country — it can only point at a world map that
+ * campaign cannot point at a country, it can only point at a world map that
  * opens on the Atlantic. Every jurisdiction now has a URL that can be posted,
  * indexed, linked and cited, which is the actual bottleneck.
  *
@@ -44,7 +46,7 @@ const SITE = "https://aiccertified.cloud";
 /** What a status means for someone deciding whether to act. Plain English. */
 const STATUS_MEANING: Record<string, string> = {
   "In force": "Obligations apply now. Non-compliance is actionable today.",
-  "Enacted — phasing in":
+  "Enacted, phasing in":
     "Law is passed and dates are fixed. Some duties already bite; others have a known deadline.",
   "Proposed / draft legislation":
     "Nothing binding yet. The direction is visible enough to design against, but the text can still change.",
@@ -53,7 +55,7 @@ const STATUS_MEANING: Record<string, string> = {
   "Guidance only":
     "A regulator has stated expectations without binding force. Often a preview of what becomes law.",
   "No dedicated AI law identified":
-    "No AI-specific instrument found. General law — data protection, consumer, sectoral — still applies.",
+    "No AI-specific instrument found. General law (data protection, consumer, sectoral) still applies.",
 };
 
 export const revalidate = 300;
@@ -71,13 +73,13 @@ export async function generateMetadata({
   const j = jurisdictionBySlug(country);
   if (!j) return {};
 
-  const description = `${j.status}: ${j.framework}, administered by ${j.authority}. What it requires, checked ${j.verifiedAt}, and how AIC's frameworks apply.`;
+  const description = `${j.status}: ${j.framework}, administered by ${j.authority}. What it requires, checked ${shortDate(j.verifiedAt)}, and how AIC's frameworks apply.`;
   return pageMetadata({
     path: `/regulatory-map/${j.slug}`,
-    title: `AI regulation in ${j.name}: what the law requires`,
-    description: description.length > 160 ? `${j.status}: ${j.framework}. What it requires, checked ${j.verifiedAt}, and how AIC's frameworks apply in ${j.name}.`.slice(0, 160) : description,
-    cardTitle: `AI regulation in ${j.name}`,
-    cardKicker: `${j.status}, checked ${j.verifiedAt}`,
+    title: `AI regulation in ${inSentence(j.name)}: what the law requires`,
+    description: description.length > 160 ? `${j.status}: ${j.framework}. What it requires, checked ${shortDate(j.verifiedAt)}, and how AIC's frameworks apply in ${inSentence(j.name)}.`.slice(0, 160) : description,
+    cardTitle: `AI regulation in ${inSentence(j.name)}`,
+    cardKicker: `${j.status}, checked ${shortDate(j.verifiedAt)}`,
     type: "article",
     publishedAt: new Date(j.verifiedAt).toISOString(),
   });
@@ -104,7 +106,7 @@ export default async function JurisdictionPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: `AI regulation in ${j.name}`,
+    headline: `AI regulation in ${inSentence(j.name)}`,
     description: j.summary,
     dateModified: j.verifiedAt,
     isPartOf: { "@type": "WebSite", name: "AI Integrity Certification", url: SITE },
@@ -114,7 +116,7 @@ export default async function JurisdictionPage({
   };
 
   return (
-    <div className="bg-aic-paper min-h-screen font-sans">
+    <div className="aic-page inner">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -130,79 +132,49 @@ export default async function JurisdictionPage({
         }}
       />
 
-      {/* WHERE — and immediately, how current this is. */}
-      <section className="bg-aic-navy text-white py-12 md:py-14">
-        <div className="max-w-5xl mx-auto px-5 md:px-8">
-          {/* Back to the map AND to this country on it. A shared link lands
-              here, and this page has no map on it, so without the query the
-              only route back into the thing people actually came to use is to
-              find the country again by hand. */}
-          <Link
-            href={`/regulatory-map?j=${j.slug}`}
-            className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-6"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> See {j.name} on the map
-          </Link>
-
-          <p className="text-sm text-white/60 mb-3">{j.region}, checked {j.verifiedAt}</p>
-
-          <h1
-            className="text-3xl md:text-5xl mb-5 leading-[1.05] tracking-[-0.03em] font-bold text-balance"
-            style={{ fontFamily: "'Merriweather', serif" }}
-          >
-            AI regulation in {j.name}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="inline-flex items-center text-[13px] font-semibold px-3 py-1 rounded-full border bg-white/10 border-white/20 text-white">
-              {j.status}
-            </span>
-            <span className="text-sm text-white/60 max-w-xl leading-[1.6]">
-              {STATUS_MEANING[j.status]}
-            </span>
+      <section className="opening short">
+        <div className="say">
+          <Tag>
+            <span><Link href="/regulatory-map">Regulatory map</Link> / {j.region}</span>
+          </Tag>
+          <div>
+            <h1>AI regulation in {inSentence(j.name)}</h1>
+            <div>
+              <div className="standing"><span className="status">{j.status}</span></div>
+              <p>{STATUS_MEANING[j.status]}</p>
+              {/* Back to the map AND to this country on it. A shared link lands
+                  here, and this page has no map on it. */}
+              <div className="buttons">
+                <Link href={`/regulatory-map?j=${j.slug}`} className="button">See it on the map</Link>
+              </div>
+            </div>
           </div>
-
-          <p className="text-lg text-white/70 max-w-3xl leading-[1.7]">{j.summary}</p>
         </div>
       </section>
 
-      {/* The same draft-one notice as the map. This page is what a shared
-          link opens, so most readers will never see the map's copy of it. */}
-      <section className="pt-10 md:pt-12">
-        <div className="max-w-5xl mx-auto px-5 md:px-8">
-          <div className="border border-[#dde2e8] bg-white rounded-xl p-5">
-            <h2 className="text-[15px] font-semibold text-[#0f1f3d] mb-1.5">Draft one, the first published version</h2>
-            <p className="text-sm text-[#0f1f3d] leading-[1.7]">
-              This is the first public release of AIC&apos;s regulatory map and it
-              will change. Orientation, not legal advice: read the primary
-              sources before relying on it.{" "}
-              <Link href="/contact" className="text-[#8a6114] underline-offset-2 hover:underline font-semibold">
-                Tell us what is wrong or missing
-              </Link>{" "}
-              and it goes into the next draft.
+      <div className="paper">
+        <section className="block offer first plain" aria-labelledby="brief-title">
+          <h2 id="brief-title">In brief</h2>
+          <div>
+            <p>{j.summary}</p>
+            {/* This page is what a shared link opens, so most readers never
+                see the map's copy of the draft notice. */}
+            <p className="small">
+              Draft one of AIC&apos;s regulatory map, checked {shortDate(j.verifiedAt)}. Orientation, not
+              legal advice. <Link href="/contact">Tell us what is wrong or missing</Link>.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <JurisdictionRecord j={j} updates={updates} />
+        <JurisdictionRecord j={j} updates={updates} />
 
-      {/* Scope limit, stated at the bottom of every jurisdiction page. */}
-      <section className="py-10 border-t border-[#e5e7eb] bg-white">
-        <div className="max-w-5xl mx-auto px-5 md:px-8">
-          <p className="text-sm text-[#6b7280] leading-[1.7] max-w-3xl">
-            This page is a general orientation guide built from public sources, not legal
-            advice, and it does not establish that any organisation complies with{" "}
-            {j.name}&apos;s requirements. AIC certifies governance against its own published
-            standard; that is a different question from legal compliance, and neither
-            substitutes for the other.{" "}
-            <Link href="/regulatory-map" className="text-[#8a6114] underline-offset-2 hover:underline">
-              Back to the map
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+        <p className="block note">
+          This page is built from public sources and does not establish that any organisation complies
+          with {inSentence(j.name)}&apos;s requirements. AIC certifies governance against its own published
+          standard, which is a different question from legal compliance, and neither substitutes for
+          the other.
+        </p>
+      </div>
     </div>
   );
 }

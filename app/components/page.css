@@ -1,0 +1,297 @@
+/* The look of a page: the home page below the stack, and the pages restyled to
+   match it. Everything is inside .aic-page. */
+.aic-page {
+  --sans: "Host Grotesk", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --ink: #0e1b2c;
+  --navy: #0a1628;
+  --gold: #c9920a;
+  --card: #f1f2f4;
+  font: 400 16px/1.5 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.aic-page :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* On the home page it is pulled up one screen, so it slides over the stack's last screen, which stays put behind it. */
+#below-stack.aic-page { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
+.aic-page :is(h2, h3) { font-weight: 400; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.aic-page h2 { font-size: clamp(30px, 3.4vw, 52px); }
+.aic-page h3 { font-size: 24px; }
+.aic-page .film, .aic-page .film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.aic-page .paper { padding: 112px 24px 96px; background: #fff; border-radius: 16px 16px 0 0; }
+.aic-page .block:not(span) { max-width: 1440px; margin: 0 auto; }
+.aic-page .block:not(span) + .block:not(span) { margin-top: 112px; }
+.aic-page .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 56px; }
+.aic-page .intro p { max-width: 60ch; color: #3d4a58; }
+.aic-page .offer { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; padding: 72px 28px; border-block: 1px solid #d5dae1; }
+.aic-page .offer h2 { font-size: clamp(34px, 4.6vw, 72px); line-height: 1.05; }
+.aic-page .offer p { max-width: 34ch; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; }
+.aic-page .offer p + p { margin-top: 12px; }
+.aic-page .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.aic-page .button { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border: 1px solid #c9ced6; border-radius: 8px; font-size: 15px; font-weight: 500; }
+.aic-page .button:hover { border-color: var(--ink); }
+.aic-page .button.solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+.aic-page .button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+.aic-page .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.aic-page .thirds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.aic-page .card { position: relative; display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: var(--card); overflow: hidden; }
+/* On a phone, links inside a nav are centred by globals.css; a card is not */
+.aic-page a.card { align-items: stretch; }
+.aic-page .tall { grid-column: span 2; grid-row: span 2; }
+.aic-page .tag { display: flex; align-items: center; gap: 8px; font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; }
+.aic-page .tag i { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 6px; background: var(--ink); }
+.aic-page .tag i::before { content: ""; width: 8px; height: 8px; background: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.aic-page .picture { position: relative; display: block; border-radius: 10px; overflow: hidden; }
+.aic-page .words { display: block; padding-top: 18px; }
+.aic-page .words strong { display: block; font-size: 19px; font-weight: 400; line-height: 1.3; }
+.aic-page .words > span:last-child { display: block; margin-top: 6px; font-size: 14px; color: #5e6b7b; }
+.aic-page a.card { transition: background-color 0.2s; }
+.aic-page a.card:hover { background: #e6e9ed; }
+
+.aic-page .rule .picture { flex: 1; display: grid; place-items: center; min-height: 220px; padding: 56px 16px 28px; }
+.aic-page .rule .tag { position: absolute; left: 16px; top: 16px; }
+.aic-page .rule .badge { width: 128px; height: 128px; }
+.aic-page .gold .picture { background: var(--gold); }
+.aic-page .gold .badge { width: min(300px, 60%); height: auto; }
+.aic-page .gold .words strong { font-size: 32px; }
+.aic-page .pale .picture { background: #dde2e8; }
+.aic-page .steel .picture { background: #a9b5c4; }
+.aic-page .rule.full { grid-column: span 2; flex-direction: row; align-items: end; justify-content: space-between; min-height: 300px; padding: 28px; background: var(--navy); color: #fff; }
+.aic-page .rule.full:hover { background: #12233d; }
+.aic-page .rule.full .picture { position: static; order: 2; flex: none; min-height: 0; padding: 0; overflow: visible; }
+.aic-page .rule.full .tag { left: 28px; top: 28px; }
+.aic-page .rule.full .tag i { background: var(--gold); }
+.aic-page .rule.full .badge { width: 176px; height: 176px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.aic-page .rule.full .words strong { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; }
+.aic-page .rule.full .words > span:last-child { color: rgba(255, 255, 255, 0.72); font-size: 16px; }
+
+.aic-page .list { padding: 28px; }
+.aic-page .list h3 { margin: 40px 0 20px; }
+.aic-page .list ul { flex: 1; display: grid; gap: 12px; align-content: start; font-size: 15px; color: #3d4a58; }
+.aic-page .list li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; }
+.aic-page .list svg { margin-top: 3px; color: #8a6114; }
+.aic-page .more { width: fit-content; margin-top: 28px; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--gold); }
+
+.aic-page .story { padding: 28px 28px 0; background: var(--navy); color: #fff; }
+.aic-page .story .tag i { background: var(--gold); }
+.aic-page .story h2 { margin: 56px 0 20px; }
+.aic-page .story p { max-width: 56ch; color: rgba(255, 255, 255, 0.75); }
+.aic-page .story .button { width: fit-content; margin: 28px 0 48px; }
+.aic-page .screen { position: relative; flex: 1; min-height: 340px; margin: auto -28px 0 0; border-radius: 12px 0 0 0; overflow: hidden; background: #fff; }
+.aic-page .screen .film :is(img, video) { object-position: left top; }
+.aic-page .area .picture { aspect-ratio: 3 / 2; background: #fff; }
+.aic-page .area img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.aic-page .area .words strong { margin-top: 14px; }
+.aic-page .note { margin-top: 16px; font-size: 13px; color: #5e6b7b; }
+
+@media (max-width: 1199px) {
+  .aic-page .mosaic { grid-template-columns: 1fr 1fr; }
+  .aic-page .thirds { grid-template-columns: 1fr; }
+  .aic-page .gold.tall { grid-row: auto; }
+}
+@media (max-width: 767px) {
+  .aic-page .paper { padding: 64px 16px; }
+  .aic-page .intro { grid-template-columns: 1fr; margin-bottom: 32px; }
+  .aic-page .block:not(span) + .block:not(span) { margin-top: 72px; }
+  .aic-page .offer { grid-template-columns: 1fr; padding: 48px 0; }
+  .aic-page .mosaic { grid-template-columns: 1fr; }
+  .aic-page .mosaic > * { grid-column: auto !important; }
+  .aic-page .rule.full { min-height: 240px; padding: 20px; }
+  .aic-page .rule.full .tag { left: 20px; top: 20px; }
+  .aic-page .rule.full .badge { width: 112px; height: 112px; }
+  .aic-page .rule.full .words strong { font-size: 30px; }
+  .aic-page .story { padding: 20px 20px 0; }
+  .aic-page .story h2 { margin-top: 36px; }
+  .aic-page .screen { margin-right: -20px; min-height: 260px; }
+  /* Product screens are zoomed in to their top left corner, so their text can be read */
+  .aic-page .screen .film { right: auto; bottom: auto; width: 190%; height: 190%; }
+  .aic-page .area img:not([src*="signing"]) { width: 155%; max-width: none; height: 155%; }
+}
+
+/* ---- Inner pages ---- */
+/* The opening: a black panel set in from the window's edges, with the AIC logo beside the words. */
+.aic-page.inner { background: #fff; }
+.aic-page .opening { display: grid; grid-template-columns: 1.35fr 1fr; min-height: min(720px, calc(100svh - var(--nav-height) - 24px)); margin: 0 24px; border-radius: 16px; overflow: hidden; background: #000; color: #fff; }
+.aic-page .opening .say { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: 40px; }
+.aic-page .opening .tag i { background: var(--gold); }
+.aic-page .opening h1 { font-size: clamp(42px, 5.6vw, 88px); font-weight: 400; line-height: 1.02; letter-spacing: -0.04em; }
+.aic-page .opening .say p { max-width: 46ch; margin-top: 24px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: rgba(255, 255, 255, 0.75); }
+.aic-page .opening .button:not(.gold) { border-color: rgba(255, 255, 255, 0.35); }
+.aic-page .opening .button:not(.gold):hover { border-color: #fff; }
+.aic-page .opening .mark { display: grid; place-items: center; padding: 40px; }
+.aic-page .opening .mark svg { width: auto; height: min(420px, 56svh); }
+.aic-page.inner .paper { padding-top: 96px; }
+.aic-page .offer.first { border-top: 0; padding-inline: 0; padding-top: 0; }
+.aic-page .offer.plain p { max-width: 60ch; font-size: clamp(17px, 1.35vw, 20px); color: #3d4a58; }
+.aic-page .offer.plain { align-items: start; }
+
+/* The five Divisions, one card each */
+.aic-page .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.aic-page .divisions { display: grid; gap: 8px; }
+.aic-page .division { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; padding: 8px; border-radius: 16px; background: var(--card); }
+.aic-page .division .face { display: flex; flex-direction: column; justify-content: space-between; gap: 72px; padding: 20px; border-radius: 10px; }
+.aic-page .division h3 { font-size: clamp(32px, 3vw, 44px); }
+.aic-page .division .face p { margin-top: 8px; font-size: 17px; line-height: 1.35; }
+.aic-page .face.white { background: #fff; }
+.aic-page .face.gold { background: var(--gold); }
+.aic-page .face.steel { background: #a9b5c4; }
+.aic-page .face.navy { background: var(--navy); color: #fff; }
+.aic-page .face.black { background: #000; color: #fff; }
+.aic-page .face:is(.navy, .black) .tag i { background: var(--gold); }
+.aic-page .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; align-content: start; padding: 20px; }
+.aic-page .facts .wide { grid-column: 1 / -1; }
+.aic-page .facts dt { font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: #5e6b7b; }
+.aic-page .facts dd { max-width: 68ch; margin-top: 8px; }
+
+.aic-page .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.aic-page .steps.six { grid-template-columns: repeat(3, 1fr); }
+.aic-page .steps li { display: flex; flex-direction: column; gap: 88px; }
+.aic-page .steps h3 { font-size: 21px; }
+.aic-page .steps p { margin-top: 10px; font-size: 15px; color: #3d4a58; }
+.aic-page .intro a:not(.button) { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+.aic-page .closing { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; padding: 40px; border-radius: 16px; background: var(--navy); color: #fff; }
+.aic-page .closing h2 { font-size: clamp(34px, 4.6vw, 72px); line-height: 1.05; }
+.aic-page .offer.plain p a, .aic-page .closing p a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.aic-page .closing .button:not(.gold) { border-color: rgba(255, 255, 255, 0.35); }
+.aic-page .closing .button:not(.gold):hover { border-color: #fff; }
+.aic-page .closing p { max-width: 50ch; font-size: 18px; color: rgba(255, 255, 255, 0.75); }
+
+@media (max-width: 1199px) {
+  .aic-page .steps, .aic-page .steps.six { grid-template-columns: 1fr 1fr; }
+  .aic-page .steps li { gap: 32px; }
+}
+@media (max-width: 767px) {
+  .aic-page .opening { grid-template-columns: 1fr; margin: 0 8px; }
+  .aic-page .opening .say { padding: 24px 20px 32px; gap: 48px; }
+  .aic-page .opening .mark { padding: 8px 20px 56px; }
+  .aic-page .opening .mark svg { height: 240px; }
+  .aic-page.inner .paper { padding-top: 64px; }
+  .aic-page .division { grid-template-columns: 1fr; }
+  .aic-page .division .face { gap: 40px; }
+  .aic-page .facts { grid-template-columns: 1fr; padding: 16px 12px 20px; }
+  .aic-page .steps, .aic-page .steps.six, .aic-page .closing { grid-template-columns: 1fr; }
+  .aic-page .closing { padding: 32px 20px; }
+}
+
+/* The large figures on the right of an opening */
+.aic-page .numbers-in-brief { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255, 255, 255, 0.22); border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.aic-page .numbers-in-brief div { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 28px; background: #000; }
+.aic-page .numbers-in-brief dt { font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+.aic-page .numbers-in-brief dd { font-size: clamp(56px, 6.5vw, 104px); line-height: 0.9; letter-spacing: -0.05em; }
+
+/* Evidence tiers. The strongest evidence is the darkest. */
+.aic-page .tier-A { background: var(--navy); border-color: var(--navy); color: #fff; }
+.aic-page .tier-B { background: #a9b5c4; border-color: #a9b5c4; color: var(--ink); }
+.aic-page .tier-C { background: #dde2e8; border-color: #dde2e8; color: var(--ink); }
+.aic-page .tier-D { background: #fff; border-color: #8f9aa8; border-style: dashed; color: var(--ink); }
+.aic-page .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.aic-page .tiers li { justify-content: space-between; gap: 88px; border-width: 1px; }
+.aic-page .tiers li:not(.tier-D) { border-style: solid; }
+.aic-page .tiers .tier-A .tag i { background: var(--gold); }
+.aic-page .tiers p { margin-top: 10px; font-size: 15px; }
+.aic-page .tiers .count { margin-top: 20px; font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; }
+
+/* Requirements written out, with a note beside them */
+.aic-page .in-full { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 64px; align-items: start; }
+.aic-page .in-full .right { position: sticky; top: calc(var(--nav-height) + 24px); }
+.aic-page .in-full .right p { font-size: 24px; line-height: 1.3; letter-spacing: -0.025em; }
+.aic-page .in-full .right p + p { margin-top: 12px; font-size: 15px; letter-spacing: -0.02em; color: #5e6b7b; }
+.aic-page .in-full ol { border-top: 1px solid #d5dae1; }
+.aic-page .in-full li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 22px 12px; border-bottom: 1px solid #d5dae1; }
+.aic-page .in-full li.off { opacity: 0.45; }
+.aic-page .in-full li.selected { background: var(--card); }
+.aic-page .in-full li button { align-self: start; min-height: 0; text-align: left; font: 13px/1.9 var(--mono); letter-spacing: 0; cursor: pointer; }
+.aic-page .in-full li p { max-width: 68ch; font-size: 17px; }
+.aic-page .in-full li .soft { margin-top: 6px; font-size: 15px; color: #4d5a6a; }
+.aic-page .in-full .number { font: 13px/1.9 var(--mono); letter-spacing: 0; }
+.aic-page .in-full .right .note { font-size: 15px; letter-spacing: -0.02em; }
+.aic-page .in-full .right .note a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.aic-page .in-full li .labels { margin-top: 12px; font-size: 14px; }
+
+/* A shorter opening for a smaller page: the heading, then the words beside it */
+.aic-page .opening.short { grid-template-columns: 1fr; min-height: min(480px, 60svh); }
+.aic-page .opening.short .say > div { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px 64px; align-items: end; }
+.aic-page .opening.short p { margin-top: 0; }
+.aic-page .opening.short p + p { margin-top: 12px; }
+.aic-page .opening p a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+/* Rules and terms: each heading with its text beside it */
+.aic-page .terms section { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 64px; padding: 32px 0; border-top: 1px solid #d5dae1; }
+.aic-page .terms :is(h2, h3) { font-size: 28px; }
+.aic-page .terms .body { display: grid; gap: 16px; max-width: 68ch; font-size: 17px; color: #3d4a58; }
+.aic-page .terms ul { display: grid; gap: 10px; padding-left: 20px; list-style: disc; }
+.aic-page .terms ol { display: grid; gap: 14px; padding-left: 24px; list-style: decimal; }
+.aic-page .terms li::marker { color: var(--gold); }
+.aic-page .terms strong { font-weight: 500; color: var(--ink); }
+/* Definitions inside a term: short entries, each with its meaning beside it */
+.aic-page .terms .entries { display: grid; }
+.aic-page .terms .entries > div { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 24px; padding: 14px 0; border-top: 1px solid #d5dae1; }
+.aic-page .terms .entries dt { font-weight: 500; color: var(--ink); }
+/* What a safeguard is today: running, promised, or missing */
+.aic-page .safeguards .head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.aic-page .safeguards .committed i { background: #a9b5c4; }
+.aic-page .safeguards .not-yet-in-place i { border: 1px dashed #5e6b7b; background: #fff; }
+.aic-page .safeguards .not-yet-in-place i::before { display: none; }
+.aic-page .terms a:not(.button) { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+@media (max-width: 1199px) {
+  .aic-page .tiers { grid-template-columns: 1fr 1fr; }
+  .aic-page .tiers li { gap: 48px; }
+}
+@media (max-width: 767px) {
+  .aic-page .numbers-in-brief { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .aic-page .numbers-in-brief div { padding: 20px; }
+  .aic-page .tiers, .aic-page .in-full { grid-template-columns: 1fr; }
+  .aic-page .in-full .right { position: static; }
+  .aic-page .in-full li { grid-template-columns: 56px 1fr; gap: 8px; padding: 20px 4px; }
+  .aic-page .opening.short { min-height: 0; }
+  .aic-page .opening.short .say > div, .aic-page .terms section { grid-template-columns: 1fr; }
+}
+
+/* A card saying why a list is empty */
+.aic-page .state { padding: 28px; }
+.aic-page .state :is(h2, h3) { font-size: 28px; }
+.aic-page .state p { max-width: 60ch; color: #3d4a58; }
+.aic-page .state :is(h2, h3) + p { margin-top: 12px; }
+
+/* On a phone, detail is folded away until it is tapped. The button covers its
+   whole row, so the row needs position: relative. */
+.aic-page .fold { display: none; }
+@media (max-width: 767px) {
+  .aic-page .fold { display: block; }
+  .aic-page .fold::before { content: ""; position: absolute; inset: 0; }
+  .aic-page .fold::after { content: "+"; display: block; width: 20px; text-align: center; font: 22px/1.1 var(--mono); }
+  .aic-page .fold[aria-expanded="true"]::after { content: "\2212"; }
+  .aic-page .terms section { gap: 0; padding: 0; }
+  .aic-page .terms section:last-child { border-bottom: 1px solid #d5dae1; }
+  .aic-page .terms .head { position: relative; display: grid; grid-template-columns: 1fr 20px; gap: 8px 16px; align-items: center; min-height: 64px; padding: 16px 0; }
+  .aic-page .terms .head .fold { grid-column: 2; grid-row: 1; }
+  .aic-page .terms :is(h2, h3) { font-size: 20px; }
+  .aic-page .terms .body { padding-bottom: 24px; font-size: 16px; }
+  .aic-page .terms .entries > div { grid-template-columns: 1fr; }
+  .aic-page .terms section:not(.open) .body { display: none; }
+}
+
+/* Forms */
+.aic-page .form { display: grid; gap: 24px; padding: 28px; }
+.aic-page .form label > span, .aic-page .form [role="group"] > span { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 500; }
+.aic-page .form small { font-size: inherit; font-weight: 400; color: #5e6b7b; }
+.aic-page .form :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; font-size: 16px; }
+.aic-page .form :is(input, select, textarea):focus { border-color: var(--ink); }
+.aic-page .form .buttons { margin-top: 0; }
+.aic-page .form .button { background: #fff; cursor: pointer; }
+.aic-page .form .button.solid { background: var(--ink); }
+.aic-page .form .button:disabled { opacity: 0.4; cursor: not-allowed; }
+.aic-page .form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.aic-page .form .problem { padding: 14px; border: 1px solid #e3b8b5; border-radius: 8px; background: #fff; color: #a8281f; }
+.aic-page .form .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.aic-page .form .send p { font-size: 14px; color: #5e6b7b; }
+
+@media (max-width: 767px) {
+  .aic-page .form { padding: 20px 16px; }
+  .aic-page .form .pair { grid-template-columns: 1fr; }
+}

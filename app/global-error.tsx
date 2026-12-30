@@ -18,29 +18,28 @@ export default function GlobalError({
           justifyContent: 'center',
           padding: '24px',
           textAlign: 'center',
-          backgroundColor: '#FAFAF8',
+          backgroundColor: '#000',
         }}>
-          <h2 style={{ fontSize: '2rem', fontWeight: 500, marginBottom: '16px', color: '#1A1A1A' }}>
-            Something went wrong.
+          <h2 style={{ fontSize: '2rem', fontWeight: 400, marginBottom: '16px', color: '#fff' }}>
+            Something went wrong
           </h2>
-          <p style={{ color: '#6B7280', marginBottom: '32px' }}>
+          <p style={{ color: 'rgba(255, 255, 255, 0.75)', marginBottom: '32px' }}>
             A critical error occurred. Please try refreshing the page.
           </p>
           <button
             onClick={reset}
             style={{
-              padding: '12px 32px',
-              backgroundColor: '#1A1A1A',
-              color: '#fff',
+              padding: '12px 16px',
+              backgroundColor: '#c9920a',
+              color: '#0a1628',
+              borderRadius: '8px',
               border: 'none',
               cursor: 'pointer',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
+              fontSize: '15px',
+              fontWeight: 500,
             }}
           >
-            Try Again
+            Try again
           </button>
         </div>
       </body>

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import RegulatoryMap, { type MapUpdate } from "@/app/components/RegulatoryMap";
 import { getPolicyUpdates } from "@/lib/notion";
-import { countriesForJurisdictions } from "@/app/data/regulatory-data";
+import Row from "@/app/components/Row";
+import Tag from "@/app/components/Tag";
+import "@/app/components/page.css";
+import { allJurisdictions, countriesForJurisdictions } from "@/app/data/regulatory-data";
 
 // Metadata lives in ./layout.tsx alongside every other route's.
 
@@ -32,77 +35,62 @@ export default async function RegulatoryMapPage() {
   }
 
   return (
-    <div className="bg-aic-paper min-h-screen font-sans">
-      {/* Hero */}
-      <section className="bg-aic-navy text-white py-24 relative overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-8 relative z-10">
-          <h1
-            className="text-4xl md:text-6xl mb-6 leading-[1.05] tracking-[-0.03em] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
-          >
-            Where AI regulation stands, by country
-          </h1>
-          <p className="text-xl text-white/70 max-w-3xl leading-relaxed">
-            Click a country to zoom in on its AI-relevant law, who administers it, and how every
-            framework AIC offers meets it: the ones you can track in the platform, the industry
-            frameworks, and the AIC standard. Jurisdictions we haven&apos;t verified stay grey, on
-            purpose. We would rather leave a gap visible than guess.
-          </p>
-        </div>
-      </section>
-
-      {/* Map */}
+    <div className="aic-page inner">
       {/* Starts the world fetch with the document rather than after hydration.
           It is the largest thing this page needs and nothing can be drawn
-          without it, so waiting for React to boot before even asking for it
-          was the difference between a map and a "Loading map…". */}
-      <link
-        rel="preload"
-        href="/data/world-map.json"
-        as="fetch"
-        crossOrigin="anonymous"
-      />
+          without it. */}
+      <link rel="preload" href="/data/world-map.json" as="fetch" crossOrigin="anonymous" />
 
-      <section className="py-16 md:py-20">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-8">
-          {/* Draft-one notice. First public version; the map's own honesty
-              posture only works if the version it is at is stated up front,
-              not discovered. */}
-          <div className="mb-8 border border-[#dde2e8] bg-white rounded-xl p-5 md:p-6">
-            <h2 className="text-[15px] font-semibold text-[#0f1f3d] mb-1.5">Draft one, the first published version</h2>
-            <p className="text-sm text-[#0f1f3d] leading-[1.7] max-w-3xl">
-              This is the first public release of the regulatory map, and it
-              will change. Coverage is partial on purpose — 28 jurisdictions,
-              each carrying its own verification date, and most of them not yet
-              mapped to obligation level, which each page says plainly rather
-              than papering over. Treat it as orientation, not legal advice, and
-              read the primary sources before relying on any of it.{" "}
-              <Link href="/contact" className="text-[#8a6114] underline-offset-2 hover:underline font-semibold">
-                Tell us what is wrong or missing
-              </Link>{" "}
-              and it goes into the next draft.
-            </p>
+      <section className="opening short">
+        <div className="say">
+          <Tag>Regulatory map</Tag>
+          <div>
+            <h1>Where AI regulation stands, by country</h1>
+            <div>
+              <p>
+                Pick a country to see its AI law, who administers it and how every AIC framework meets
+                it. {allJurisdictions().length} are mapped so far. The rest stay grey on purpose: we would
+                rather leave a gap visible than guess.
+              </p>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <div className="paper">
+        <div className="block">
           <RegulatoryMap updatesByCountry={updatesByCountry} />
         </div>
-      </section>
 
-      {/* Disclaimer strip */}
-      <section className="py-16 bg-white border-t border-[#e5e7eb]">
-        <div className="max-w-4xl mx-auto px-5 md:px-8">
-          <h2 className="text-lg font-semibold text-[#0f1f3d] mb-3">
-            How to use this map
-          </h2>
-          <p className="text-[#6b7280] leading-relaxed">
-            This map is a general orientation guide, built and maintained by AIC from public
-            regulatory sources. It is not legal advice, and coverage is intentionally partial —
-            we add a jurisdiction once we have a verified reference point for it, rather than
-            estimate one. The downloadable summaries are draft documents: a starting point for your
-            own review, not a certificate of compliance. If you spot something out of date, or want
-            us to prioritise a jurisdiction, get in touch.
-          </p>
-        </div>
-      </section>
+        <section className="block" aria-labelledby="use-title">
+          <div className="intro">
+            <h2 id="use-title">How to use this map</h2>
+            <p>A general orientation guide built and maintained by AIC from public regulatory sources. It is not legal advice.</p>
+          </div>
+          <div className="terms">
+            <Row level={3} title="Draft one, the first published version">
+              <p>
+                This is the first public release, and it will change. Read the primary sources before
+                relying on any of it. <Link href="/contact">Tell us what is wrong or missing</Link> and it
+                goes into the next draft.
+              </p>
+            </Row>
+            <Row level={3} title="What is covered">
+              <p>
+                {allJurisdictions().length} jurisdictions, each carrying its own verification date. Most are
+                not yet mapped to obligation level, and each page says so plainly. We add a jurisdiction
+                once we have a verified reference point for it, rather than estimate one.
+              </p>
+            </Row>
+            <Row level={3} title="The downloadable summaries">
+              <p>
+                These are draft documents: a starting point for your own review, not a certificate of
+                compliance.
+              </p>
+            </Row>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

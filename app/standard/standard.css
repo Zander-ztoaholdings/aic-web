@@ -1,0 +1,55 @@
+/* The standard's own parts: the map of requirements and the reading panel. The
+   rest of the page is components/page.css. */
+
+.standard :is(.cell, .legend, .labels) i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.standard :is(.legend, .labels) b { flex: none; width: 20px; height: 14px; border-width: 1px; border-radius: 4px; }
+.standard :is(.legend, .labels) b:not(.tier-D) { border-style: solid; }
+.standard :is(.legend, .labels) { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: #4d5a6a; }
+.standard :is(.legend, .labels) span { display: inline-flex; align-items: center; gap: 8px; }
+.standard .button { cursor: pointer; }
+.standard .button small { margin-left: 8px; font-size: 13px; opacity: 0.7; }
+
+.standard .map-and-panel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; align-items: start; }
+.standard .map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.standard .column-name { display: block; width: 100%; margin-bottom: 14px; padding: 4px; text-align: left; font-size: 17px; line-height: 1.3; font-weight: 400; cursor: pointer; }
+.standard .column-name:hover { text-decoration: underline; text-underline-offset: 4px; }
+.standard .column-name small { display: block; font: 12px/1.6 var(--mono); letter-spacing: 0; color: #5e6b7b; }
+.standard .map ul { display: grid; gap: 6px; }
+.standard .cell { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 14px; border-width: 1px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; }
+.standard .cell:not(.tier-D) { border-style: solid; }
+.standard .cell.off { opacity: 0.22; }
+.standard .cell:hover { box-shadow: 0 0 0 2px var(--ink); }
+.standard .cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--card), 0 0 0 5px var(--gold); }
+.standard .short { display: none; }
+.standard .legend { margin: 28px 4px 4px; }
+
+.standard .panel-place { position: sticky; top: calc(var(--nav-height) + 8px); }
+.standard .reading { padding: 20px; border-radius: 16px; background: var(--navy); color: #fff; }
+.standard .reading .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
+.standard .reading .tag i { background: var(--gold); }
+.standard .reading .text { margin: 48px 0 16px; font-size: 24px; line-height: 1.3; letter-spacing: -0.025em; }
+.standard .reading .soft { font-size: 15px; color: rgba(255, 255, 255, 0.75); }
+.standard .reading dl { display: grid; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.standard .reading dt { font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.standard .reading dd { margin-top: 5px; }
+.standard .reading .numbers { display: flex; gap: 6px; }
+.standard .reading .numbers span { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.5); }
+.standard .reading .numbers .yes { background: #fff; border-color: #fff; color: var(--ink); }
+.standard .reading .no { margin-top: 16px; color: #e9b949; }
+
+.standard .notes h2 { font-size: 21px; }
+.standard .notes p { margin-top: 12px; font-size: 15px; color: #3d4a58; }
+.standard .notes a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+
+@media (max-width: 1199px) {
+  .standard .map-and-panel { grid-template-columns: 1fr; }
+  .standard .panel-place { position: static; }
+}
+@media (max-width: 767px) {
+  .standard .map-and-panel > .card { padding: 12px 10px 16px; }
+  .standard .map { gap: 5px; }
+  .standard .column-name { font-size: 13px; padding: 4px 1px; }
+  .standard .cell { height: 44px; padding: 0 9px; }
+  .standard .long { display: none; }
+  .standard .short { display: inline; }
+}
