@@ -1,0 +1,12 @@
+/* The glossary's own parts. The rest is components/page.css. */
+.glossary .opening .tag a:hover { text-decoration: underline; }
+.glossary .letters { display: flex; flex-wrap: wrap; gap: 6px; }
+.glossary .letters .button { justify-content: center; width: 44px; padding: 0; }
+.glossary .letter { margin-top: 64px; }
+.glossary .letter > h2 { margin-bottom: 20px; color: #8a6114; }
+.glossary .also { font-size: 15px; color: #5e6b7b; }
+
+@media (max-width: 767px) {
+  .glossary .letter { margin-top: 40px; }
+  .glossary .letter > h2 { margin-bottom: 8px; }
+}

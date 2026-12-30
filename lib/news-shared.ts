@@ -1,6 +1,8 @@
 /** The parts of lib/news that are safe in a client component: types and
  *  formatting, no CMS client. */
 
+import { shortDate } from "./dates";
+
 export type NewsKind = "article" | "policy";
 
 export interface NewsItem {
@@ -40,12 +42,12 @@ export function relatedNews(all: NewsItem[], current: { kind: NewsKind; slug: st
   return [...others].sort((a, b) => score(b) - score(a) || (b.date || "").localeCompare(a.date || "")).slice(0, n);
 }
 
-/** "7 October 2026". Dates in the CMS are ISO days. */
+/** "7 Oct 2026". Dates in the CMS are ISO days. */
 export function formatDate(iso: string): string {
   if (!iso) return "";
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Johannesburg" });
+  return shortDate(d);
 }
 
 /** Minutes to read, at 230 words a minute, never less than one. */
