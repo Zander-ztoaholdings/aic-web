@@ -13,7 +13,6 @@ export const metadata: Metadata = pageMetadata({
   cardKicker: "Integrations",
 });
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 const HOW = [
   { icon: Eye, title: "Read-only, always", text: "AIC cannot change your code, your settings or your models. Where a provider allows it, you run the exporter and AIC never holds your key." },
@@ -48,7 +47,7 @@ export default function IntegrationsPage() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-3xl">
             <p className="text-sm text-white/60 mb-4"><Link href="/platform" className="hover:text-white">The platform</Link> / Integrations</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={serif}>Evidence from the systems you already run</h1>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">Evidence from the systems you already run</h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">
               Connect your code, cloud, identity, HR and AI providers. AIC reads them with read-only access, checks them every night and records what changed, so your evidence stays current without questionnaires.
             </p>
@@ -70,13 +69,13 @@ export default function IntegrationsPage() {
           {HOW.map(({ icon: Icon, title, text }) => (
             <li key={title}>
               <Icon className="h-6 w-6 text-[#a8772a]" aria-hidden="true" />
-              <h2 className="mt-3 text-lg font-bold">{title}</h2>
+              <h2 className="mt-3 text-lg font-medium">{title}</h2>
               <p className="mt-2 text-[15.5px] leading-relaxed text-[#3d4a58]">{text}</p>
             </li>
           ))}
         </ul>
 
-        <h2 className="mt-14 text-2xl md:text-[1.9rem] font-bold" style={serif}>Core connections</h2>
+        <h2 className="mt-14 text-2xl md:text-[1.9rem]">Core connections</h2>
         <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-[#5e6b7b]">The connections the platform was built around, running for clients today.</p>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {live.map((i) => (
@@ -84,7 +83,7 @@ export default function IntegrationsPage() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <IntegrationLogo name={i.name} />
-                  <h3 className="text-lg font-bold">{i.name}</h3>
+                  <h3 className="text-lg font-medium">{i.name}</h3>
                 </div>
                 <span className="rounded-full bg-[#2e7a57]/10 px-2.5 py-1 text-[12.5px] font-medium text-[#22603f]">Live</span>
               </div>
@@ -94,7 +93,7 @@ export default function IntegrationsPage() {
         </ul>
 
         <div id="library" className="scroll-mt-24">
-          <h2 className="mt-14 text-2xl md:text-[1.9rem] font-bold" style={serif}>All integrations</h2>
+          <h2 className="mt-14 text-2xl md:text-[1.9rem]">All integrations</h2>
           <p className="mt-3 mb-6 max-w-3xl text-[16px] leading-relaxed text-[#5e6b7b]">
             Connectors marked &ldquo;built&rdquo; are written and tested against each provider&apos;s published interface. We list them separately until each has run against a real client account, and move them to live when it has.
           </p>
@@ -103,18 +102,18 @@ export default function IntegrationsPage() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           <Link href="/platform/decision-log" className="rounded-xl border border-[#dde2e8] bg-white p-6 hover:border-[#a8772a] transition-colors">
-            <h3 className="text-lg font-bold">Your own systems, through the API</h3>
+            <h3 className="text-lg font-medium">Your own systems, through the API</h3>
             <p className="mt-2 text-[15.5px] leading-relaxed text-[#5e6b7b]">Any system that makes a decision can record it in your decision log, and hold it for a person to review.</p>
           </Link>
           <Link href="/platform/api-and-mcp" className="rounded-xl border border-[#dde2e8] bg-white p-6 hover:border-[#a8772a] transition-colors">
-            <h3 className="text-lg font-bold">Your own tools, reading AIC</h3>
+            <h3 className="text-lg font-medium">Your own tools, reading AIC</h3>
             <p className="mt-2 text-[15.5px] leading-relaxed text-[#5e6b7b]">A read-only API and MCP server for your dashboards and AI assistants.</p>
           </Link>
         </div>
 
         <div className="mt-10 rounded-xl bg-[#0e1b2c] px-6 py-8 text-white md:flex md:items-center md:justify-between md:px-10">
           <div>
-            <h2 className="text-xl font-bold" style={serif}>Need a system that is not here?</h2>
+            <h2 className="text-xl">Need a system that is not here?</h2>
             <p className="mt-2 text-[15.5px] text-white/75">Tell us which. Requests from clients decide what we build next.</p>
           </div>
           <Link href="/contact?topic=platform" className="mt-5 inline-flex items-center rounded-full bg-[#c9920a] px-6 py-3 text-[15px] font-semibold text-white hover:bg-[#b5830a] transition-colors md:mt-0">

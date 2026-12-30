@@ -42,7 +42,6 @@ const PEOPLE = [
   },
 ];
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 /** How AIC itself is held to account, each with where to check it. */
 const CHECKS = [
@@ -68,7 +67,7 @@ export default function AboutPage() {
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 pt-14 md:pt-24 pb-16 md:pb-24 text-center">
           <p className="text-sm text-[#5e6b7b]">About AIC</p>
-          <h1 className="mt-4 mx-auto max-w-3xl text-[2.3rem] md:text-[3.6rem] font-bold leading-[1.05] tracking-[-0.03em] text-balance" style={serif}>
+          <h1 className="mt-4 mx-auto max-w-3xl text-[2.3rem] md:text-[3.6rem] leading-[1.05] text-balance">
             Someone should answer for the decision
           </h1>
           <p className="mt-6 mx-auto max-w-2xl text-[17px] md:text-lg text-[#3d4a58] leading-[1.7] text-balance">
@@ -79,7 +78,7 @@ export default function AboutPage() {
 
       <section>
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-          <h2 className="text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em]" style={serif}>Why AIC exists</h2>
+          <h2 className="text-[1.75rem] md:text-[2.4rem] leading-[1.12]">Why AIC exists</h2>
           <div className="text-[#2b3a4d] text-[17px] leading-[1.8] max-w-[64ch] space-y-5">
             <p>
               More and more of the decisions that shape people&apos;s lives, who gets credit, a job, a claim paid, are made or shaped by systems nobody in the organisation can fully explain. South African law already says a person may not be subject to a decision based solely on automated processing without safeguards, and that they may ask how it was reached. Very few organisations can show who answers for those decisions.
@@ -94,7 +93,7 @@ export default function AboutPage() {
       {/* The founders, large, with what each of them answers for: AIC keeps to its own standard. */}
       <section className="bg-[#0a1628] text-white" aria-labelledby="founders">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 id="founders" className="text-center text-[1.75rem] md:text-[2.6rem] font-bold leading-[1.1] tracking-[-0.02em]" style={serif}>The founders</h2>
+          <h2 id="founders" className="text-center text-[1.75rem] md:text-[2.6rem] leading-[1.1]">The founders</h2>
           <p className="mt-4 mx-auto max-w-xl text-center text-white/65 leading-[1.7]">We ask every organisation to name who answers for what. So here is who answers for what at AIC.</p>
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
             {PEOPLE.map((p) => (
@@ -107,13 +106,13 @@ export default function AboutPage() {
                     {p.photo ? (
                       <Image src={p.photo} alt={`Portrait of ${p.name}`} fill quality={90} sizes="168px" className="object-cover" />
                     ) : (
-                      <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-4xl font-bold text-[#5e6b7b]" style={serif}>
+                      <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-4xl text-[#5e6b7b]">
                         {p.name.split(" ").map((w) => w[0]).filter((c) => c === c.toUpperCase()).join("")}
                       </div>
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-[1.45rem] sm:text-[1.6rem] font-bold leading-tight" style={serif}>{p.name}</h3>
+                    <h3 className="text-[1.45rem] sm:text-[1.6rem] leading-tight">{p.name}</h3>
                     <p className="mt-1.5 text-[15px] text-[#e0b85c]">{p.role}</p>
                   </div>
                 </div>
@@ -137,13 +136,13 @@ export default function AboutPage() {
 
       <section>
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 className="text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em] max-w-2xl" style={serif}>How AIC is held to account</h2>
+          <h2 className="text-[1.75rem] md:text-[2.4rem] leading-[1.12] max-w-2xl">How AIC is held to account</h2>
           <p className="mt-4 max-w-2xl text-[17px] leading-[1.7] text-[#3d4a58]">A certification body that asks to be trusted has already lost the argument. These are the things you can check about us without speaking to us.</p>
           <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {CHECKS.map((c) => (
               <li key={c.title}>
                 <Link href={c.href} className="group flex h-full flex-col rounded-2xl border border-[#dde2e8] bg-white p-6 md:p-7 hover:border-[#a8772a] hover:shadow-[0_20px_40px_-28px_rgba(10,22,40,0.4)] transition-all">
-                  <h3 className="text-[19px] font-bold" style={serif}>{c.title}</h3>
+                  <h3 className="text-[19px] font-medium">{c.title}</h3>
                   <p className="mt-2 text-[15.5px] leading-[1.65] text-[#3d4a58]">{c.text}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#8a6114]">
                     {c.label} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

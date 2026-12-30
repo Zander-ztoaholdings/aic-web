@@ -15,7 +15,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return s ? pageMetadata({ path: `/solutions/${slug}`, title: s.seoTitle, description: s.description, cardTitle: s.h1, cardKicker: s.name }) : {};
 }
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 /**
  * One page per industry: the product doing the industry's work, who it is
@@ -55,7 +54,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               </span>
             </p>
           )}
-          <h1 className="mt-5 mx-auto max-w-4xl text-center text-[2.1rem] md:text-[3.2rem] font-bold leading-[1.07] tracking-[-0.03em] text-balance" style={serif}>{s.h1}</h1>
+          <h1 className="mt-5 mx-auto max-w-4xl text-center text-[2.1rem] md:text-[3.2rem] leading-[1.07] text-balance">{s.h1}</h1>
           <p className="mt-5 mx-auto max-w-2xl text-center text-[17px] md:text-lg text-[#3d4a58] leading-[1.65] text-balance">{s.lede}</p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href={s.cta.href} className="group inline-flex items-center gap-3 rounded-full bg-[#0e1b2c] pl-6 pr-2 py-2 text-[15px] font-semibold text-white hover:bg-[#1c2f47] transition-colors">
@@ -85,12 +84,12 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       {/* Where AI decides */}
       <section>
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 className="text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em] max-w-2xl" style={serif}>Where AI decides, and what goes wrong</h2>
+          <h2 className="text-[1.75rem] md:text-[2.4rem] leading-[1.12] max-w-2xl">Where AI decides, and what goes wrong</h2>
           <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {s.decisions.map((d) => (
               <li key={d.title} className="rounded-2xl border border-[#dde2e8] bg-white p-6 md:p-7">
                 <p className="text-[13px] text-[#5e6b7b]">Decides about: <span className="font-semibold text-[#0e1b2c]">{d.affects}</span></p>
-                <h3 className="mt-2 text-[19px] font-bold leading-snug" style={serif}>{d.title}</h3>
+                <h3 className="mt-2 text-[19px] font-medium leading-snug">{d.title}</h3>
                 <p className="mt-3 border-l-[3px] border-[#b45309]/60 pl-3 text-[15.5px] leading-[1.65] text-[#3d4a58]">{d.risk}</p>
               </li>
             ))}
@@ -102,7 +101,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 self-start">
-            <h2 className="text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em]" style={serif}>{s.scenario.title}</h2>
+            <h2 className="text-[1.75rem] md:text-[2.4rem] leading-[1.12]">{s.scenario.title}</h2>
             <p className="mt-4 text-[17px] leading-[1.7] text-[#3d4a58]">{s.scenario.intro}</p>
           </div>
           <ol className="relative">
@@ -111,7 +110,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               <li key={st.title} className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-5 pb-10 last:pb-0">
                 <span className={`relative z-10 grid h-10 w-10 place-items-center rounded-full text-[15px] font-bold ${i === s.scenario.steps.length - 1 ? "bg-[#0e1b2c] text-white" : "bg-white border border-[#c9ced6] text-[#8a6114]"}`}>{i + 1}</span>
                 <div className="pt-1.5">
-                  <h3 className="text-[18px] font-bold">{st.title}</h3>
+                  <h3 className="text-[18px] font-medium">{st.title}</h3>
                   <p className="mt-2 text-[16px] leading-[1.7] text-[#3d4a58] max-w-[60ch]">{st.text}</p>
                 </div>
               </li>
@@ -123,12 +122,12 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       {/* Rules */}
       <section>
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 className="text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em]" style={serif}>Rules that already apply</h2>
+          <h2 className="text-[1.75rem] md:text-[2.4rem] leading-[1.12]">Rules that already apply</h2>
           <p className="mt-3 text-[15px] text-[#5e6b7b]">A summary, not legal advice about your organisation.</p>
           <div className="mt-10 divide-y divide-[#dde2e8] border-y border-[#dde2e8]">
             {s.rules.map((r) => (
               <div key={r.name} className="grid grid-cols-1 gap-3 py-7 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
-                <h3 className="text-[18px] font-bold leading-snug" style={serif}>{r.name}</h3>
+                <h3 className="text-[18px] font-medium leading-snug">{r.name}</h3>
                 <p className="text-[16px] leading-[1.7] text-[#2b3a4d]">
                   {r.text}
                   {r.href && <> <Link href={r.href} className="font-semibold text-[#8a6114] underline underline-offset-2">Read the guide</Link></>}
@@ -146,12 +145,12 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       {/* Platform */}
       <section className="bg-[#0a1628] text-white">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24">
-          <h2 className="text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] tracking-[-0.02em]" style={serif}>What the platform gives you</h2>
+          <h2 className="text-[1.75rem] md:text-[2.4rem] leading-[1.12]">What the platform gives you</h2>
           <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
             {s.platform.map((p) => (
               <li key={p.title}>
                 <Link href={p.href} className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-[#c9920a]/60 transition-colors">
-                  <h3 className="text-[18px] font-semibold">{p.title}</h3>
+                  <h3 className="text-[18px] font-medium">{p.title}</h3>
                   <p className="mt-2 text-[15.5px] leading-[1.65] text-white/70">{p.text}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#e0b85c]">
                     How it works <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -163,7 +162,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           {s.extra && (
             <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-white p-6 md:p-8 text-[#0e1b2c] md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
-                <h3 className="text-[1.25rem] font-bold" style={serif}>{s.extra.title}</h3>
+                <h3 className="text-[1.25rem]">{s.extra.title}</h3>
                 <p className="mt-2 text-[15.5px] leading-[1.65] text-[#3d4a58]">{s.extra.text}</p>
               </div>
               <Link href={s.extra.href} className="shrink-0 inline-flex items-center gap-2 rounded-full border border-[#c9ced6] px-5 py-2.5 text-[14.5px] font-semibold hover:border-[#0e1b2c] transition-colors">
@@ -177,7 +176,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       {/* Questions */}
       <section>
         <div className="max-w-[880px] mx-auto px-5 md:px-8 py-16 md:py-20">
-          <h2 className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15] text-center" style={serif}>Questions</h2>
+          <h2 className="text-[1.6rem] md:text-[2rem] leading-[1.15] text-center">Questions</h2>
           <div className="mt-8 divide-y divide-[#dde2e8] border-y border-[#dde2e8]">
             {s.faqs.map((f) => (
               <details key={f.q} className="group py-5">
@@ -195,7 +194,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
       {/* Other industries */}
       <section className="border-t border-[#eef1f5] bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 md:py-16">
-          <h2 className="text-[1.4rem] font-bold" style={serif}>Other industries</h2>
+          <h2 className="text-[1.4rem]">Other industries</h2>
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {others.map((o) => (
               <li key={o.slug}>

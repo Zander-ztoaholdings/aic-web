@@ -107,7 +107,7 @@ export default function EditorialArticle({
           </nav>
           <div className="max-w-3xl mt-6">
             <p className="text-sm text-[#e0b85a]">{topic}</p>
-            <h1 className="mt-3 text-[2rem] md:text-[3rem] font-bold leading-[1.08] tracking-[-0.02em]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h1 className="mt-3 text-[2rem] md:text-[3rem] leading-[1.08]">
               {title}
             </h1>
             {summary && <p className="text-lg text-white/75 leading-[1.7] mt-5">{summary}</p>}
@@ -152,7 +152,7 @@ export default function EditorialArticle({
           )}
 
           <section className="mt-12 rounded-xl bg-aic-navy text-white p-7 md:p-9">
-            <h2 className="text-xl md:text-2xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>See where your organisation stands</h2>
+            <h2 className="text-xl md:text-2xl">See where your organisation stands</h2>
             <p className="text-white/75 mt-3 leading-relaxed">
               AIC Aware is a free self-assessment against the AIC standard. It takes about ten minutes
               and shows which decisions still lack a named, accountable person.
@@ -167,7 +167,7 @@ export default function EditorialArticle({
         <aside className="space-y-8 lg:sticky lg:top-28 self-start">
           {toc.length >= 2 && (
             <nav aria-label="On this page">
-              <h2 className="text-sm font-semibold text-[#0e1b2c]">On this page</h2>
+              <h2 className="text-sm font-medium text-[#0e1b2c]">On this page</h2>
               <ol className="mt-3 space-y-2 text-sm">
                 {toc.map((h) => (
                   <li key={h.id}><a href={`#${h.id}`} className="text-[#5e6b7b] hover:text-[#0e1b2c]">{h.text}</a></li>
@@ -177,7 +177,7 @@ export default function EditorialArticle({
           )}
           {related.length > 0 && (
             <nav aria-label="Related reading">
-              <h2 className="text-sm font-semibold text-[#0e1b2c]">Related reading</h2>
+              <h2 className="text-sm font-medium text-[#0e1b2c]">Related reading</h2>
               <ul className="mt-3 space-y-4">
                 {related.map((r) => (
                   <li key={r.href}>

@@ -162,7 +162,7 @@ export default function GovernanceHubClient({
             <BookOpen className="w-4 h-4 text-[#c9920a]" />
             <span className="text-[#c9920a] text-sm uppercase tracking-widest">Governance Hub</span>
           </div>
-          <h1 className="text-5xl text-white mb-4" style={{ fontFamily: "'Merriweather', serif", fontWeight: 700 }}>
+          <h1 className="text-5xl text-white mb-4">
             The Declaration of<br />
             <span className="text-[#c9920a]">Algorithmic Rights</span>
           </h1>
@@ -194,7 +194,7 @@ export default function GovernanceHubClient({
           <div className="flex flex-col lg:flex-row gap-12 items-start">
             <div className="lg:w-1/3 lg:sticky lg:top-24">
               <span className="text-[#c9920a] text-sm uppercase tracking-widest">Universal Standard</span>
-              <h2 className="text-3xl text-[#0f1f3d] mt-2 mb-4" style={{ fontFamily: "'Merriweather', serif" }}>
+              <h2 className="text-3xl text-[#0f1f3d] mt-2 mb-4">
                 Declaration of Algorithmic Rights
               </h2>
               <p className="text-[#0f1f3d] text-sm leading-relaxed mb-6 font-medium">
@@ -279,7 +279,7 @@ export default function GovernanceHubClient({
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="mb-10">
             <span className="text-[#c9920a] text-sm uppercase tracking-widest">Global Overview</span>
-            <h2 className="text-3xl text-[#0f1f3d] mt-2 mb-2" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h2 className="text-3xl text-[#0f1f3d] mt-2 mb-2">
               AI Regulatory Map
             </h2>
             <p className="text-[#6b7280] text-sm max-w-2xl">
@@ -316,7 +316,7 @@ export default function GovernanceHubClient({
           <div className="flex items-center justify-between mb-10">
             <div>
               <span className="text-[#c9920a] text-sm uppercase tracking-widest">Intelligence</span>
-              <h2 className="text-3xl text-[#0f1f3d] mt-2" style={{ fontFamily: "'Merriweather', serif" }}>
+              <h2 className="text-3xl text-[#0f1f3d] mt-2">
                 Policy Updates
               </h2>
             </div>
@@ -368,7 +368,7 @@ export default function GovernanceHubClient({
                   </span>
                   <span className="text-xs text-[#6b7280]/60">{update.date}</span>
                 </div>
-                <h3 className="text-[#0f1f3d] font-semibold mb-2 leading-snug">{update.title}</h3>
+                <h3 className="text-[#0f1f3d] mb-2 leading-snug">{update.title}</h3>
                 <p className="text-[#6b7280] text-sm leading-relaxed mb-4">{update.summary}</p>
                 {/* Without this the body written for each update was
                     unreachable: the card showed the summary and stopped. */}

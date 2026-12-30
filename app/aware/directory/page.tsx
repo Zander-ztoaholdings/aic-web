@@ -41,8 +41,7 @@ export default async function AwareDirectoryPage() {
             </span>
           </div>
           <h1
-            className="text-4xl md:text-5xl mb-6 leading-[1.1] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-4xl md:text-5xl mb-6 leading-[1.1]"
           >
             Organisations that have declared
           </h1>

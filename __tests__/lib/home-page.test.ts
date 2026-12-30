@@ -5,7 +5,8 @@ import { PLATFORM_AREAS, TRACKED_FRAMEWORKS } from '@/app/data/platform-data';
 
 const root = path.resolve(__dirname, '../..');
 const sections = readFileSync(path.join(root, 'app/components/home/HomeSections.tsx'), 'utf8');
-const nav = readFileSync(path.join(root, 'app/components/home/HomeNav.tsx'), 'utf8');
+const nav = readFileSync(path.join(root, 'app/components/SiteNav.tsx'), 'utf8');
+const layout = readFileSync(path.join(root, 'app/components/ClientLayout.tsx'), 'utf8');
 
 describe('home page below the stack', () => {
   it('has a picture for every platform area', () => {
@@ -21,8 +22,9 @@ describe('home page below the stack', () => {
     expect(TRACKED_FRAMEWORKS).toHaveLength(20);
   });
 
-  it('takes its menu from the one the rest of the site uses, with a way to log in', () => {
-    expect(nav).toMatch(/navGroups.*from "\.\.\/Navbar"/);
+  it('shares one menu with every other page, with a way to log in', () => {
+    expect(layout.match(/<SiteNav \/>/g)).toHaveLength(2);
+    expect(nav).toMatch(/navGroups.*from "@\/app\/data\/navigation"/);
     expect(nav).toContain('href="/login"');
   });
 });

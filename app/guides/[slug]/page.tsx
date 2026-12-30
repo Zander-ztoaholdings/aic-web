@@ -97,7 +97,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </ol>
           </nav>
           <div className="max-w-3xl mt-6">
-            <h1 className="text-[2rem] md:text-[3rem] font-bold leading-[1.08] tracking-[-0.02em]" style={{ fontFamily: "'Merriweather', serif" }}>{g.title}</h1>
+            <h1 className="text-[2rem] md:text-[3rem] leading-[1.08]">{g.title}</h1>
             <p className="mt-6 text-sm text-white/65">
               <Link href="/about" className="text-white hover:underline">Zander Wilken</Link>, AIC. Checked against its sources on{" "}
               <time dateTime={g.updated}>{formatDate(g.updated)}</time>, {g.readMinutes} minute read
@@ -109,7 +109,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-10 md:py-14 grid lg:grid-cols-[minmax(0,1fr)_17rem] gap-10 lg:gap-14">
         <article className="min-w-0 max-w-[70ch]">
           <section id="answer" aria-label="The short answer" className="rounded-xl border border-[#dde2e8] bg-white p-6 md:p-7">
-            <h2 className="text-base font-semibold text-[#8a6114]">{g.question}</h2>
+            <h2 className="text-base font-medium text-[#8a6114]">{g.question}</h2>
             <p className="mt-2 text-[18px] leading-[1.7] text-[#0e1b2c]">{g.answer}</p>
           </section>
 
@@ -119,7 +119,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           {g.faq.length > 0 && (
             <section className="mt-12" aria-labelledby="faq">
-              <h2 id="faq" className="text-2xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Questions people also ask</h2>
+              <h2 id="faq" className="text-2xl">Questions people also ask</h2>
               <div className="mt-5 divide-y divide-[#dde2e8] border-y border-[#dde2e8]">
                 {g.faq.map((f) => (
                   <details key={f.q} className="group py-4">
@@ -134,7 +134,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           )}
 
           <section className="mt-12" aria-labelledby="sources">
-            <h2 id="sources" className="text-xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Sources</h2>
+            <h2 id="sources" className="text-xl">Sources</h2>
             <ol className="mt-4 list-decimal pl-5 space-y-2 text-[15px] text-[#2b3a4d]">
               {g.sources.map((s) => (
                 <li key={s.url}><a href={s.url} target="_blank" rel="noopener" className="text-[#8a6114] underline underline-offset-2 break-words">{s.label}</a></li>
@@ -147,7 +147,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
 
           <section className="mt-12 rounded-xl bg-aic-navy text-white p-7 md:p-9">
-            <h2 className="text-xl md:text-2xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Check your own organisation</h2>
+            <h2 className="text-xl md:text-2xl">Check your own organisation</h2>
             <p className="text-white/75 mt-3 leading-relaxed">
               AIC Aware is a free self-assessment against the AIC standard. It takes about ten minutes and
               shows where accountability for automated decisions is missing.
@@ -162,7 +162,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <aside className="space-y-8 lg:sticky lg:top-28 self-start">
           {toc.length >= 2 && (
             <nav aria-label="On this page">
-              <h2 className="text-sm font-semibold">On this page</h2>
+              <h2 className="text-sm font-medium">On this page</h2>
               <ol className="mt-3 space-y-2 text-sm">
                 <li><a href="#answer" className="text-[#5e6b7b] hover:text-[#0e1b2c]">The short answer</a></li>
                 {toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="text-[#5e6b7b] hover:text-[#0e1b2c]">{h.text}</a></li>)}
@@ -173,7 +173,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           )}
           {related.length > 0 && (
             <nav aria-label="Related guides">
-              <h2 className="text-sm font-semibold">Related guides</h2>
+              <h2 className="text-sm font-medium">Related guides</h2>
               <ul className="mt-3 space-y-3">
                 {related.map((r) => (
                   <li key={r.slug}><Link href={`/guides/${r.slug}`} className="text-[15px] font-semibold leading-snug text-[#0e1b2c] hover:text-[#8a6114]">{r.title}</Link></li>

@@ -116,7 +116,7 @@ export default function CertificationPage() {
                 AIC Five-Division Framework
               </span>
             </div>
-            <h1 className="text-5xl md:text-7xl text-white mb-6" style={{ fontFamily: "'Merriweather', serif", fontWeight: 700 }}>
+            <h1 className="text-5xl md:text-7xl text-white mb-6">
               Accountability<br />
               <span className="text-[#c9920a]">Calibrated to AI</span>
             </h1>
@@ -239,10 +239,10 @@ export default function CertificationPage() {
                           <Icon className={`w-7 h-7 ${div.accentText}`} />
                         </div>
                         <div className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-1">Division {div.number}</div>
-                        <h3 className="text-2xl text-white font-bold mb-2">
+                        <h3 className="text-2xl text-white mb-2">
                           {div.name}
                         </h3>
-                        <p className={`text-sm font-medium italic mb-4 ${div.accentText}`}>
+                        <p className={`text-sm font-medium mb-4 ${div.accentText}`}>
                           &ldquo;{div.tagline}&rdquo;
                         </p>
                         <div className="p-4 rounded bg-white/5 border border-white/10">
@@ -278,7 +278,7 @@ export default function CertificationPage() {
                           {div.valueProp && (
                             <div className="flex-1 p-4 rounded bg-[#c9920a]/10 border border-[#c9920a]/20">
                               <div className="text-[10px] font-mono text-[#c9920a]/70 uppercase tracking-widest mb-2">Value Proposition</div>
-                              <p className="text-white/80 text-xs leading-relaxed italic">{div.valueProp}</p>
+                              <p className="text-white/80 text-xs leading-relaxed">{div.valueProp}</p>
                             </div>
                           )}
                         </div>
@@ -334,7 +334,7 @@ export default function CertificationPage() {
               >
                 <div className="bg-[#f0f4f8] border border-[#e5e7eb] rounded p-6 h-full hover:border-[#c9920a]/30 hover:shadow-md transition-all">
                   <div className="text-[#c9920a] text-2xl font-bold font-mono mb-4">{step.step}</div>
-                  <h3 className="text-[#0f1f3d] font-semibold mb-3 text-sm">{step.title}</h3>
+                  <h3 className="text-[#0f1f3d] font-medium mb-3 text-sm">{step.title}</h3>
                   <p className="text-[#6b7280] text-xs leading-relaxed">{step.desc}</p>
                 </div>
                 {i < journeySteps.length - 1 && (

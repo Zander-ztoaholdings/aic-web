@@ -37,4 +37,5 @@ See [app/README.md](../app/README.md) and [lib/README.md](../lib/README.md) for 
 - **IP addresses are never stored raw**: forms hash them with `CONTACT_IP_SALT`.
 - **Staging is never indexed** (`middleware.ts`, `AIC_ENV=staging`).
 - **Structured data is plain `<script>`** in the server HTML, so crawlers read it without JavaScript.
-- **Fonts** load from Google Fonts with a `<link>` in `app/layout.tsx`. Self-hosting them, as the platform now does, is a recommended follow-up: see the comment there.
+- **Fonts** are Host Grotesk and Geist Mono on every page, self-hosted in `app/fonts/` and set in `app/globals.css`, with the heading style beside them. Space Grotesk still loads from Google Fonts, only for the words inside the AIC logo.
+- **The menu** is one component on every page, `components/SiteNav.tsx`. Its pages are listed in `data/navigation.ts`, which the footer uses too.

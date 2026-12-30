@@ -11,7 +11,6 @@ export const metadata: Metadata = pageMetadata({
   cardKicker: "Solutions",
 });
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 /** Every industry page, with what AI decides there. */
 export default function SolutionsIndex() {
@@ -31,7 +30,7 @@ export default function SolutionsIndex() {
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-14 md:pb-16 text-center">
           <p className="text-sm text-[#5e6b7b]">Solutions</p>
-          <h1 className="mt-4 mx-auto max-w-3xl text-[2.2rem] md:text-[3.3rem] font-bold leading-[1.06] tracking-[-0.03em] text-balance" style={serif}>
+          <h1 className="mt-4 mx-auto max-w-3xl text-[2.2rem] md:text-[3.3rem] leading-[1.06] text-balance">
             Wherever AI decides, someone answers for it
           </h1>
           <p className="mt-5 mx-auto max-w-2xl text-[17px] md:text-lg text-[#3d4a58] leading-[1.65] text-balance">
@@ -50,7 +49,7 @@ export default function SolutionsIndex() {
                   ) : (
                     <span className="self-start rounded-full bg-[#e7f3ec] px-3 py-1 text-[12.5px] font-semibold text-[#2e7a57]">Open now</span>
                   )}
-                  <h2 className="mt-4 text-[1.4rem] font-bold" style={serif}>{s.name}</h2>
+                  <h2 className="mt-4 text-[1.4rem]">{s.name}</h2>
                   <p className="mt-2 text-[15.5px] leading-[1.65] text-[#3d4a58]">{s.lede}</p>
                   <ul className="mt-4 space-y-1.5 text-[14.5px] text-[#5e6b7b]">
                     {s.decisions.slice(0, 3).map((d) => <li key={d.title} className="border-l-2 border-[#a8772a]/50 pl-3">{d.title}</li>)}

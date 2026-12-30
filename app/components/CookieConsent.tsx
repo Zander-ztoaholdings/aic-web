@@ -165,7 +165,7 @@ export default function CookieConsent({ gaId }: { gaId?: string }) {
             className="fixed bottom-0 inset-x-0 z-[60] p-4 sm:p-6"
           >
             <div className="max-w-3xl mx-auto bg-white border border-[#e5e7eb] rounded-xl shadow-[0_16px_50px_-12px_rgba(10,22,40,0.28)] p-5 sm:p-6">
-              <h2 id="cookie-consent-title" className="text-base font-semibold text-[#0f1f3d] mb-2">
+              <h2 id="cookie-consent-title" className="text-base font-medium text-[#0f1f3d] mb-2">
                 {manage ? "Cookie settings" : "Cookies on this site"}
               </h2>
               {!manage ? (

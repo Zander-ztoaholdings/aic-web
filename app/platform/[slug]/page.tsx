@@ -36,7 +36,6 @@ const MENU: Record<string, number> = {
 /** "POPIA section 71: knowing which…" becomes "POPIA section 71". */
 const shortName = (a: string) => a.split(":")[0].trim();
 
-const serif = { fontFamily: "'Merriweather', serif" } as const;
 
 /**
  * One page per platform capability, laid out the way the best product pages
@@ -92,7 +91,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
             <span aria-hidden="true" className="mx-2">/</span>
             <span>{c.name}</span>
           </nav>
-          <h1 className="mt-5 mx-auto max-w-3xl text-center text-[2.25rem] md:text-[3.4rem] font-bold leading-[1.06] tracking-[-0.03em] text-balance" style={serif}>
+          <h1 className="mt-5 mx-auto max-w-3xl text-center text-[2.25rem] md:text-[3.4rem] leading-[1.06] text-balance">
             {c.name}
           </h1>
           <p className="mt-5 mx-auto max-w-2xl text-center text-[17px] md:text-lg text-[#3d4a58] leading-[1.65] text-balance">{c.lede}</p>
@@ -130,7 +129,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
         <section key={p.title} className="border-b border-[#eef1f5]">
           <div className={`max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-24 grid grid-cols-1 gap-10 lg:gap-16 items-center lg:grid-cols-2 [&>*]:min-w-0`}>
             <div className={i % 2 ? "lg:order-2" : ""}>
-              <h2 className="text-[1.75rem] md:text-[2.25rem] font-bold leading-[1.12] tracking-[-0.02em] text-balance" style={serif}>{p.title}</h2>
+              <h2 className="text-[1.75rem] md:text-[2.25rem] leading-[1.12] text-balance">{p.title}</h2>
               <p className="mt-4 text-[17px] leading-[1.7] text-[#3d4a58] max-w-[52ch]">{p.text}</p>
               <Link href="/contact?topic=platform" className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#c9ced6] px-5 py-2.5 text-[14.5px] font-semibold hover:border-[#0e1b2c] transition-colors">
                 See it in a walk-through <ArrowRight className="h-4 w-4 text-[#a8772a]" />
@@ -147,11 +146,11 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       {rest.length > 0 && (
         <section className="bg-[#0a1628] text-white">
           <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-20">
-            <h2 className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15]" style={serif}>And also</h2>
+            <h2 className="text-[1.6rem] md:text-[2rem] leading-[1.15]">And also</h2>
             <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {rest.map((p) => (
                 <li key={p.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <h3 className="text-[17px] font-semibold">{p.title}</h3>
+                  <h3 className="text-[17px] font-medium">{p.title}</h3>
                   <p className="mt-2 text-[15px] leading-[1.65] text-white/70">{p.text}</p>
                 </li>
               ))}
@@ -163,7 +162,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       {/* What it answers to, in full, and the line on certification. */}
       <section className="bg-[#f5f7f9]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-20 grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-8 lg:gap-16">
-          <h2 className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15]" style={serif}>What it answers to</h2>
+          <h2 className="text-[1.6rem] md:text-[2rem] leading-[1.15]">What it answers to</h2>
           <div>
             <ul className="space-y-3 text-[17px] leading-relaxed text-[#2b3a4d]">
               {c.answersTo.map((a) => <li key={a} className="border-l-[3px] border-[#a8772a] pl-4">{a}</li>)}
@@ -180,7 +179,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       {/* Questions */}
       <section>
         <div className="max-w-[880px] mx-auto px-5 md:px-8 py-16 md:py-20">
-          <h2 className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15] text-center" style={serif}>Questions</h2>
+          <h2 className="text-[1.6rem] md:text-[2rem] leading-[1.15] text-center">Questions</h2>
           <div className="mt-8 divide-y divide-[#dde2e8] border-y border-[#dde2e8]">
             {faqs.map((f) => (
               <details key={f.q} className="group py-5">
@@ -198,12 +197,12 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       {/* Works with */}
       <section className="border-t border-[#eef1f5]">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-20">
-          <h2 className="text-[1.6rem] md:text-[2rem] font-bold leading-[1.15] text-center" style={serif}>Works with</h2>
+          <h2 className="text-[1.6rem] md:text-[2rem] leading-[1.15] text-center">Works with</h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {c.related.map((r) => (
               <li key={r}>
                 <Link href={relatedHref(r)} className="group flex h-full flex-col rounded-2xl border border-[#dde2e8] bg-white p-6 hover:border-[#a8772a] hover:shadow-[0_20px_40px_-28px_rgba(10,22,40,0.4)] transition-all">
-                  <span className="text-[18px] font-bold" style={serif}>{relatedName(r)}</span>
+                  <span className="text-[18px] font-medium">{relatedName(r)}</span>
                   <span className="mt-2 text-[15px] leading-[1.6] text-[#5e6b7b]">{relatedLede(r)}</span>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#8a6114]">
                     Read more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -221,7 +220,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
       {/* Close */}
       <section className="bg-[#0a1628] text-white">
         <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-16 md:py-20 text-center">
-          <h2 className="mx-auto max-w-2xl text-[1.75rem] md:text-[2.4rem] font-bold leading-[1.12] text-balance" style={serif}>
+          <h2 className="mx-auto max-w-2xl text-[1.75rem] md:text-[2.4rem] leading-[1.12] text-balance">
             See your own AI estate on the record
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-white/70 leading-[1.7]">

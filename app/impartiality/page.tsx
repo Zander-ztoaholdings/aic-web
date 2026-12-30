@@ -84,7 +84,7 @@ export default function ImpartialityStatement() {
                 Governance Document
               </span>
             </div>
-            <h1 className="text-5xl mb-6 font-serif italic">Statement of Impartiality</h1>
+            <h1 className="text-5xl mb-6">Statement of Impartiality</h1>
             <p className="text-xl text-aic-paper/70 max-w-3xl leading-relaxed">
               A certification body that cannot say where its own safeguards stand has no business
               grading anyone else. Every mechanism below is marked with what it actually is today:
@@ -100,7 +100,7 @@ export default function ImpartialityStatement() {
           <div className="flex items-start gap-3">
             <AlertCircle className="w-5 h-5 text-[#c9920a] shrink-0 mt-1" />
             <div>
-              <h2 className="text-sm font-bold text-[#0f1f3d] mb-2 uppercase tracking-widest font-mono">
+              <h2 className="text-sm font-medium text-[#0f1f3d] mb-2 uppercase tracking-widest font-mono">
                 Where AIC stands today
               </h2>
               <p className="text-[#6b7280] leading-relaxed">
@@ -124,12 +124,12 @@ export default function ImpartialityStatement() {
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
           <div className="prose prose-aic prose-lg max-w-none">
-            <p className="text-[#6b7280]/60 mb-12 italic font-mono text-sm uppercase tracking-widest">
+            <p className="text-[#6b7280]/60 mb-12 font-mono text-sm uppercase tracking-widest">
               Version 2.0 — 7 September 2026 · Next scheduled review: December 2026
             </p>
 
             {/* 1. Commitment */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4">1. Our Commitment</h2>
+            <h2 className="text-aic-navy text-3xl mb-4">1. Our Commitment</h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
               AI Integrity Certification (Pty) Ltd (&ldquo;AIC&rdquo;) is committed to impartiality
               in all its certification activities. Impartiality means that AIC&apos;s certification
@@ -149,7 +149,7 @@ export default function ImpartialityStatement() {
               <div className="flex items-start gap-6">
                 <Scale className="w-8 h-8 text-aic-copper shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-aic-paper mb-3 font-serif text-xl">
+                  <h3 className="text-aic-paper mb-3 text-xl">
                     The AIC Separation Rule
                   </h3>
                   <p className="text-aic-paper/80 leading-relaxed text-base mb-3">
@@ -172,7 +172,7 @@ export default function ImpartialityStatement() {
             </div>
 
             {/* 2. Safeguards, honestly stated */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               2. Safeguards, and Their Actual Status
             </h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
@@ -186,7 +186,7 @@ export default function ImpartialityStatement() {
             </div>
 
             {/* 3. Prohibitions */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               3. Conflict of Interest Prohibitions
             </h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
@@ -209,7 +209,7 @@ export default function ImpartialityStatement() {
             </div>
 
             {/* 4. Declarations */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               4. Conflict Declaration Obligations
             </h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
@@ -245,7 +245,7 @@ export default function ImpartialityStatement() {
                     {item.step}
                   </span>
                   <div>
-                    <p className="font-bold text-aic-navy mb-1 font-serif">{item.title}</p>
+                    <p className="font-bold text-aic-navy mb-1">{item.title}</p>
                     <p className="text-[#6b7280] text-sm leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
@@ -253,7 +253,7 @@ export default function ImpartialityStatement() {
             </div>
 
             {/* 5. Decision-making */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               5. Independent Decision-Making
             </h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
@@ -291,18 +291,18 @@ export default function ImpartialityStatement() {
                 <div key={item.title} className="p-8 bg-aic-paper border border-[#e5e7eb] rounded-2xl shadow-sm">
                   {item.icon}
                   <div className="flex items-center gap-2 mb-2">
-                    <h4 className="font-bold text-aic-navy font-serif text-lg">{item.title}</h4>
+                    <h4 className="font-medium text-aic-navy text-lg">{item.title}</h4>
                   </div>
                   <p className="text-sm text-[#6b7280]/80 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
-            <p className="text-sm text-[#6b7280] mb-8 italic">
+            <p className="text-sm text-[#6b7280] mb-8">
               Status: committed, not yet operating. AIC has issued no certificates.
             </p>
 
             {/* 6. Risk identification */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               6. Identifying Threats to Impartiality
             </h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
@@ -321,7 +321,7 @@ export default function ImpartialityStatement() {
             </p>
 
             {/* 7. Concerns */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               7. Raising an Impartiality Concern
             </h2>
             <p className="text-[#6b7280] mb-6 text-lg leading-relaxed">
@@ -330,7 +330,7 @@ export default function ImpartialityStatement() {
               seriously as a challenge to an assessment decision.
             </p>
             <div className="bg-aic-paper border border-[#e5e7eb] rounded-2xl p-10 mb-8 shadow-sm not-prose">
-              <h3 className="font-bold text-aic-navy mb-4 font-serif text-xl">What we commit to</h3>
+              <h3 className="text-aic-navy mb-4 text-xl">What we commit to</h3>
               <div className="space-y-4">
                 {[
                   `Write to ${CONTACT_EMAIL}, marked “Impartiality Concern”.`,
@@ -350,7 +350,7 @@ export default function ImpartialityStatement() {
             </div>
 
             {/* 8. Review */}
-            <h2 className="text-aic-navy font-serif italic text-3xl mb-4 mt-16">
+            <h2 className="text-aic-navy text-3xl mb-4 mt-16">
               8. How This Statement Is Reviewed
             </h2>
             <p className="text-[#6b7280] mb-8 text-lg leading-relaxed">

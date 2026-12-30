@@ -54,7 +54,7 @@ export default async function VerifyBadgePage({ params }: { params: Promise<{ co
           <div className={`mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-2xl ${tone.ring}`}>
             <Icon className="h-8 w-8" />
           </div>
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#0f1f3d]">{tone.title}</h1>
+          <h1 className="mt-5 text-2xl text-[#0f1f3d]">{tone.title}</h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#6b7280]">{tone.sub}</p>
         </div>
 

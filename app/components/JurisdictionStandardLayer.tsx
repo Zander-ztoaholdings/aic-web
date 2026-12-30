@@ -60,8 +60,7 @@ export default function JurisdictionStandardLayer({
     <div>
       <h2
         id="aic-standard"
-        className="scroll-mt-28 text-xl md:text-[1.6rem] text-[#0f1f3d] font-bold leading-[1.2] tracking-[-0.01em]"
-        style={{ fontFamily: "'Merriweather', serif" }}
+        className="scroll-mt-28 text-xl md:text-[1.6rem] text-[#0f1f3d] leading-[1.2]"
       >
         What AIC certification would ask of you here
       </h2>
@@ -107,8 +106,7 @@ export default function JurisdictionStandardLayer({
       <div className="border border-[#e5e7eb] rounded-xl bg-white overflow-hidden">
         <div className="p-6 border-b border-[#f1f1f0]">
           <p
-            className="text-lg text-[#0f1f3d] font-bold leading-[1.3] mb-2"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-lg text-[#0f1f3d] font-medium leading-[1.3] mb-2"
           >
             &ldquo;{profile.tagline}&rdquo;
           </p>

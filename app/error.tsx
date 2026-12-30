@@ -18,11 +18,11 @@ export default function Error({
       <div className="max-w-md">
         <div className="h-px w-12 bg-aic-gold mx-auto mb-8" />
 
-        <h2 className="text-4xl font-serif font-medium text-aic-black mb-6 tracking-tight">
+        <h2 className="text-4xl text-aic-black mb-6">
           Something went wrong.
         </h2>
 
-        <p className="text-[#6b7280] font-serif leading-relaxed mb-12 italic">
+        <p className="text-[#6b7280] leading-relaxed mb-12">
           An unexpected error occurred on this page. Try again, and if it keeps
           happening, let us know.
         </p>

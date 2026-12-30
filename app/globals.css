@@ -1,10 +1,9 @@
-/* Google Fonts are loaded via <link rel="preconnect"> + <link rel="stylesheet">
-   in app/layout.tsx instead of a CSS @import. A CSS @import forces the browser
-   to download and parse this stylesheet before it even discovers the font
-   request, which delays first paint. IBM Plex Mono was also dropped here — it
-   was being downloaded on every page load and never used. */
 @import "tailwindcss";
 @import "tw-animate-css";
+
+/* The two typefaces, the same on every page. */
+@font-face { font-family: "Host Grotesk"; src: url(./fonts/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(./fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Theme */
 @custom-variant dark (&:is(.dark *));
@@ -15,6 +14,8 @@
      the browser zoomed out one step: the same layout with more room around
      it. Change this one value to tune overall density. */
   --font-size: 90%;
+  /* The menu bar (components/site-nav.css). */
+  --nav-height: 88px;
   --background: #ffffff;
   --foreground: #0f1f3d;
   --card: #FFFFFF;
@@ -108,6 +109,11 @@
   --aic-red: #b07d08;
 }
 
+@theme {
+  --font-sans: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -163,6 +169,11 @@
 
   body {
     @apply bg-background text-foreground;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    letter-spacing: 0;
   }
 
   /**
@@ -194,21 +205,30 @@
     }
   }
 
+  /* Headings are large and light, like the home page. Small ones, which would
+     get lost at that weight, ask for font-medium themselves. */
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
   h1 {
     font-size: var(--text-2xl);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
 
   h2 {
     font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
 
   h3 {
     font-size: var(--text-lg);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
 
@@ -260,11 +280,17 @@ html {
   -webkit-overflow-scrolling: touch;
   /* Keeps #declaration / #policy-updates (and similar in-page anchors) from
      landing underneath the sticky header. */
-  /* The sticky header is 111px. This must stay in step with HEADER_OFFSET in
+  /* The sticky header is 88px (--nav-height). This must stay in step with HEADER_OFFSET in
      lib/scroll.ts, which every programmatic scroll on the site uses — an
      anchor landing under the header and a button scrolling to a different
      place are the same bug with two causes. */
   scroll-padding-top: 128px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-height: 72px;
+  }
 }
 
 /* ─── Typography responsiveness ─────────────────────────────────── */
@@ -364,8 +390,8 @@ html {
    were doing nothing and Notion bodies rendered as unstyled text. */
 .aic-prose { color: #2b3a4d; font-size: 1.0625rem; line-height: 1.75; }
 .aic-prose > * + * { margin-top: 1.1em; }
-.aic-prose h2 { font-family: 'Merriweather', serif; color: #0e1b2c; font-size: 1.5rem; line-height: 1.25; font-weight: 700; margin-top: 2.2em; scroll-margin-top: 7rem; }
-.aic-prose h3 { font-family: 'Merriweather', serif; color: #0e1b2c; font-size: 1.2rem; line-height: 1.3; font-weight: 700; margin-top: 1.8em; scroll-margin-top: 7rem; }
+.aic-prose h2 { color: #0e1b2c; font-size: 1.5rem; line-height: 1.25; font-weight: 500; margin-top: 2.2em; scroll-margin-top: 7rem; }
+.aic-prose h3 { color: #0e1b2c; font-size: 1.2rem; line-height: 1.3; font-weight: 500; margin-top: 1.8em; scroll-margin-top: 7rem; }
 .aic-prose h4 { color: #0e1b2c; font-weight: 700; margin-top: 1.5em; }
 .aic-prose a { color: #8a6114; text-decoration: underline; text-underline-offset: 2px; }
 .aic-prose a:hover { color: #0e1b2c; }

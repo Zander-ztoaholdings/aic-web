@@ -27,7 +27,7 @@ export default function AwareLookup() {
           <BadgeCheck className="w-5 h-5 text-aic-copper" />
           <span className="text-aic-copper text-xs uppercase tracking-widest font-mono font-bold">AIC Aware</span>
         </div>
-        <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mb-3 font-bold" style={{ fontFamily: "'Merriweather', serif" }}>
+        <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mb-3">
           Check an AIC Aware badge
         </h2>
         <p className="text-[#6b7280] leading-relaxed max-w-2xl mb-6">

@@ -4,8 +4,7 @@ export function RecordHeading({ id, children, lede }: { id?: string; children: R
     <div className="mb-5">
       <h2
         id={id}
-        className="scroll-mt-28 text-xl md:text-[1.6rem] text-[#0f1f3d] font-bold leading-[1.2] tracking-[-0.01em]"
-        style={{ fontFamily: "'Merriweather', serif" }}
+        className="scroll-mt-28 text-xl md:text-[1.6rem] text-[#0f1f3d] leading-[1.2]"
       >
         {children}
       </h2>

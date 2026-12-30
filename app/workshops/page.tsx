@@ -32,7 +32,7 @@ export default function WorkshopsPage() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-3xl">
             <p className="text-sm text-white/60 mb-4">Workshops</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">
               We teach the framework. We do not consult on it.
             </h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">
@@ -48,7 +48,7 @@ export default function WorkshopsPage() {
 
       {/* The syllabus */}
       <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-        <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>
+        <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">
           Choose your industry
         </h2>
         <div role="tablist" aria-label="Industry" className="mt-5 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
@@ -71,7 +71,7 @@ export default function WorkshopsPage() {
 
         <div role="tabpanel" className="mt-8 grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-8 lg:gap-14 items-start">
           <div>
-            <p className="text-lg leading-[1.6]" style={{ fontFamily: "'Merriweather', serif" }}>{active.summary}</p>
+            <p className="text-lg leading-[1.6]">{active.summary}</p>
             <Link href={`/frameworks/${active.frameworkSlug}`} className="mt-4 inline-block text-[15px] font-semibold text-[#8a6114] underline-offset-2 hover:underline">
               Read the framework mapping this session teaches
             </Link>
@@ -93,7 +93,7 @@ export default function WorkshopsPage() {
       {/* How a session runs */}
       <section className="bg-white border-y border-[#dde2e8]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-          <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>How a session runs</h2>
+          <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">How a session runs</h2>
           <div className="mt-8 grid md:grid-cols-3 gap-8">
             {HOW.map((h) => (
               <div key={h.title} className="border-t-2 border-[#a8772a] pt-4">
@@ -114,7 +114,7 @@ export default function WorkshopsPage() {
       {/* Enquiry */}
       <section id="enquire" className="scroll-mt-24 max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-8 lg:gap-14 items-start">
         <div className="lg:sticky lg:top-32">
-          <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>
+          <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">
             Bring a session to your team
           </h2>
           <p className="text-[#5e6b7b] leading-[1.7] mt-3">

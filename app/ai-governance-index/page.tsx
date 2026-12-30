@@ -27,8 +27,7 @@ export default function AIGovernanceIndexPage() {
             </span>
           </div>
           <h1
-            className="text-4xl md:text-6xl mb-6 leading-[1.05] tracking-[-0.03em] font-bold"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-4xl md:text-6xl mb-6 leading-[1.05]"
           >
             Not published yet.
           </h1>
@@ -46,7 +45,7 @@ export default function AIGovernanceIndexPage() {
           <span className="text-aic-copper text-[0.7rem] uppercase tracking-[0.3em] font-bold">
             Why it is separate
           </span>
-          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-6 font-bold tracking-[-0.02em]">
+          <h2 className="text-2xl md:text-3xl text-[#0f1f3d] mt-4 mb-6">
             Certification is a status. An index is a score.
           </h2>
           <p className="text-[#6b7280] text-lg leading-relaxed mb-6">
@@ -65,7 +64,7 @@ export default function AIGovernanceIndexPage() {
 
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-5 md:px-8">
-          <h2 className="text-lg font-semibold text-[#0f1f3d] mb-4">
+          <h2 className="text-lg font-medium text-[#0f1f3d] mb-4">
             Looking to check a certification?
           </h2>
           <p className="text-[#6b7280] leading-relaxed mb-8">

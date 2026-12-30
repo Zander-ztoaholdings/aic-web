@@ -243,7 +243,7 @@ export default function AwareClient() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] gap-10 lg:gap-14 items-center">
           <div>
             <p className="text-sm text-white/60 mb-4">AIC Aware, free and self-declared</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">
               How accountable is your AI? Find out in ten minutes.
             </h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5 max-w-2xl">
@@ -300,8 +300,7 @@ export default function AwareClient() {
             <motion.div key="intro" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               
               <h2
-                className="text-2xl md:text-3xl text-[#0f1f3d] font-bold mb-5 leading-tight"
-                style={{ fontFamily: "'Merriweather', serif" }}
+                className="text-2xl md:text-3xl text-[#0f1f3d] mb-5 leading-tight"
               >
                 Four sections, weighted the way the standard weights them
               </h2>
@@ -316,7 +315,7 @@ export default function AwareClient() {
                 {categoryMeta.map((cat) => (
                   <div key={cat.key} className="py-5">
                     <div className="flex items-baseline justify-between gap-4 mb-2">
-                      <h3 className="text-base font-bold text-[#0f1f3d]">
+                      <h3 className="text-base font-medium text-[#0f1f3d]">
                         {CATEGORY_LABEL[cat.key]}
                       </h3>
                       <span className="text-[13px] text-[#5e6b7b] tabular-nums shrink-0">
@@ -354,8 +353,7 @@ export default function AwareClient() {
                 {categoryMeta.length}
               </Eyebrow>
               <h2
-                className="text-3xl md:text-4xl text-[#0f1f3d] font-bold mt-3 mb-5 leading-tight"
-                style={{ fontFamily: "'Merriweather', serif" }}
+                className="text-3xl md:text-4xl text-[#0f1f3d] mt-3 mb-5 leading-tight"
               >
                 {CATEGORY_LABEL[q.category]}
               </h2>
@@ -409,7 +407,7 @@ export default function AwareClient() {
                 </div>
               </div>
 
-              <h2 className="text-xl md:text-2xl text-[#0f1f3d] font-semibold mb-5 leading-snug">
+              <h2 className="text-xl md:text-2xl text-[#0f1f3d] mb-5 leading-snug">
                 {q.text}
               </h2>
 
@@ -459,8 +457,7 @@ export default function AwareClient() {
             <motion.div key="review" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <Eyebrow>Before you see the result</Eyebrow>
               <h2
-                className="text-2xl md:text-3xl text-[#0f1f3d] font-bold mt-3 mb-4 leading-tight"
-                style={{ fontFamily: "'Merriweather', serif" }}
+                className="text-2xl md:text-3xl text-[#0f1f3d] mt-3 mb-4 leading-tight"
               >
                 Review your answers
               </h2>
@@ -517,8 +514,7 @@ export default function AwareClient() {
             <motion.div key="gate" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <Eyebrow>Last step</Eyebrow>
               <h2
-                className="text-2xl md:text-3xl text-[#0f1f3d] font-bold mt-3 mb-4 leading-tight"
-                style={{ fontFamily: "'Merriweather', serif" }}
+                className="text-2xl md:text-3xl text-[#0f1f3d] mt-3 mb-4 leading-tight"
               >
                 Where should the report go?
               </h2>

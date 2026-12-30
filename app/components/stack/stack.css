@@ -1,10 +1,8 @@
 /* The home page: the AIC stack. Every rule is scoped to .aic-stack (or to a page
    that contains it), because Next keeps a stylesheet loaded after the visitor
    moves on to another page.
-   Host Grotesk and Geist Mono are self-hosted; --fit and --fit-mono tune their
+   Host Grotesk and Geist Mono are loaded in app/globals.css; --fit and --fit-mono tune their
    letter spacing. */
-@font-face { font-family:"Host Grotesk";src:url(./host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap }
-@font-face { font-family:"Geist Mono";src:url(./geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap }
 .aic-stack {
   --bg: #000;
   --navy: #0a1628;

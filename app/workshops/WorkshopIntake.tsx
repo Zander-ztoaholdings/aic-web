@@ -127,8 +127,7 @@ export default function WorkshopIntake({ industrySlug }: { industrySlug: string 
           <Check className="w-6 h-6 text-[#0a7a54]" />
         </div>
         <h3
-          className="text-2xl font-bold text-[#0f1f3d] mb-3"
-          style={{ fontFamily: "'Merriweather', serif" }}
+          className="text-2xl text-[#0f1f3d] mb-3"
         >
           We have it
         </h3>

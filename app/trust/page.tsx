@@ -39,14 +39,14 @@ export default function TrustPage() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-3xl">
             <p className="text-sm text-white/60 mb-4">Trust centre</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>We ask for evidence, so we publish ours</h1>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">We ask for evidence, so we publish ours</h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">How AIC protects the information you give it, keeps organisations apart, stays independent of what it certifies, and where its own accreditation stands.</p>
           </div>
         </div>
       </section>
 
       <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-        <h2 className="text-2xl md:text-[1.9rem] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>At a glance</h2>
+        <h2 className="text-2xl md:text-[1.9rem]">At a glance</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {glance.map((g) => (
             <li key={g.area} className="rounded-xl border border-[#dde2e8] bg-white p-5">
@@ -61,7 +61,7 @@ export default function TrustPage() {
       <section className="bg-white border-y border-[#dde2e8]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-8 lg:gap-14">
           <div>
-            <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>Accreditation, stated plainly</h2>
+            <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">Accreditation, stated plainly</h2>
           </div>
           <div className="text-[17px] leading-[1.75] text-[#2b3a4d] space-y-4 max-w-[66ch]">
             <p>AIC is not yet accredited. Our disclosures page says exactly what that means for a certificate AIC issues today, and what it does not mean.</p>
@@ -71,18 +71,18 @@ export default function TrustPage() {
       </section>
 
       <section className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16">
-        <h2 className="text-2xl md:text-[1.9rem] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Documents</h2>
+        <h2 className="text-2xl md:text-[1.9rem]">Documents</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {DOCS.map((d) => (
             <li key={d.href}><Link href={d.href} className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors">
-              <h3 className="text-lg font-bold">{d.title}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-[#5e6b7b]">{d.text}</p>
+              <h3 className="text-lg font-medium">{d.title}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-[#5e6b7b]">{d.text}</p>
             </Link></li>
           ))}
         </ul>
-        <h2 className="mt-14 text-2xl md:text-[1.9rem] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>Check something you were given</h2>
+        <h2 className="mt-14 text-2xl md:text-[1.9rem]">Check something you were given</h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          <li><Link href="/verify" className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors"><h3 className="text-lg font-bold">A certificate</h3><p className="mt-1.5 text-[15px] text-[#5e6b7b]">Confirm a certificate is genuine and current.</p></Link></li>
-          <li><a href={`${PLATFORM}/verify-pack`} className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors"><h3 className="text-lg font-bold">An evidence pack</h3><p className="mt-1.5 text-[15px] text-[#5e6b7b]">Check a pack was issued by AIC and has not been changed. The file stays on your computer.</p></a></li>
+          <li><Link href="/verify" className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors"><h3 className="text-lg font-medium">A certificate</h3><p className="mt-1.5 text-[15px] text-[#5e6b7b]">Confirm a certificate is genuine and current.</p></Link></li>
+          <li><a href={`${PLATFORM}/verify-pack`} className="block h-full rounded-xl border border-[#dde2e8] bg-white p-5 hover:border-[#a8772a] transition-colors"><h3 className="text-lg font-medium">An evidence pack</h3><p className="mt-1.5 text-[15px] text-[#5e6b7b]">Check a pack was issued by AIC and has not been changed. The file stays on your computer.</p></a></li>
         </ul>
       </section>
     </div>

@@ -37,7 +37,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-[#f5f7f9] text-[#0f1f3d]">
       <section className="bg-aic-navy text-white">
         <div className="max-w-6xl mx-auto px-5 md:px-6 py-14 md:py-16">
-          <h1 className="text-[2rem] md:text-5xl leading-[1.08] tracking-[-0.03em] font-bold" style={{ fontFamily: "'Merriweather', serif" }}>
+          <h1 className="text-[2rem] md:text-5xl leading-[1.08]">
             Talk to AIC
           </h1>
           <p className="text-lg text-white/75 leading-[1.7] max-w-2xl mt-4">
@@ -157,7 +157,7 @@ function ContactForm() {
             <div className="w-20 h-20 bg-[#c9920a]/10 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle className="w-10 h-10 text-[#c9920a]" />
             </div>
-            <h2 className="text-3xl font-bold text-[#0f1f3d] mb-4" style={{ fontFamily: "'Merriweather', serif" }}>
+            <h2 className="text-3xl text-[#0f1f3d] mb-4">
               Message received
             </h2>
             <p className="text-[#6b7280] text-lg mb-6 leading-relaxed">
@@ -334,7 +334,7 @@ function ContactForm() {
 
             <aside className="order-2 space-y-8 lg:sticky lg:top-28">
               <div>
-                <h2 className="font-semibold mb-3">Write to us directly</h2>
+                <h2 className="mb-3">Write to us directly</h2>
                 <dl className="space-y-3 text-[15px]">
                   <div>
                     <dt className="text-[13px] text-[#5e6b7b]">General enquiries</dt>
@@ -352,7 +352,7 @@ function ContactForm() {
               </div>
 
               <div id="partners" className="scroll-mt-28 border-t border-[#dde2e8] pt-8">
-                <h2 className="font-semibold mb-2">Working with AIC</h2>
+                <h2 className="mb-2">Working with AIC</h2>
                 <p className="text-sm text-[#5e6b7b] leading-[1.65] mb-4">
                   AIC has no partner programme to sell you. These are the conversations we are open to,
                   and every one of them stays on the right side of the impartiality line: no partner

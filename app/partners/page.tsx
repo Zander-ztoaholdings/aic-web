@@ -34,7 +34,7 @@ export default function PartnersPage() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-3xl">
             <p className="text-sm text-white/60 mb-4">Partners</p>
-            <h1 className="text-[2.2rem] md:text-[3.25rem] font-bold leading-[1.05] tracking-[-0.03em]" style={{ fontFamily: "'Merriweather', serif" }}>Partner with AIC, on terms that keep certification independent</h1>
+            <h1 className="text-[2.2rem] md:text-[3.25rem] leading-[1.05]">Partner with AIC, on terms that keep certification independent</h1>
             <p className="text-lg text-white/75 leading-[1.7] mt-5">Your clients are being asked who answers for their automated decisions. We help them answer it with evidence. Here is how we work together, and the rules that do not bend.</p>
             <Link href="/contact?topic=partnership" className="mt-8 inline-flex items-center rounded-lg bg-[#c9920a] px-6 py-3 text-[15px] font-semibold text-[#0e1b2c] hover:bg-[#dcae4c] transition-colors">Talk to us about partnering</Link>
           </div>
@@ -44,7 +44,7 @@ export default function PartnersPage() {
         <ul className="grid gap-5 lg:grid-cols-3">
           {KINDS.map((k) => (
             <li key={k.title} className="flex flex-col rounded-xl border border-[#dde2e8] bg-white p-6">
-              <h2 className="text-xl font-bold" style={{ fontFamily: "'Merriweather', serif" }}>{k.title}</h2>
+              <h2 className="text-xl">{k.title}</h2>
               <p className="mt-3 text-[15px] text-[#5e6b7b]">{k.who}</p>
               <p className="mt-3 text-[16px] leading-relaxed text-[#2b3a4d]">{k.how}</p>
               {k.href && <Link href={k.href} className="mt-auto pt-4 text-[15px] font-semibold text-[#8a6114] hover:underline">How it works for insurers</Link>}
@@ -54,7 +54,7 @@ export default function PartnersPage() {
       </section>
       <section className="bg-white border-y border-[#dde2e8]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-12 md:py-16 grid lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] gap-8 lg:gap-14">
-          <h2 className="text-2xl md:text-[1.9rem] font-bold leading-[1.15]" style={{ fontFamily: "'Merriweather', serif" }}>Rules every partner keeps</h2>
+          <h2 className="text-2xl md:text-[1.9rem] leading-[1.15]">Rules every partner keeps</h2>
           <div>
             <ol className="list-decimal pl-5 space-y-3 text-[17px] leading-relaxed text-[#2b3a4d]">{RULES.map((r) => <li key={r}>{r}</li>)}</ol>
             <p className="mt-6 text-sm text-[#5e6b7b]">They follow from our <Link href="/impartiality" className="text-[#8a6114] underline underline-offset-2">impartiality commitments</Link>.</p>

@@ -95,7 +95,7 @@ export default function IntegrationsLibrary() {
               <div className="flex items-start gap-3">
                 <IntegrationLogo name={i.name} />
                 <div className="min-w-0">
-                  <h3 className="text-[16.5px] font-bold leading-snug">{i.name}</h3>
+                  <h3 className="text-[16.5px] font-medium leading-snug">{i.name}</h3>
                   <p className="text-[13.5px] text-[#5e6b7b]">{i.category}</p>
                 </div>
               </div>

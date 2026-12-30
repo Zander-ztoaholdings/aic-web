@@ -147,8 +147,7 @@ export default async function JurisdictionPage({
           <p className="text-sm text-white/60 mb-3">{j.region}, checked {j.verifiedAt}</p>
 
           <h1
-            className="text-3xl md:text-5xl mb-5 leading-[1.05] tracking-[-0.03em] font-bold text-balance"
-            style={{ fontFamily: "'Merriweather', serif" }}
+            className="text-3xl md:text-5xl mb-5 leading-[1.05] text-balance"
           >
             AI regulation in {j.name}
           </h1>
@@ -171,7 +170,7 @@ export default async function JurisdictionPage({
       <section className="pt-10 md:pt-12">
         <div className="max-w-5xl mx-auto px-5 md:px-8">
           <div className="border border-[#dde2e8] bg-white rounded-xl p-5">
-            <h2 className="text-[15px] font-semibold text-[#0f1f3d] mb-1.5">Draft one, the first published version</h2>
+            <h2 className="text-[15px] font-medium text-[#0f1f3d] mb-1.5">Draft one, the first published version</h2>
             <p className="text-sm text-[#0f1f3d] leading-[1.7]">
               This is the first public release of AIC&apos;s regulatory map and it
               will change. Orientation, not legal advice: read the primary
