@@ -1,0 +1,10 @@
+/* Disclosures' own parts. The rest is components/page.css. */
+.disclosures .numbers-in-brief dd { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -0.035em; }
+.disclosures .tabs { margin: 0 0 56px; }
+.disclosures .tabs .button { cursor: pointer; }
+.disclosures .intro.second { margin-top: 112px; }
+
+@media (max-width: 767px) {
+  .disclosures .tabs { margin-bottom: 40px; }
+  .disclosures .intro.second { margin-top: 72px; }
+}
