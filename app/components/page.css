@@ -38,6 +38,8 @@
 .aic-page .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .aic-page .thirds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .aic-page .card { position: relative; display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: var(--card); overflow: hidden; }
+/* On a phone, links inside a nav are centred by globals.css; a card is not */
+.aic-page a.card { align-items: stretch; }
 .aic-page .tall { grid-column: span 2; grid-row: span 2; }
 .aic-page .tag { display: flex; align-items: center; gap: 8px; font: 12px/1.4 var(--mono); letter-spacing: 0; text-transform: uppercase; }
 .aic-page .tag i { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 6px; background: var(--ink); }
