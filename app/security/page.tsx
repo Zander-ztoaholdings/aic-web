@@ -22,7 +22,7 @@ export default function SecurityPage() {
                 How AIC protects the records organisations trust it with. Each statement below describes
                 something in place today.
               </p>
-              <p>Last updated: October 2026</p>
+              <p>Last updated: December 2026</p>
             </div>
           </div>
         </div>
