@@ -169,15 +169,15 @@ export default function RegulatoryMap({
    * you got there.
    */
   /**
-   * Where framing scrolls to. The map card when it is actually on screen
-   * (desktop — the SVG is `hidden lg:block`, and a hidden element measures
-   * as a zero-size rect, which would send scrollElementToTop nowhere useful);
-   * the search box on mobile, same as before.
+   * Where framing scrolls to: the search box, which sits directly above the
+   * map, so neither ends up under the sticky header. Once a country is open
+   * the search box is hidden (a hidden element measures as a zero-size rect),
+   * and the map card takes its place.
    */
   function frameTarget(): HTMLElement | null {
-    const card = mapCardRef.current;
-    if (card && card.offsetHeight > 0) return card;
-    return searchRef.current;
+    const search = searchRef.current;
+    if (search && search.offsetHeight > 0) return search;
+    return mapCardRef.current;
   }
 
   /** The map is hidden on phones and tablets, so there is nothing to zoom there. */
@@ -326,7 +326,6 @@ export default function RegulatoryMap({
         // this component and take the camera with it.
         window.history.pushState({ aicJurisdiction: id }, "", `/regulatory-map/${j.slug}`);
       }
-      if (!isAtTop(frameTarget())) scrollElementToTop(frameTarget());
     },
     [countries, frameFor, height]
   );
@@ -337,6 +336,18 @@ export default function RegulatoryMap({
     setStageBox(null);
     if (pushUrl) window.history.pushState({}, "", "/regulatory-map");
   }, []);
+
+  /**
+   * Opening a country hides the search box and closing it brings it back, so
+   * the map moves by the height of that box. Measuring before the change left
+   * the top of the map underneath the header. This measures after it.
+   */
+  const wasExpanded = useRef(false);
+  useEffect(() => {
+    if (!expandedId && !wasExpanded.current) return;
+    wasExpanded.current = Boolean(expandedId);
+    if (mapShowing() && !isAtTop(frameTarget(), 4)) scrollElementToTop(frameTarget());
+  }, [expandedId]);
 
   /**
    * Arriving from a shared link.
@@ -521,15 +532,18 @@ export default function RegulatoryMap({
       return;
     }
     const onScroll = () => {
-      const y = window.scrollY;
-      setCue(y < 120);
+      // Measured from the map card, not from the top of the page: opening a
+      // country scrolls past the page heading, so a fixed distance from the
+      // top was always exceeded and the cue never showed.
+      const cardTop = mapCardRef.current?.getBoundingClientRect().top ?? 0;
+      setCue(cardTop > 0);
       // The floating corner button is a stand-in for the centre one once
       // that one is gone, so it must not appear a moment before the centre
       // button actually leaves the viewport - otherwise both sit on screen
       // at once, doing the same job. Measure the real button rather than
       // guess the distance from a fixed scrollY number.
       const btn = centerBackRef.current;
-      setPastMap(btn ? btn.getBoundingClientRect().bottom < 0 : y > 380);
+      setPastMap(btn ? btn.getBoundingClientRect().bottom < 0 : false);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -625,7 +639,7 @@ export default function RegulatoryMap({
                   ? `0 ${stageBox.y} ${width} ${stageBox.h}`
                   : `0 0 ${width} ${height}`
               }
-              className="w-full h-auto overflow-hidden"
+              className={expanded ? "stage" : "w-full h-auto overflow-hidden"}
               role="img"
               aria-label="World map: click a country to see its regulatory status"
             >
@@ -736,7 +750,7 @@ export default function RegulatoryMap({
               with a caption in a different column. */}
           {expanded && (
             <div
-              className="absolute inset-y-0 right-0 w-[46%] flex items-center pr-8 md:pr-12 pointer-events-none"
+              className="about pointer-events-none"
               style={{
                 opacity: annotated ? 1 : 0,
                 transform: annotated ? "translateY(0)" : "translateY(12px)",
@@ -809,9 +823,9 @@ export default function RegulatoryMap({
         )}
 
         <p className={expanded ? "off" : `note ${selectedId ? "with-panel" : ""}`}>
-          Every jurisdiction here has been checked against its primary source since{" "}
-          {shortDate(oldestVerification())}, and each entry carries its own date. General orientation
-          only, not legal advice.
+          Checked against public sources, official ones where we could read them. Each entry carries its
+          own date; the oldest is {shortDate(oldestVerification())}. General orientation only, not legal
+          advice.
         </p>
       </div>
 
@@ -960,10 +974,7 @@ export default function RegulatoryMap({
         >
           <button
             type="button"
-            onClick={() => {
-              collapse();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            onClick={() => collapse()}
             className="button solid"
           >
             Back to the world map
@@ -993,11 +1004,11 @@ function FrameworkSummary({ j }: { j: CountryRegulation }) {
   const mapped = j.detail?.coverage?.filter(Boolean).length ?? 0;
   return (
     <ul className="offers" aria-label="What AIC offers here">
-      <li><strong>{names.length}</strong> frameworks to track in the platform</li>
-      <li><strong>{frameworks.length}</strong> industry frameworks</li>
+      <li><strong>{names.length}</strong> <span>frameworks to track in the platform</span></li>
+      <li><strong>{frameworks.length}</strong> <span>industry frameworks</span></li>
       <li>
         <strong>{mapped || requirements.length}</strong>{" "}
-        {mapped ? `of ${j.detail!.obligations.length} duties here meet the AIC standard` : "requirements in the AIC standard, the same everywhere"}
+        <span>{mapped ? `of ${j.detail!.obligations.length} duties here meet the AIC standard` : "requirements in the AIC standard, the same everywhere"}</span>
       </li>
     </ul>
   );
