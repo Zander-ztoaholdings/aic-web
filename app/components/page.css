@@ -212,12 +212,18 @@
 
 /* Rules and terms: each heading with its text beside it */
 .aic-page .terms section { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 64px; padding: 32px 0; border-top: 1px solid #d5dae1; }
-.aic-page .terms h2 { font-size: 28px; }
-.aic-page .terms section > div { display: grid; gap: 16px; max-width: 68ch; font-size: 17px; color: #3d4a58; }
+.aic-page .terms :is(h2, h3) { font-size: 28px; }
+.aic-page .terms .body { display: grid; gap: 16px; max-width: 68ch; font-size: 17px; color: #3d4a58; }
 .aic-page .terms ul { display: grid; gap: 10px; padding-left: 20px; list-style: disc; }
+.aic-page .terms ol { display: grid; gap: 14px; padding-left: 24px; list-style: decimal; }
 .aic-page .terms li::marker { color: var(--gold); }
 .aic-page .terms strong { font-weight: 500; color: var(--ink); }
-.aic-page .terms a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+/* What a safeguard is today: running, promised, or missing */
+.aic-page .safeguards .head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.aic-page .safeguards .committed i { background: #a9b5c4; }
+.aic-page .safeguards .not-yet-in-place i { border: 1px dashed #5e6b7b; background: #fff; }
+.aic-page .safeguards .not-yet-in-place i::before { display: none; }
+.aic-page .terms a:not(.button) { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 
 @media (max-width: 1199px) {
   .aic-page .tiers { grid-template-columns: 1fr 1fr; }
@@ -247,4 +253,11 @@
   .aic-page .fold::before { content: ""; position: absolute; inset: 0; }
   .aic-page .fold::after { content: "+"; display: block; width: 20px; text-align: center; font: 22px/1.1 var(--mono); }
   .aic-page .fold[aria-expanded="true"]::after { content: "\2212"; }
+  .aic-page .terms section { gap: 0; padding: 0; }
+  .aic-page .terms section:last-child { border-bottom: 1px solid #d5dae1; }
+  .aic-page .terms .head { position: relative; display: grid; grid-template-columns: 1fr 20px; gap: 8px 16px; align-items: center; min-height: 64px; padding: 16px 0; }
+  .aic-page .terms .head .fold { grid-column: 2; grid-row: 1; }
+  .aic-page .terms :is(h2, h3) { font-size: 20px; }
+  .aic-page .terms .body { padding-bottom: 24px; font-size: 16px; }
+  .aic-page .terms section:not(.open) .body { display: none; }
 }
