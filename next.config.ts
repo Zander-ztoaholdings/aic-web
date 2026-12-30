@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
         destination: '/contact',
         permanent: true,
       },
+      // The founding cohort was dropped on 30 Dec 2026: not part of the 2027 plans.
+      {
+        source: '/intake',
+        destination: '/certification',
+        permanent: false,
+      },
       // The corporate and professional portals were removed, not merely hidden.
       // They advertised a credential scheme (AAEP / CAEL / SAIGS, with exam fees
       // and pass marks) and ISO/IEC 42001 "Level 1/2" certification at

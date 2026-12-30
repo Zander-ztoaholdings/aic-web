@@ -74,7 +74,6 @@ export const navGroups: NavGroup[] = [
     { label: "Connect", items: [
       { href: "/integrations", label: "Integrations", description: "The systems AIC reads, read-only" },
       { href: "/platform/api-and-mcp", label: "Read API and MCP", description: "For your own dashboards and AI assistants" },
-      { href: "/intake", label: "Founding cohort", description: "Join the first ten organisations" },
     ] },
   ], {
     href: "/platform",

@@ -205,9 +205,9 @@ function Accreditation() {
       <div className="terms">
         <Row level={3} title="What this means if you are considering certification">
           <p>
-            Founding-cohort clients are certified by an unaccredited body, and should treat the
-            certificate on that basis. In exchange, their audits are the witnessed activity that
-            accreditation requires, so the founding cohort is not a discount on rigour, it is the
+            Until AIC is accredited, every client is certified by an unaccredited body, and should
+            treat the certificate on that basis. The first audits are the witnessed activity that
+            accreditation requires, so certifying early is not a discount on rigour, it is the
             evidence base the accreditation is built from. We would rather state that plainly than
             sell a badge whose standing we have overstated.
           </p>
