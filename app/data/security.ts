@@ -33,10 +33,11 @@ export const SECTIONS: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Backups and continuity",
+    // Say where copies are kept, that they are encrypted, or that restores are
+    // tested only once each is true in production (aic-platform docs/OPERATIONS.md, section 5).
+    title: "Backups",
     items: [
-      "The database and evidence store are backed up automatically, encrypted, to storage separate from the servers that run the platform.",
-      "Backups are taken automatically; restore testing is part of our operating checklist.",
+      "The database is backed up automatically every day.",
     ],
   },
   {
