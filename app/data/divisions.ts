@@ -29,7 +29,7 @@ export const DIVISION_PROFILES: DivisionProfile[] = [
     name: "Sovereign",
     tagline: "We make decisions. Humans make them.",
     who: "Organisations making no use of AI in consequential decisions.",
-    kpi: "No AI in consequential decisions — verified annually",
+    kpi: "No AI in consequential decisions, verified annually",
   },
   {
     division: 2,
@@ -59,7 +59,7 @@ export const DIVISION_PROFILES: DivisionProfile[] = [
     division: 5,
     name: "Artificial",
     tagline: "We build AI. Others use it to make decisions.",
-    who: "Organisations that develop, train, and sell AI systems or models to other organisations. Their accountability is upstream — they are responsible for the accountability architecture their customers' decisions rest on.",
+    who: "Organisations that develop, train, and sell AI systems or models to other organisations. Their accountability is upstream: they are responsible for the accountability architecture their customers' decisions rest on.",
     examples: "SA LLM company selling to banks. Credit scoring SaaS selling to lenders. AI-powered medical diagnostic tool provider. HR tech company selling AI hiring tools.",
     kpi: "Product accountability architecture completeness.",
     note: "Division 5 certification does NOT replace the obligation of the Division 5 company's customers to hold their own AIC certification.",
