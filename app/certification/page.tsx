@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LazyFilm from "@/app/components/home/LazyFilm";
+import AicMark from "@/app/components/AicMark";
 import Tag from "@/app/components/Tag";
 import { DIVISION_PROFILES } from "@/app/data/divisions";
 import "@/app/components/page.css";
@@ -66,8 +66,8 @@ export default function CertificationPage() {
             </div>
           </div>
         </div>
-        <div className="moving" aria-hidden="true">
-          <LazyFilm src="/media/aic-signature.mp4" poster="/media/aic-signature-poster.jpg" />
+        <div className="mark">
+          <AicMark />
         </div>
       </section>
 

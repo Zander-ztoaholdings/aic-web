@@ -110,7 +110,7 @@
 }
 
 /* ---- Inner pages ---- */
-/* The opening: a black panel set in from the window's edges, with a film beside the words. */
+/* The opening: a black panel set in from the window's edges, with the AIC logo beside the words. */
 .aic-page.inner { background: #fff; }
 .aic-page .opening { display: grid; grid-template-columns: 1.35fr 1fr; min-height: min(720px, calc(100svh - var(--nav-height) - 24px)); margin: 0 24px; border-radius: 16px; overflow: hidden; background: #000; color: #fff; }
 .aic-page .opening .say { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: 40px; }
@@ -119,7 +119,8 @@
 .aic-page .opening p { max-width: 46ch; margin-top: 24px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: rgba(255, 255, 255, 0.75); }
 .aic-page .opening .button:not(.gold) { border-color: rgba(255, 255, 255, 0.35); }
 .aic-page .opening .button:not(.gold):hover { border-color: #fff; }
-.aic-page .opening .moving { position: relative; min-height: 320px; }
+.aic-page .opening .mark { display: grid; place-items: center; padding: 40px; }
+.aic-page .opening .mark svg { width: auto; height: min(420px, 56svh); }
 .aic-page.inner .paper { padding-top: 96px; }
 .aic-page .offer.first { border-top: 0; padding-inline: 0; padding-top: 0; }
 .aic-page .offer.plain p { max-width: 60ch; font-size: clamp(17px, 1.35vw, 20px); color: #3d4a58; }
@@ -160,6 +161,8 @@
 @media (max-width: 767px) {
   .aic-page .opening { grid-template-columns: 1fr; margin: 0 8px; }
   .aic-page .opening .say { padding: 24px 20px 32px; gap: 48px; }
+  .aic-page .opening .mark { padding: 8px 20px 56px; }
+  .aic-page .opening .mark svg { height: 240px; }
   .aic-page.inner .paper { padding-top: 64px; }
   .aic-page .division { grid-template-columns: 1fr; }
   .aic-page .division .face { gap: 40px; }
