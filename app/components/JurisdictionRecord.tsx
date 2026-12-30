@@ -53,7 +53,7 @@ export default function JurisdictionRecord({ j, updates }: { j: CountryRegulatio
             <h3>Not yet mapped duty by duty</h3>
             <p>
               AIC has checked {j.name}&apos;s status, its instrument and the body that administers it
-              against primary sources. We have not yet broken down what the instrument requires, so
+              against public sources. We have not yet broken down what the instrument requires, so
               the frameworks below are not paired to it duty by duty either.
             </p>
             <div className="buttons">
