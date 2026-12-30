@@ -17,7 +17,7 @@ export default function TermsOfUse() {
                 and all intellectual property relating to the AIC certification programme and the
                 Declaration of Algorithmic Rights.
               </p>
-              <p>Last updated: October 2026</p>
+              <p>Last updated: December 2026</p>
             </div>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function TermsOfUse() {
             <dl className="entries">
               {[
                 { term: "\"Platform\"", def: "The AIC Governance Platform at aiccertified.cloud, including the certification workspace, public registry, and assessment tools." },
-                { term: "\"Services\"", def: "Organisational certification assessments, bias analysis, and related advisory outputs." },
+                { term: "\"Services\"", def: "Organisational certification assessments and bias analysis." },
                 { term: "\"Certification Marks\"", def: "The trademarks, logos, badges, and trust mark SVGs owned by AIC, including \"AIC Certified\" and \"AIC Methodology Assessed\"." },
                 { term: "\"Declaration\"", def: "The Declaration of Algorithmic Rights published by AIC under Creative Commons Attribution 4.0." },
                 { term: "\"Accountable Person\"", def: "The named individual documented as responsible for an AI system under the AIC certification framework." },
